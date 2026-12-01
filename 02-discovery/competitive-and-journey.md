@@ -7,7 +7,9 @@
 - **External tools, the outside platforms or tools the user is forced to use:** - WhatsApp messages and direct phone calls** to drivers (Executive Summary, Platform Sync section).
 - Drivers also text completion updates instead of marking stops in the app.
 - The research mentions no spreadsheet for dispatchers, so I haven't included one.
-- **The process, the 3 to 5 manual steps the user takes to get the job done:** 1. A problem appears, and she reassigns the route in RouteLogic.
+- **The process, the 3 to 5 manual steps the user takes to get the job done:**
+
+1. A problem appears, and she reassigns the route in RouteLogic.
 2. She doesn't trust it reached the driver, so she calls or WhatsApps to confirm the new route.
 3. She sees stops still "in progress" on the dashboard, so she asks drivers by call or message whether they are done.
 4. Drivers answer by text or call, and she keeps the real picture in her head or in the chat.
