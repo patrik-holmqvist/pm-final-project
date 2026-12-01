@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity: Future State Journey</title>
+<style>
+  @page { size: A4 landscape; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2933; background: #fff; }
+  .page { max-width: 1280px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { margin: 2px 0 8px; font-size: 12px; color: #52606d; }
+  .persona { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .box { border: 1px solid #d9e0e7; border-radius: 6px; padding: 6px 9px; font-size: 11px; line-height: 1.35; background: #f8fafc; }
+  .box b { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #475569; }
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 4px 0 10px; }
+  .timeline::before { content: ""; position: absolute; left: 3%; right: 3%; top: 15px; height: 4px; background: #2563eb; border-radius: 2px; z-index: 0; }
+  .stage { position: relative; z-index: 1; }
+  .num { width: 32px; height: 32px; margin: 0 auto -16px; position: relative; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; }
+  .card { border: 1px solid #cbd5e1; border-top: 4px solid #2563eb; border-radius: 8px; padding: 22px 9px 8px; background: #fff; height: 100%; }
+  .card h2 { margin: 0 0 6px; font-size: 14px; text-align: center; }
+  .sec { margin-bottom: 6px; padding: 4px 6px; border-radius: 5px; font-size: 11px; line-height: 1.35; }
+  .sec b { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; }
+  .sec ul { margin: 2px 0 0; padding-left: 14px; }
+  .sec li { margin-bottom: 2px; }
+  .action { background: #dbeafe; }
+  .state { background: #ede9fe; }
+  .pain { background: #ffedd5; }
+  .tag { display: inline-block; font-size: 9px; padding: 0 5px; border-radius: 8px; background: #fff; border: 1px solid #94a3b8; margin-right: 3px; }
+  .adv { margin-top: 14px; border: 2px solid #059669; border-radius: 8px; padding: 6px 10px; background: #ecfdf5; }
+  .adv h3 { margin: 0 0 4px; font-size: 13px; }
+  .adv ol { margin: 0; padding-left: 18px; font-size: 11px; line-height: 1.4; }
+  .note { margin-top: 6px; font-size: 9.5px; color: #64748b; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Velocity: Future State Journey</h1>
+<p class="sub">Persona: dispatcher / fleet coordinator. Strategy: reclaim operational simplicity, strip legacy noise, make the tool the fastest for everyday work. Baseline to beat: phone calls and WhatsApp.</p>
+
+<div class="persona">
+  <div class="box"><b>Goal</b>Keep every delivery moving on time by redirecting drivers quickly, and trust the dashboard without calling or messaging drivers.</div>
+  <div class="box"><b>Today's friction (UXR-02, UXR-09; BUG-2044, BUG-2072)</b>Reassigned routes take 8-15 min to reach drivers with no push notification. Completed stops stay "in progress" 20-60 min. She drops out to call or WhatsApp drivers.</div>
+</div>
+
+<div class="timeline">
+  <div class="stage"><div class="num">1</div><div class="card">
+    <h2>Spot the Problem</h2>
+    <div class="sec action"><b>User Action</b><ul>
+      <li>Scan live dashboard -> see true delivery status without calling drivers.</li>
+      <li>Open the at-risk stop -> get context without leaving the screen.</li></ul></div>
+    <div class="sec state"><b>Internal State</b><span class="tag">Mindset</span>Confident; trusts what she sees.<br><span class="tag">System</span>Stop status updates as drivers complete them.</div>
+    <div class="sec pain"><b>Pain Point Addressed</b>Completed stops stuck "in progress" 20-60 min (BUG-2072).</div>
+  </div></div>
+
+  <div class="stage"><div class="num">2</div><div class="card">
+    <h2>Redirect the Driver</h2>
+    <div class="sec action"><b>User Action</b><ul>
+      <li>Reassign the route in few steps -> fix the problem in seconds.</li>
+      <li>Strip legacy options from the flow -> act faster on everyday work.</li></ul></div>
+    <div class="sec state"><b>Internal State</b><span class="tag">Mindset</span>In control; focused, not hunting through menus.<br><span class="tag">System</span>Change saved and sent to the driver at once.</div>
+    <div class="sec pain"><b>Pain Point Addressed</b>Context switching and legacy complexity slowing everyday dispatch.</div>
+  </div></div>
+
+  <div class="stage"><div class="num">3</div><div class="card">
+    <h2>Driver Confirms</h2>
+    <div class="sec action"><b>User Action</b><ul>
+      <li>Watch push delivery and driver acknowledgement -> know the change landed.</li>
+      <li>Skip the follow-up call -> save time and avoid typing errors.</li></ul></div>
+    <div class="sec state"><b>Internal State</b><span class="tag">Mindset</span>Reassured; no need to double-check.<br><span class="tag">System</span>Push notification delivered and acknowledgement shown (target: far below 8-15 min today; H).</div>
+    <div class="sec pain"><b>Pain Point Addressed</b>No push notification; reassignment took 8-15 min to reach drivers (BUG-2044).</div>
+  </div></div>
+
+  <div class="stage"><div class="num">4</div><div class="card">
+    <h2>Keep Deliveries Moving</h2>
+    <div class="sec action"><b>User Action</b><ul>
+      <li>Monitor the whole fleet in one view -> handle more exceptions per shift.</li>
+      <li>Open specialist tools when needed -> keep advanced power without clutter.</li></ul></div>
+    <div class="sec state"><b>Internal State</b><span class="tag">Mindset</span>Calm and proactive instead of reactive.<br><span class="tag">System</span>Dashboard matches the road; specialist tools one step away.</div>
+    <div class="sec pain"><b>Pain Point Addressed</b>Distrust of the dashboard driving calls and WhatsApp (UXR-02, UXR-09).</div>
+  </div></div>
+</div>
+
+<div class="adv">
+  <h3>3 Competitive Advantages over the manual workaround (calls / WhatsApp)</h3>
+  <ol>
+    <li><b>Trusted live status:</b> Open dashboard -> know what is happening without asking drivers.</li>
+    <li><b>Instant push reassignment:</b> Redirect in-app -> drivers get changes without relaying messages.</li>
+    <li><b>One place to work:</b> Stay in Velocity -> fewer manual errors, with specialist tools still available.</li>
+  </ol>
+</div>
+<p class="note">Only the figures in the problem statement (8-15 min, 20-60 min, UXR/BUG references) are sourced. Targets and the stage content are hypotheses to validate in discovery.</p>
+</div>
+</body>
+</html>
