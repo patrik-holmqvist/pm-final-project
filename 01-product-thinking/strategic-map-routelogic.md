@@ -7,34 +7,61 @@ mindmap
   root((Velocity))
     1 Jobs
       Act on at-risk delivery
+        Baseline: time to act, TBD
+        Target H: faster vs baseline
       Re-plan mid-day
+        Baseline: screens per re-plan
       Hand over status
+        Baseline: re-keyed share
       Specialists keep depth
-      KPI: time to act
+        Guardrail: task success
+      Owner: Product / Timing: wk 1-2
     2 Friction
       Context switching
+        Metric: workarounds per shift
+        Method: diary study
       Manual re-keying errors
+        Metric: errors per 100 actions
+        Method: dispatch audit
       Complexity on top tasks
-      KPI: workarounds per shift
-      KPI: error rate
+        Metric: steps per task
+        Method: click paths
+      Risk: High likelihood / High severity
+      Owner: Research / Timing: wk 1-4
     3 Features
       Dispatcher home
+        Effort M / Impact High
       Spreadsheet-free data
+        Effort M / Impact High
       Progressive disclosure
+        Effort M / Impact Med-High
       Inline validation
+        Effort L / Impact Med
       TENSION 1 simple vs power
+      Owner: Design + Eng / Timing: wk 5-6
     4 Commercial
       Retain at-risk customer
+        Metric: renewal outcome
+        Baseline: seats and usage
       Base vs add-on pricing
+        Method: WTP interviews
       Specialist upsell
-      KPI: renewal outcome
+        Guardrail: specialist churn
+      Risk: Med likelihood / High severity
       TENSION 2 one account vs market
+      Owner: Sales + CS / Timing: wk 7
     5 Retention
       Competitor trial
+        Likelihood High / Severity High
       Falling frontline use
+        Indicator: WAU by role
       Specialist backlash
-      Guardrail: specialist task success
+        Likelihood Med / Severity Med
+      New complexity
+        Indicator: time and errors
+      Guardrail: no specialist regression
       TENSION 3 speed vs quality
+      Owner: Product / Timing: wk 8
 ```
 
 Overview above; each section below has a detail diagram. Targets in the diagrams are hypotheses; baselines are still to be captured.
@@ -54,19 +81,29 @@ mindmap
     Dispatcher
       At-risk delivery
         Metric: alert-to-action time
+        Baseline: TBD via timing
+        Target H: faster vs baseline
+        Method: event timestamps
       Mid-day re-plan
         Metric: screens per re-plan
+        Target H: fewer tools
+        Method: shadowing
       Status hand-over
         Metric: re-keyed reports
+        Method: diary study
     Specialist
       Advanced config
         Guardrail: task success
-    Targets H
-      Faster vs baseline
-      Fewer tools per task
-    Method
-      Shadowing
-      Event timestamps
+        Target H: no regression
+        Method: task testing
+    Prioritise
+      Frequency x pain x threat link
+      Source: interviews
+    Owner and timing
+      Product
+      Weeks 1-2
+    Linked
+      TENSION 1
 ```
 
 **Primary: dispatchers / fleet coordinators**
@@ -96,19 +133,30 @@ mindmap
     Context switching
       Fact: users leave product
       Metric: workarounds per shift
+      Baseline: TBD
       Method: diary study
+      Risk: High / High
     Manual errors
       Fact: re-keying mistakes
       Metric: errors per 100 actions
+      Baseline: TBD
       Method: dispatch audit
+      Risk: High / High
     Complexity
       Fact: falling frontline use
       Metric: steps per top task
+      Baseline: TBD
       Method: click paths
+      Risk: Med / High
     Segments
       Account
       Role
       Task
+    Owner and timing
+      Research
+      Weeks 1-4
+    Linked
+      TENSION 3
 ```
 
 - **Context switching (from the hook):** users leave the product for Google, spreadsheets or a competitor to finish everyday tasks.
@@ -136,21 +184,30 @@ mindmap
   root((3 Features))
     Dispatcher home
       Effort M / Impact High
+      Score H: 3 / 5 effort, 5 / 5 impact
       Metric: top-5 task time
+      Method: pilot vs control
       Guardrail: specialist success
     Spreadsheet-free data
       Effort M / Impact High
       Metric: workarounds per shift
+      Method: diary study
       Guardrail: data accuracy
     Progressive disclosure
       Effort M / Impact Med-High
       Target H: no regression
+      Guardrail: specialist CSAT
     Inline validation
       Effort L / Impact Med
       Quick win
+      Metric: errors caught
       Guardrail: false alerts
     Role layouts
       Effort H / Impact Med-High
+      Metric: adoption by role
+    Owner and timing
+      Design + Eng
+      Weeks 5-6
     TENSION 1
       Simplicity vs specialist power
 ```
@@ -197,15 +254,25 @@ mindmap
       Pilot with them
       Metric: renewal outcome
       Baseline: seats and usage
-      Risk: bespoke work
+      Method: account review
+      Risk: Med / High
+      Tradeoff: bespoke work
     Packaging
       Base plan
         Lower churn risk
       Paid add-on
         Simplicity as premium
+      Method: WTP interviews
     Upsell
       Specialist tiers
+      Metric: upgrade rate
       Guardrail: specialist churn
+    Revenue concentration
+      Baseline: account share
+      Source: finance data
+    Owner and timing
+      Sales + CS
+      Week 7
     TENSION 2
       One account vs broad market
 ```
@@ -233,20 +300,32 @@ Pricing options to test (hypotheses): (a) Velocity in base plan, (b) paid add-on
 mindmap
   root((5 Retention))
     Customer leaves
+      Likelihood High / Severity High
       Indicator: account WAU
+      Baseline: 12-week usage
       Mitigation: early pilot
+      Owner: Customer success
     Usage keeps falling
+      Likelihood High / Severity High
       Indicator: WAU by role
       Mitigation: instrument tasks
+      Owner: Product
     Specialist backlash
+      Likelihood Med / Severity Med
       Indicator: task success, CSAT
       Mitigation: co-design
+      Owner: Product + support
     New complexity
+      Likelihood Med / Severity High
       Indicator: time and errors
       Mitigation: usability tests
+      Owner: Design and QA
     Release guardrails
       No specialist regression
       No error increase
+      Pilot beats control
+    Timing
+      Week 8 go / no-go
     TENSION 3
       Speed vs quality
 ```
