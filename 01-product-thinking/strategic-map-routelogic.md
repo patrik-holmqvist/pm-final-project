@@ -27,6 +27,13 @@ mindmap
       Specialist backlash
 ```
 
+## How to read the numbers
+
+- **Fact** = stated in the problem hook (falling frontline usage, a major customer testing a competitor, context switching causing manual errors).
+- **Hypothesis (H)** = proposed by this map; unverified.
+- **Baseline** = a number we must capture before any target is meaningful. No baselines exist in the repo, so every target below is a placeholder of the form "improve vs. baseline", to be set once baselines are measured.
+- **Guardrail** = a metric that must not get worse while we chase the success metric.
+
 ## 1. Core jobs-to-be-done
 
 **Primary: dispatchers / fleet coordinators**
@@ -37,6 +44,17 @@ mindmap
 **Secondary: specialists**
 - When I need advanced configuration or analysis, I want the full toolset to remain available and not be hidden or removed.
 
+**Job details (hypotheses to validate)**
+
+| Job | Trigger | Desired outcome | Success metric | Baseline to capture | How to measure |
+|---|---|---|---|---|---|
+| React to an at-risk delivery | Delay, exception, driver issue | Decision made and applied quickly | Median time from alert to action | Current time per task | Task timing in usability sessions + product event timestamps |
+| Re-plan mid-day | Change of order, route or capacity | Plan updated without leaving the main screen | Number of screens/tools used per re-plan | Current count | Shadowing + session recordings |
+| Report/hand over status | Shift change, customer query | Accurate status without re-keying | Share of reports needing manual re-entry | Current share | Diary study + survey |
+| Specialist configuration (secondary) | Setup, analysis, edge cases | Full tools still reachable | Task completion rate for specialist tasks | Current rate | Task-based testing; guardrail |
+
+Prioritisation hypothesis: rank jobs by frequency x pain x link to the stated threat (falling usage, at-risk customer). Frequency and pain scores come from interviews, not from this document.
+
 ## 2. Friction points in current behavior
 
 - **Context switching (from the hook):** users leave the product for Google, spreadsheets or a competitor to finish everyday tasks.
@@ -44,6 +62,18 @@ mindmap
 - **Complexity (from the hook):** everyday coordination is slowed by complexity; frontline usage is falling.
 - Hypothesis: the same few high-frequency tasks drive most of the workarounds.
 - Hypothesis: errors cluster at hand-offs between tools, not within RouteLogic.
+
+**Friction inventory and measurement (H = hypothesis)**
+
+| Friction | Evidence status | Metric | Baseline to capture | Measurement method |
+|---|---|---|---|---|
+| Leaving the product for spreadsheets/Google | Fact (hook), size unknown | Workarounds per dispatcher per shift | Count per shift | Shadowing, diary study, exit-to-external prompts |
+| Manual re-keying errors | Fact (hook), size unknown | Errors per 100 dispatch actions; rework time | Error rate | Audit of a sample of dispatches vs. source data; customer-reported incidents |
+| Time lost to context switching | Fact (hook), size unknown | Minutes per shift spent switching | Minutes per shift | Time-and-motion study with 6-8 users |
+| Complexity on everyday tasks | Fact (hook) | Clicks/steps and time for top 5 tasks | Steps and seconds per task | Task analysis, click-path analytics |
+| Frontline usage decline | Fact (hook), rate unknown | Weekly active dispatchers; feature adoption by role | Trailing 12-week trend | Product analytics by role and account |
+
+Segmentation to apply to every number: by account (at-risk customer vs. others), by role (dispatcher vs. specialist), by task.
 
 ## 3. Feature ideas: effort vs. impact (all hypotheses)
 
@@ -66,6 +96,18 @@ mindmap
             Low impact
 ```
 
+**Per-idea measurement (targets are hypotheses; set after baselines exist)**
+
+| Idea | What it targets | Success metric | Proposed target (H) | Guardrail | Method |
+|---|---|---|---|---|---|
+| Dispatcher home | Complexity, time to act | Time on top 5 tasks | Meaningful reduction vs. baseline, e.g. aim for a clear double-digit % cut | Specialist task completion does not drop | A/B or pilot cohort vs. control; timed tasks |
+| Spreadsheet-free data flow | Context switching, errors | Workarounds per shift; error rate | Reduction vs. baseline | Data accuracy, import failure rate | Diary study before/after; error audit |
+| Progressive disclosure | Specialist power vs. simplicity | Specialist task success; time to reach advanced tool | No regression vs. baseline (guardrail-first) | Specialist satisfaction | Task testing; specialist interviews |
+| Inline validation | Manual errors | Errors caught before submit | Fewer downstream corrections | False-positive alerts, added friction | Event logs; error audit |
+| Role-based layouts | Both personas | Adoption by role | Higher role-level adoption vs. baseline | Support tickets about "missing" tools | Analytics by role |
+
+Effort sizing (S/M/L) is a hypothesis from product judgement; engineering must re-estimate. Impact rating should be re-scored once friction baselines are captured.
+
 > **TENSION 1: Simplicity vs. specialist power.** Simplifying for the frontline risks alienating specialists; progressive disclosure may satisfy neither. Debate: which persona wins when they conflict?
 
 ## 4. Commercial paths and tradeoffs
@@ -73,6 +115,17 @@ mindmap
 - **Retain the at-risk major customer:** run a tailored pilot with them. Upside: directly addresses the stated threat. Tradeoff: bespoke work may not generalize.
 - **Pricing/packaging:** include Velocity in the base plan or sell as an add-on. Included lowers churn risk but gives up revenue; add-on risks signalling that simplicity is a premium.
 - **Upsell:** specialist tools stay in higher tiers. Tradeoff: gating them could contradict "specialists keep their tools".
+
+**Commercial metrics (all baselines unknown; no revenue data in the repo)**
+
+| Question | Metric | Baseline to capture | Method | Target (H) |
+|---|---|---|---|---|
+| Is the at-risk customer retained? | Renewal outcome; competitor-trial status; seats active | Seats and usage today; renewal date; contract value | Account review with CS/sales; customer interviews | Retain, contingent on pilot success criteria agreed with them |
+| Is Velocity worth paying for? | Willingness to pay; discount requests | Current plan structure and price points | Price-sensitivity interviews, packaging test | Decide base vs. add-on after evidence |
+| Does upsell work without hurting specialists? | Upgrade rate; complaints about gating | Current tier mix | Cohort tracking | No increase in specialist churn (guardrail) |
+| Is revenue concentrated? | Share of revenue from the at-risk account | Account revenue share | Finance data | Informs how much to tailor |
+
+Pricing options to test (hypotheses): (a) Velocity in base plan, (b) paid add-on, (c) included for pilot accounts then packaged. Choose using the data above, not before.
 
 > **TENSION 2: Major customer vs. broad market.** Optimizing for one account may skew the roadmap away from the wider base. Debate: how much do we shape Velocity around that account?
 
@@ -85,6 +138,18 @@ mindmap
 | Specialists feel neglected | Involve them in design; guarantee tool availability |
 | Velocity ships but adds new complexity | Usability testing against everyday tasks before release |
 
+**Early-warning indicators and thresholds**
+
+| Risk | Leading indicator | Baseline to capture | Alert threshold (H) | Owner (proposed) |
+|---|---|---|---|---|
+| Major customer leaves | Weekly active users at that account; escalations; competitor-trial usage | Last 12 weeks of usage | Sustained decline vs. own baseline for several weeks | Customer success |
+| Frontline usage keeps falling | WAU by role; task completion | Trailing 12-week trend | Continued decline after release | Product |
+| Specialists feel neglected | Specialist task success; NPS/CSAT; tool-access tickets | Current scores | Any drop vs. baseline | Product + support |
+| New complexity | Time on task; error rate after release | Pre-release task times | Slower or more errors than baseline | Design/QA |
+| Competitor is simply faster | Head-to-head task time vs. competitor | Benchmark via customer-shared trial or public demo | Gap to competitor on top tasks | Product |
+
+**Release guardrails (proposed):** do not ship broadly if specialist task success regresses, if error rate rises, or if the pilot cohort is no faster than control.
+
 > **TENSION 3: Speed to launch vs. quality.** The hook says launch now, but a rushed release could add errors or confusion and speed up churn. Debate: what is the smallest release that is credibly faster?
 
 ## 6. Discovery next steps
@@ -95,3 +160,21 @@ mindmap
 4. Talk to the at-risk customer about what the competitor does better.
 5. Prototype the dispatcher home and test task time and errors.
 6. Define success and guardrail metrics for the finalized hypothesis (see problem-hook.md, section 7).
+
+**Suggested sequence (hypothesis)**
+
+| Phase | Focus | Output |
+|---|---|---|
+| Weeks 1-2 | Baselines: usage analytics, account review, 6-8 interviews | Filled-in baseline column in every table above |
+| Weeks 3-4 | Shadowing and time-and-motion; specialist interviews | Ranked friction list; must-keep specialist tools |
+| Weeks 5-6 | Prototype dispatcher home; timed task tests | Task-time and error comparison vs. baseline |
+| Week 7 | Pilot plan with at-risk customer; pricing conversations | Agreed pilot success criteria; packaging recommendation |
+| Week 8 | Debate the three tensions with data | Go/no-go inputs for the Velocity hypothesis |
+
+**North-star and guardrail candidates (H):** north-star = time for a dispatcher to complete top everyday tasks; supporting = weekly active dispatchers, workarounds per shift, error rate; guardrails = specialist task success, account retention, support ticket volume.
+
+## Open questions
+
+- What does the at-risk customer's trial of the competitor actually measure, and by when do they decide?
+- Which tasks count as "everyday", and who decides?
+- What decision window and thresholds make a go/no-go credible?
