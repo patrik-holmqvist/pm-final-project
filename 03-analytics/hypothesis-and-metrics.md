@@ -11,6 +11,22 @@
 - **Guardrails:** Reporting CSAT ≥ 4.2, Core Dispatch CSAT ≥ 4.1.
 - **Decision window:** 12 weeks, week-6 check-in.
 
+## Evidence and assumptions
+
+| Figure | Source | Type |
+|---|---|---|
+| 8-15 min reassignment lag; 20-60 min stale status | `02-discovery/ai-synthesis.md` (Platform Sync) | Evidence |
+| UXR-02, UXR-09; BUG-2044, BUG-2072 | Citations copied from `ai-synthesis.md`; not verifiable in this repo | Evidence (unverified IDs) |
+| 31 min/day lost (up from about 9); NPS +18 to −12; 4 of 5 accounts cite complexity (vs 1 of 8) | Module 3 snapshots, quoted in this file | Evidence |
+| Route assignment 8.2 vs 4.0 min; pilot +34% speed | Module 3 snapshots, quoted in this file | Evidence |
+| Handoff 31%, daily report 18%; Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min | Module 3 snapshots, quoted in this file | Evidence |
+| CSAT: Reporting 4.5, Core Dispatch 4.1 (coordinators) / 4.3 (drivers), Compliance 3.9; Financial Suite 86% | Module 3 snapshots, quoted in this file | Evidence |
+| Target 20 min or less (35% cut); floors 4.2 / 4.1; pivot under ~15%; 12 weeks, week-6 check-in | Proposed by me | Hypothesis |
+
+**Data notes**
+- The "69% abandon after route assignment" line conflicts with the funnel: 29% are lost at assignment and 69% by handoff.
+- The NPS was printed as "-12" in the snapshot; I read it as −12 because the drop is stated as 30 points.
+
 ## Pre-work · Hypothesis check
 - **Role , who you are solving for (from M2):** Dispatchers and fleet coordinators at delivery fleets. They reassign routes and monitor live delivery status all day, relying on drivers' real-time updates.
 - **Goal , what this user is ultimately trying to achieve:** Keep every delivery on time by redirecting drivers quickly and trusting the dashboard, without calling or messaging drivers to confirm.
@@ -20,9 +36,9 @@
 - **Value Proposition , the outcome your initiative promised to deliver (M1):** For dispatchers and fleet coordinators, Velocity makes it quicker and easier to keep deliveries moving. Specialists keep their advanced tools, and launching now matters because frontline use is falling and a major customer is testing a competitor.
 
 ## Read your data snapshots
-- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
-- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
-- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _Not applicable to RouteLogic_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _Not applicable to RouteLogic_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _Not applicable to RouteLogic_
 - **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:**
   - Coordinators concentrate on Live Dispatch Board (91%), Route Optimizer (85%) and Compliance Checklist (77%); the rest sits below 45% (Scheduling 42%, AI ETAs 23%).
   - My friction (reassignment lag, stale status) lives in the heavily used dispatch tools, so scheduling's 42% doesn't match it; the damage is trust, not discoverability.
