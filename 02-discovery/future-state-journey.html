@@ -64,7 +64,7 @@
   <div class="box"><b>Goal</b>Keep every delivery moving on time by redirecting drivers quickly, and trust the dashboard without calling or messaging drivers.</div>
   <div class="box"><b>Today's friction (UXR-02, UXR-09; BUG-2044, BUG-2072)</b>Reassigned routes take 8-15 min to reach drivers with no push notification. Completed stops stay "in progress" 20-60 min. She drops out to call or WhatsApp drivers. Drivers need 3 taps across 3 screens to mark a stop delivered (UXR-01; BUG-2055).</div>
 </div>
-<div class="legend">Green boxes = milestone state after each step. Arrows show the desired direction (<span class="up">&uarr;</span> up, <span class="down">&darr;</span> down). "Baseline" comes from research; "Target (H)" is a hypothesis to validate. TBD = baseline not yet measured.</div>
+<div class="legend">Green boxes = milestone state after each step. Arrows show the desired direction (<span class="up">&uarr;</span> up, <span class="down">&darr;</span> down). Evidence = from research (ai-synthesis.md) or Module 3 data. "Target (H)" and all "after" states are hypotheses to validate. TBD = baseline not yet measured.</div>
 
 <div class="grid">
 
@@ -96,7 +96,7 @@
     <div class="kpis">
       <div class="kpi"><span class="ar">&darr;</span><span><span class="nm">Stale "in progress" time</span><span class="bs">Baseline 20-60 min; target (H): minutes</span></span></div>
       <div class="kpi"><span class="ar">&uarr;</span><span><span class="nm">Dashboard status accuracy</span><span class="bs">Baseline TBD; audit vs driver reports</span></span></div>
-      <div class="kpi"><span class="ar">&darr;</span><span><span class="nm">Driver taps to mark delivered</span><span class="bs">Baseline 3 taps / 3 screens; target (H): fewer</span></span></div>
+      <div class="kpi"><span class="ar">&darr;</span><span><span class="nm">Driver taps to mark delivered</span><span class="bs">Baseline 3 taps / 3 screens (driver side, UXR-01); target (H): fewer</span></span></div>
     </div>
     <div class="sells"><b>Why this sells:</b> Trust in the screen is what keeps users in the product instead of the competitor.</div>
   </div>
@@ -193,7 +193,7 @@
         <div class="row">Dashboard <span class="pill amber">doubted</span></div>
         <div class="row">Phone <span class="pill red">&#9742;</span></div>
         <div class="row">WhatsApp <span class="pill red">&#9993;</span></div>
-        <div class="row">Spreadsheet <span class="pill red">&#9638;</span></div></div>
+</div>
       <div class="arr">&rarr;</div>
       <div class="screen a"><div class="t">Future (H)</div>
         <div class="row">One live view <span class="pill green">&#10003;</span></div>
@@ -201,8 +201,8 @@
         <div class="row">Specialist tools <span class="pill grey">+</span></div></div>
     </div>
     <div class="kpis">
-      <div class="kpi"><span class="ar">&uarr;</span><span><span class="nm">Dispatcher trust / satisfaction</span><span class="bs">Baseline TBD; survey (CSAT)</span></span></div>
-      <div class="kpi"><span class="ar">&uarr;</span><span><span class="nm">Frontline weekly active use</span><span class="bs">Falling today (hook); baseline: 12-week trend</span></span></div>
+      <div class="kpi"><span class="ar">&uarr;</span><span><span class="nm">Daily time lost to workarounds (primary)</span><span class="bs">Baseline 31 min/day (M3); target (H): 20 min or less</span></span></div>
+      <div class="kpi"><span class="ar">&rarr;</span><span><span class="nm">Core Dispatch CSAT (guardrail)</span><span class="bs">Baseline 4.1 (M3); floor (H): 4.1 or above</span></span></div>
       <div class="kpi"><span class="ar">&uarr;</span><span><span class="nm">Major-customer retention</span><span class="bs">Customer testing a competitor; renewal outcome</span></span></div>
     </div>
     <div class="sells"><b>Why this sells:</b> Reverses falling usage and gives the at-risk customer a reason to stay.</div>
@@ -219,7 +219,7 @@
     <li><b>One place to work:</b> Stay in Velocity -> fewer manual errors, with specialist tools still available.</li>
   </ol>
 </div>
-<p class="note">Sourced baselines: 8-15 min reassignment lag, 20-60 min stale status, 3 taps across 3 screens (UXR-01/02/09; BUG-2044/2055/2072). Mock screens are illustrative; all targets and "after" states are hypotheses to validate.</p>
+<p class="note">Evidence: 8-15 min reassignment lag, 20-60 min stale status (ai-synthesis.md; UXR-02, UXR-09; BUG-2044, BUG-2072), 3 taps across 3 screens (driver side; UXR-01; BUG-2055), 31 min/day lost and Core Dispatch CSAT 4.1 (Module 3 data). Mock screens are illustrative; all targets and "after" states are hypotheses to validate.</p>
 </div>
 </body>
 </html>

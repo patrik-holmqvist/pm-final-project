@@ -39,7 +39,7 @@
 </head>
 <body>
 <h1>RouteLogic Velocity: Strategic Map</h1>
-<p class="sub">Source: problem-hook.md. Only the items marked Fact come from the hook. Everything else is a hypothesis for discovery. No baselines exist yet, so every target is a placeholder to set after baselines are captured.</p>
+<p class="sub">Source: problem-hook.md. Evidence comes from the hook (Fact) and the Module 3 snapshots (Evidence). Everything else is a hypothesis for discovery. Primary metric: daily time lost to workarounds, 31 min baseline, 20 min or less target (hypothesis). Guardrails: manager Reporting CSAT 4.2 or above, coordinator Core Dispatch CSAT 4.1 or above.</p>
 
 <div class="legend">
   <b>Legend</b>
@@ -49,6 +49,8 @@
   <span class="chip method">Measurement method</span>
   <span class="chip guard">Guardrail</span>
   <span class="chip fact">Fact from hook</span>
+  <span class="chip fact">Evidence: Module 3 data</span>
+  <span class="chip target">Hypothesis: proposed, unverified</span>
   <span class="badge">TENSION</span> <span style="font-size:12px">Strategic tension to debate (red dashed card)</span>
 </div>
 
@@ -71,7 +73,7 @@
 
   <div class="card"><h3>Specialists keep their depth</h3>
     <p>Secondary persona: advanced configuration and analysis must stay available, not hidden or removed.</p>
-    <div class="chips"><span class="chip guard">Guardrail: specialist task success</span><span class="chip baseline">Baseline: current completion rate</span><span class="chip target">Target (H): no regression</span><span class="chip method">Method: task-based testing</span></div></div>
+    <div class="chips"><span class="chip guard">Guardrail: Reporting CSAT 4.2 or above (H floor; baseline 4.5)</span><span class="chip guard">Guardrail: Core Dispatch CSAT 4.1 or above</span><span class="chip method">Method: CSAT survey, task-based testing</span></div></div>
 
   <div class="card"><h3>Prioritise the jobs</h3>
     <p>Rank by frequency x pain x link to the stated threat. Scores come from interviews, not from this map.</p>
@@ -91,7 +93,7 @@
 
   <div class="card"><h3>Time lost switching</h3>
     <p>Minutes per shift spent moving between tools instead of dispatching.</p>
-    <div class="chips"><span class="chip metric">Metric: minutes per shift</span><span class="chip baseline">Baseline: time-and-motion study</span><span class="chip target">Target (H): reduction vs baseline</span><span class="chip method">Method: 6-8 users observed</span></div></div>
+    <div class="chips"><span class="chip metric">Metric: daily time lost to workarounds</span><span class="chip fact">Evidence: 31 min/day baseline (M3)</span><span class="chip target">Target (H): 20 min or less</span><span class="chip method">Method: time-and-motion study, 6-8 users</span></div></div>
 
   <div class="card"><h3>Complexity on everyday tasks</h3>
     <p>Complexity slows everyday coordination, and frontline usage is falling.</p>
@@ -171,11 +173,11 @@
 
   <div class="card tension"><span class="badge">TENSION 3</span><h3>Speed to launch vs quality</h3>
     <p>The hook says launch now, but a rushed release could add errors and speed up churn. What is the smallest release that is credibly faster?</p>
-    <div class="chips"><span class="chip guard">Guardrail: pilot must beat control</span><span class="chip method">Method: go/no-go at end of week 8</span></div></div>
+    <div class="chips"><span class="chip guard">Guardrail: pilot must beat control</span><span class="chip method">Method: go/no-go after 12-week pilot (H)</span></div></div>
 </section>
 
 </div>
 
-<p class="foot">Suggested sequence (hypothesis): weeks 1-2 baselines; 3-4 shadowing and specialist interviews; 5-6 prototype and timed tests; 7 pilot and pricing; 8 debate the tensions and decide go/no-go. Details in strategic-map-routelogic.md.</p>
+<p class="foot">Suggested sequence (hypothesis): weeks 1-2 baselines; 3-4 shadowing and specialist interviews; 5-6 prototype and timed tests; 7 pilot and pricing; 8 debate the tensions; the go/no-go follows the 12-week pilot (hypothesis). Details in strategic-map-routelogic.md.</p>
 </body>
 </html>
