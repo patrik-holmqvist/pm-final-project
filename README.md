@@ -24,6 +24,13 @@
 
 RouteLogic Velocity helps dispatchers and fleet coordinators keep deliveries moving by cutting the daily time lost to manual workarounds.
 
+## Storyline
+
+- **M1 Hook:** RouteLogic is losing share to simpler, faster tools; Velocity must make everyday dispatch quicker and easier.
+- **M2 Persona:** Dispatchers and fleet coordinators who fall back on phone calls and WhatsApp because reassignments and status lag.
+- **M3 Data:** Coordinators lose 31 min/day to workarounds; the biggest leaks are the admin steps around dispatch.
+- **M3 Hypothesis:** Simplifying everyday dispatch work cuts daily time lost from 31 to 20 min or less (hypothesis).
+
 ## How to submit
 
 - In Module 6, open the **Final Project Deliverables Builder** (linked from the Module 6 deck). It pulls your deliverables from this repo, then you add your individual insights and download your presentation as an HTML file.
