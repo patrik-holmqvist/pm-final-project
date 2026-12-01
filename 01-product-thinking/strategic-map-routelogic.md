@@ -1,5 +1,7 @@
 # Strategic Map: RouteLogic Velocity
 
+Visual board with post-it cards and KPI chips: [strategic-map-routelogic.html](strategic-map-routelogic.html) (open in a browser).
+
 Source: [problem-hook.md](problem-hook.md). Nothing here is measured data. Anything not stated in the hook is a **hypothesis** to validate in discovery.
 
 ```mermaid
