@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity: Strategic Map</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: #f4f5f7; color: #1f2933; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { margin: 0 0 14px; color: #52606d; font-size: 14px; max-width: 1100px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 20px; padding: 10px 12px; background: #fff; border: 1px solid #d9e0e7; border-radius: 8px; font-size: 12px; }
+  .legend b { margin-right: 4px; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(230px, 1fr)); gap: 14px; align-items: start; }
+  .col { background: #e6eaf0; border-radius: 10px; padding: 10px; }
+  .col h2 { margin: 0 0 10px; padding: 8px 10px; font-size: 15px; color: #fff; border-radius: 6px; }
+  .c1 h2 { background: #2563eb; } .c2 h2 { background: #7c3aed; } .c3 h2 { background: #059669; }
+  .c4 h2 { background: #b45309; } .c5 h2 { background: #475569; }
+  .col h2 small { display: block; font-weight: 400; font-size: 11px; opacity: .9; }
+  .card { background: #fff9c4; border-radius: 4px; padding: 10px 11px 9px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,.18); }
+  .card:nth-child(odd) { transform: rotate(-.6deg); } .card:nth-child(even) { transform: rotate(.5deg); }
+  .card.tension { background: #ffd9d6; border: 2px dashed #c0392b; }
+  .card h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+  .card p { margin: 0 0 7px; font-size: 12px; line-height: 1.4; }
+  .badge { display: inline-block; margin-bottom: 5px; padding: 1px 7px; background: #c0392b; color: #fff; border-radius: 10px; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10.5px; line-height: 1.3; border: 1px solid transparent; }
+  .metric { background: #dbeafe; border-color: #93c5fd; }
+  .baseline { background: #e5e7eb; border-color: #9ca3af; }
+  .target { background: #dcfce7; border-color: #86efac; }
+  .method { background: #ede9fe; border-color: #c4b5fd; }
+  .guard { background: #ffedd5; border-color: #fdba74; }
+  .fact { background: #fff; border-color: #6b7280; }
+  .legend .chip { font-size: 11px; }
+  .foot { margin-top: 16px; font-size: 12px; color: #52606d; }
+  @media (max-width: 1250px) { .board { grid-template-columns: repeat(2, minmax(230px, 1fr)); } }
+  @media (max-width: 640px) { .board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>RouteLogic Velocity: Strategic Map</h1>
+<p class="sub">Source: problem-hook.md. Only the items marked Fact come from the hook. Everything else is a hypothesis for discovery. No baselines exist yet, so every target is a placeholder to set after baselines are captured.</p>
+
+<div class="legend">
+  <b>Legend</b>
+  <span class="chip metric">Metric</span>
+  <span class="chip baseline">Baseline to capture</span>
+  <span class="chip target">Target (hypothesis)</span>
+  <span class="chip method">Measurement method</span>
+  <span class="chip guard">Guardrail</span>
+  <span class="chip fact">Fact from hook</span>
+  <span class="badge">TENSION</span> <span style="font-size:12px">Strategic tension to debate (red dashed card)</span>
+</div>
+
+<div class="board">
+
+<section class="col c1">
+  <h2>1. Jobs-to-be-done<small>Dispatchers and coordinators; specialists secondary</small></h2>
+
+  <div class="card"><h3>Act on an at-risk delivery</h3>
+    <p>When a delivery is at risk, the dispatcher wants to act within seconds so the fleet keeps moving.</p>
+    <div class="chips"><span class="chip metric">Metric: alert-to-action time</span><span class="chip baseline">Baseline: current time per task</span><span class="chip target">Target (H): faster vs baseline</span><span class="chip method">Method: event timestamps, timed tests</span></div></div>
+
+  <div class="card"><h3>Re-plan mid-day</h3>
+    <p>When orders, routes or capacity change, re-assign or re-route without leaving the main screen.</p>
+    <div class="chips"><span class="chip metric">Metric: screens/tools per re-plan</span><span class="chip baseline">Baseline: current count</span><span class="chip target">Target (H): fewer tools</span><span class="chip method">Method: shadowing</span></div></div>
+
+  <div class="card"><h3>Hand over status accurately</h3>
+    <p>At shift change or customer queries, share status without re-keying data between tools.</p>
+    <div class="chips"><span class="chip metric">Metric: share of reports re-keyed</span><span class="chip baseline">Baseline: current share</span><span class="chip target">Target (H): lower share</span><span class="chip method">Method: diary study, survey</span></div></div>
+
+  <div class="card"><h3>Specialists keep their depth</h3>
+    <p>Secondary persona: advanced configuration and analysis must stay available, not hidden or removed.</p>
+    <div class="chips"><span class="chip guard">Guardrail: specialist task success</span><span class="chip baseline">Baseline: current completion rate</span><span class="chip target">Target (H): no regression</span><span class="chip method">Method: task-based testing</span></div></div>
+
+  <div class="card"><h3>Prioritise the jobs</h3>
+    <p>Rank by frequency x pain x link to the stated threat. Scores come from interviews, not from this map.</p>
+    <div class="chips"><span class="chip method">Method: 6-8 dispatcher interviews</span><span class="chip baseline">Baseline: top-5 task list</span></div></div>
+</section>
+
+<section class="col c2">
+  <h2>2. Friction<small>Workarounds, context switching, manual errors</small></h2>
+
+  <div class="card"><h3>Context switching</h3>
+    <p>Users leave the product for Google, spreadsheets or a competitor to finish everyday tasks.</p>
+    <div class="chips"><span class="chip fact">Fact: stated in hook</span><span class="chip metric">Metric: workarounds per shift</span><span class="chip baseline">Baseline: count per shift</span><span class="chip method">Method: diary study, shadowing</span></div></div>
+
+  <div class="card"><h3>Manual re-keying errors</h3>
+    <p>Copying data between tools introduces mistakes and wastes time. Size of the problem is unknown.</p>
+    <div class="chips"><span class="chip fact">Fact: stated in hook</span><span class="chip metric">Metric: errors per 100 actions</span><span class="chip baseline">Baseline: audit sample</span><span class="chip method">Method: dispatch audit vs source</span></div></div>
+
+  <div class="card"><h3>Time lost switching</h3>
+    <p>Minutes per shift spent moving between tools instead of dispatching.</p>
+    <div class="chips"><span class="chip metric">Metric: minutes per shift</span><span class="chip baseline">Baseline: time-and-motion study</span><span class="chip target">Target (H): reduction vs baseline</span><span class="chip method">Method: 6-8 users observed</span></div></div>
+
+  <div class="card"><h3>Complexity on everyday tasks</h3>
+    <p>Complexity slows everyday coordination, and frontline usage is falling.</p>
+    <div class="chips"><span class="chip fact">Fact: stated in hook</span><span class="chip metric">Metric: steps and seconds per top task</span><span class="chip baseline">Baseline: task analysis</span><span class="chip method">Method: click-path analytics</span></div></div>
+
+  <div class="card"><h3>Where does usage drop?</h3>
+    <p>Hypothesis: a few high-frequency tasks drive most of the workarounds. Segment by account, role and task.</p>
+    <div class="chips"><span class="chip metric">Metric: weekly active dispatchers</span><span class="chip baseline">Baseline: trailing 12 weeks</span><span class="chip method">Method: product analytics by role</span></div></div>
+</section>
+
+<section class="col c3">
+  <h2>3. Features: effort vs impact<small>All ideas are hypotheses</small></h2>
+
+  <div class="card"><h3>Dispatcher home (Medium effort, High impact)</h3>
+    <p>A streamlined start screen with the top everyday tasks. Rank 1 as a big bet.</p>
+    <div class="chips"><span class="chip metric">Metric: top-5 task time</span><span class="chip target">Target (H): clear cut vs baseline</span><span class="chip guard">Guardrail: specialist success</span><span class="chip method">Method: pilot vs control</span></div></div>
+
+  <div class="card"><h3>Spreadsheet-free data flow (Medium, High)</h3>
+    <p>Import and in-product data so users stop copying into spreadsheets. Rank 2.</p>
+    <div class="chips"><span class="chip metric">Metric: workarounds per shift</span><span class="chip target">Target (H): fewer vs baseline</span><span class="chip guard">Guardrail: data accuracy</span><span class="chip method">Method: diary study before/after</span></div></div>
+
+  <div class="card"><h3>Progressive disclosure (Medium, Med-High)</h3>
+    <p>Specialist tools one step away, never removed. Rank 3.</p>
+    <div class="chips"><span class="chip metric">Metric: time to reach advanced tool</span><span class="chip target">Target (H): no regression</span><span class="chip guard">Guardrail: specialist CSAT</span><span class="chip method">Method: task testing</span></div></div>
+
+  <div class="card"><h3>Inline validation (Low, Medium)</h3>
+    <p>Catch manual errors before submit. Quick win. Rank 4.</p>
+    <div class="chips"><span class="chip metric">Metric: errors caught pre-submit</span><span class="chip target">Target (H): fewer downstream fixes</span><span class="chip guard">Guardrail: false alerts</span><span class="chip method">Method: event logs, audit</span></div></div>
+
+  <div class="card tension"><span class="badge">TENSION 1</span><h3>Simplicity vs specialist power</h3>
+    <p>Simplifying for the frontline may alienate specialists; progressive disclosure may satisfy neither. Which persona wins when they conflict?</p>
+    <div class="chips"><span class="chip guard">Guardrail: specialist task success</span><span class="chip method">Method: test both personas on same release</span></div></div>
+</section>
+
+<section class="col c4">
+  <h2>4. Commercial paths<small>Retention, packaging, upsell</small></h2>
+
+  <div class="card"><h3>Retain the at-risk customer</h3>
+    <p>Run a tailored pilot with the customer testing a competitor. Directly addresses the threat, but bespoke work may not generalise.</p>
+    <div class="chips"><span class="chip fact">Fact: customer testing competitor</span><span class="chip metric">Metric: renewal outcome</span><span class="chip baseline">Baseline: seats, usage, renewal date</span><span class="chip method">Method: account review, interviews</span></div></div>
+
+  <div class="card"><h3>Pricing and packaging</h3>
+    <p>Options: Velocity in base plan, paid add-on, or free for pilots then packaged. Decide with evidence, not before.</p>
+    <div class="chips"><span class="chip metric">Metric: willingness to pay</span><span class="chip baseline">Baseline: current plans and prices</span><span class="chip method">Method: pricing interviews</span></div></div>
+
+  <div class="card"><h3>Upsell via specialist tiers</h3>
+    <p>Keep advanced tools in higher tiers. Risk: gating contradicts "specialists keep their tools".</p>
+    <div class="chips"><span class="chip metric">Metric: upgrade rate</span><span class="chip baseline">Baseline: current tier mix</span><span class="chip guard">Guardrail: specialist churn</span><span class="chip method">Method: cohort tracking</span></div></div>
+
+  <div class="card"><h3>Revenue concentration</h3>
+    <p>How much revenue depends on the at-risk account determines how much to tailor Velocity to it.</p>
+    <div class="chips"><span class="chip metric">Metric: account share of revenue</span><span class="chip baseline">Baseline: finance data</span><span class="chip method">Method: finance report</span></div></div>
+
+  <div class="card tension"><span class="badge">TENSION 2</span><h3>Major customer vs broad market</h3>
+    <p>Optimising for one account may skew the roadmap away from the wider base. How much do we shape Velocity around that account?</p>
+    <div class="chips"><span class="chip guard">Guardrail: broad-base adoption</span><span class="chip method">Method: compare pilot vs other accounts</span></div></div>
+</section>
+
+<section class="col c5">
+  <h2>5. Retention risks<small>Early warnings and mitigations</small></h2>
+
+  <div class="card"><h3>Major customer moves to competitor</h3>
+    <p>Mitigate with an early pilot and frequent check-ins; watch their usage weekly.</p>
+    <div class="chips"><span class="chip metric">Metric: account weekly active users</span><span class="chip baseline">Baseline: last 12 weeks</span><span class="chip target">Alert (H): sustained decline</span><span class="chip method">Method: usage dashboard, CS owner</span></div></div>
+
+  <div class="card"><h3>Frontline usage keeps falling</h3>
+    <p>Instrument the key tasks and track usage by role after release.</p>
+    <div class="chips"><span class="chip fact">Fact: usage falling</span><span class="chip metric">Metric: WAU by role</span><span class="chip baseline">Baseline: 12-week trend</span><span class="chip method">Method: product analytics</span></div></div>
+
+  <div class="card"><h3>Specialists feel neglected</h3>
+    <p>Involve them in design and guarantee tool availability.</p>
+    <div class="chips"><span class="chip metric">Metric: specialist CSAT, tool-access tickets</span><span class="chip baseline">Baseline: current scores</span><span class="chip target">Alert (H): any drop</span><span class="chip method">Method: survey, support data</span></div></div>
+
+  <div class="card"><h3>Velocity adds new complexity</h3>
+    <p>Usability-test everyday tasks before release, and compare errors with pre-release levels.</p>
+    <div class="chips"><span class="chip metric">Metric: task time, error rate</span><span class="chip baseline">Baseline: pre-release tasks</span><span class="chip guard">Guardrail: no error increase</span><span class="chip method">Method: usability testing</span></div></div>
+
+  <div class="card tension"><span class="badge">TENSION 3</span><h3>Speed to launch vs quality</h3>
+    <p>The hook says launch now, but a rushed release could add errors and speed up churn. What is the smallest release that is credibly faster?</p>
+    <div class="chips"><span class="chip guard">Guardrail: pilot must beat control</span><span class="chip method">Method: go/no-go at end of week 8</span></div></div>
+</section>
+
+</div>
+
+<p class="foot">Suggested sequence (hypothesis): weeks 1-2 baselines; 3-4 shadowing and specialist interviews; 5-6 prototype and timed tests; 7 pilot and pricing; 8 debate the tensions and decide go/no-go. Details in strategic-map-routelogic.md.</p>
+</body>
+</html>
