@@ -1,5 +1,7 @@
 # Velocity: Future State Journey
 
+The M2 persona's future state: how everyday dispatch moves off phone and WhatsApp and into Velocity.
+
 Visual version: [future-state-journey.html](future-state-journey.html)
 
 **Persona:** Dispatchers and fleet coordinators.
