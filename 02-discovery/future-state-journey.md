@@ -21,7 +21,7 @@ Visual version: [future-state-journey.html](future-state-journey.html)
    - Milestone state after step 1: **The dashboard tells the truth.** Before: stops stay "in progress" 20-60 min. After (hypothesis): stops show Delivered / En route live.
      - Stale "in progress" time down (baseline 20-60 min; target (H): minutes).
      - Dashboard status accuracy up (baseline TBD).
-     - Driver taps to mark delivered down (baseline 3 taps / 3 screens; target (H): fewer).
+     - Driver taps to mark delivered down (baseline 3 taps / 3 screens, driver side, UXR-01; target (H): fewer).
    - Why this sells: Trust in the screen is what keeps users in the product instead of the competitor.
 
 2. **Redirect the Driver**
@@ -54,9 +54,9 @@ Visual version: [future-state-journey.html](future-state-journey.html)
      - Open specialist tools when needed -> keep advanced power without clutter.
    - Internal State: *Mindset:* calm and proactive instead of reactive. *System:* dashboard matches the road; specialist tools one step away.
    - Pain Point Addressed: Distrust of the dashboard driving calls and WhatsApp (UXR-02, UXR-09).
-   - End state after step 4: **Velocity is her default tool.** Today: dashboard doubted, phone, WhatsApp, spreadsheet. Future (hypothesis): one live view, reassign + push, specialist tools.
-     - Dispatcher trust / satisfaction up (baseline TBD; survey).
-     - Frontline weekly active use up (falling today; baseline: 12-week trend).
+   - End state after step 4: **Velocity is her default tool.** Today: dashboard doubted, phone, WhatsApp. Future (hypothesis): one live view, reassign + push, specialist tools.
+     - Daily time lost to workarounds down (primary; baseline 31 min/day, M3; target (H): 20 min or less).
+     - Core Dispatch CSAT held (guardrail; baseline 4.1, M3; floor (H): 4.1 or above).
      - Major-customer retention up (customer is testing a competitor).
    - Why this sells: Reverses falling usage and gives the at-risk customer a reason to stay.
 
