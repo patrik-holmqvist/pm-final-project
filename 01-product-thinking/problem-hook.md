@@ -15,7 +15,9 @@
 
 ## 7. Finalized hypothesis
 
-> Based on qualitative evidence that dispatchers wait 8-15 minutes for reassignments to reach drivers and see stale delivery status for 20-60 minutes (UXR-02, UXR-09; BUG-2044, BUG-2072), and quantitative evidence that coordinators now lose 31 minutes a day to manual workarounds (up from about 9), with NPS down from +18 to -12 and 4 of 5 accounts citing complexity as a churn reason, I believe that simplifying and speeding up everyday dispatch work (route assignment, compliance logging and shift handoff) for dispatchers and fleet coordinators will result in them working inside RouteLogic instead of phoning and WhatsApping drivers, as measured by a 35% reduction (31 to 20 minutes or less) in average daily time lost to manual workarounds. I will protect manager Reporting CSAT (baseline 4.5, floor 4.2) and coordinator Core Dispatch CSAT (baseline 4.1) and make a go/no-go decision after a 12-week pilot with a week-6 check-in.
+> Based on dispatchers waiting 8-15 min for reassignments and seeing stale status for 20-60 min, and coordinators losing 31 min/day to workarounds, I believe simplifying everyday dispatch work for dispatchers and fleet coordinators will move them off phone and WhatsApp, as measured by a 35% cut (31 to 20 min or less) in daily time lost. I will protect manager Reporting CSAT (floor 4.2) and Core Dispatch CSAT (4.1) and decide go/no-go after a 12-week pilot.
+
+**How the hook evolved:** "My Module 1 hook bet on dispatch speed and trust, but the data showed coordinators are happiest with core dispatch and the real leak is the admin work around it, so my bet widened to total time lost to workarounds."
 
 ## Link to full artifact
 
