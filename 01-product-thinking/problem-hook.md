@@ -2,7 +2,7 @@
 
 ## Responses
 - **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
-- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** Losing market share to simpler, faster competitors,
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** Losing market share to simpler, faster competitors.
 - **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** Context switching introducing manual errors and wasting time
 - **Problem hook, summarize the business risk and user pain into one urgent sentence.:** Help fleets deliver faster, or risk losing them to tools that do
 - **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** For dispatchers and fleet coordinators, Velocity makes it quicker and easier to keep deliveries moving. Specialists still have the advanced tools they need, and launching now matters because frontline use is falling and a major customer is testing a competitor.
@@ -19,4 +19,4 @@
 
 ## Link to full artifact
 
-_[link to your Problem Hook Builder export]_
+This file, `01-product-thinking/problem-hook.md`, is the full artifact (no separate builder export).
