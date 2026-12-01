@@ -13,9 +13,9 @@
 - **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** It addresses the obstacle if Velocity makes everyday dispatch tasks simpler and faster. “Keeps deliveries moving” alone is generic, the value should clearly promise less friction for dispatchers, while keeping specialist tools available.
 
 
-## 7. Finalized hypothesis _(complete in Module 3)_
+## 7. Finalized hypothesis
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on qualitative evidence that dispatchers wait 8-15 minutes for reassignments to reach drivers and see stale delivery status for 20-60 minutes (UXR-02, UXR-09; BUG-2044, BUG-2072), and quantitative evidence that coordinators now lose 31 minutes a day to manual workarounds (up from about 9), with NPS down from +18 to -12 and 4 of 5 accounts citing complexity as a churn reason, I believe that simplifying and speeding up everyday dispatch work (route assignment, compliance logging and shift handoff) for dispatchers and fleet coordinators will result in them working inside RouteLogic instead of phoning and WhatsApping drivers, as measured by a 35% reduction (31 to 20 minutes or less) in average daily time lost to manual workarounds. I will protect manager Reporting CSAT (baseline 4.5, floor 4.2) and coordinator Core Dispatch CSAT (baseline 4.1) and make a go/no-go decision after a 12-week pilot with a week-6 check-in.
 
 ## Link to full artifact
 
