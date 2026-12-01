@@ -5,27 +5,39 @@ Source: [problem-hook.md](problem-hook.md). Nothing here is measured data. Anyth
 ```mermaid
 mindmap
   root((Velocity))
-    Jobs
-      Keep deliveries moving
-      Re-route fast
+    1 Jobs
+      Act on at-risk delivery
+      Re-plan mid-day
+      Hand over status
       Specialists keep depth
-    Friction
+      KPI: time to act
+    2 Friction
       Context switching
-      Manual errors
-      Workarounds
-    Features
-      Quick-action dispatch
-      Unified view
-      Progressive depth
-    Commercial
-      Save at-risk customer
-      Packaging
-      Upsell
-    Retention risks
+      Manual re-keying errors
+      Complexity on top tasks
+      KPI: workarounds per shift
+      KPI: error rate
+    3 Features
+      Dispatcher home
+      Spreadsheet-free data
+      Progressive disclosure
+      Inline validation
+      TENSION 1 simple vs power
+    4 Commercial
+      Retain at-risk customer
+      Base vs add-on pricing
+      Specialist upsell
+      KPI: renewal outcome
+      TENSION 2 one account vs market
+    5 Retention
       Competitor trial
-      Falling usage
+      Falling frontline use
       Specialist backlash
+      Guardrail: specialist task success
+      TENSION 3 speed vs quality
 ```
+
+Overview above; each section below has a detail diagram. Targets in the diagrams are hypotheses; baselines are still to be captured.
 
 ## How to read the numbers
 
@@ -35,6 +47,27 @@ mindmap
 - **Guardrail** = a metric that must not get worse while we chase the success metric.
 
 ## 1. Core jobs-to-be-done
+
+```mermaid
+mindmap
+  root((1 Jobs))
+    Dispatcher
+      At-risk delivery
+        Metric: alert-to-action time
+      Mid-day re-plan
+        Metric: screens per re-plan
+      Status hand-over
+        Metric: re-keyed reports
+    Specialist
+      Advanced config
+        Guardrail: task success
+    Targets H
+      Faster vs baseline
+      Fewer tools per task
+    Method
+      Shadowing
+      Event timestamps
+```
 
 **Primary: dispatchers / fleet coordinators**
 - When a delivery is at risk, I want to act in seconds so the fleet keeps moving.
@@ -57,6 +90,27 @@ Prioritisation hypothesis: rank jobs by frequency x pain x link to the stated th
 
 ## 2. Friction points in current behavior
 
+```mermaid
+mindmap
+  root((2 Friction))
+    Context switching
+      Fact: users leave product
+      Metric: workarounds per shift
+      Method: diary study
+    Manual errors
+      Fact: re-keying mistakes
+      Metric: errors per 100 actions
+      Method: dispatch audit
+    Complexity
+      Fact: falling frontline use
+      Metric: steps per top task
+      Method: click paths
+    Segments
+      Account
+      Role
+      Task
+```
+
 - **Context switching (from the hook):** users leave the product for Google, spreadsheets or a competitor to finish everyday tasks.
 - **Manual errors (from the hook):** copying between tools introduces mistakes and wastes time.
 - **Complexity (from the hook):** everyday coordination is slowed by complexity; frontline usage is falling.
@@ -76,6 +130,30 @@ Prioritisation hypothesis: rank jobs by frequency x pain x link to the stated th
 Segmentation to apply to every number: by account (at-risk customer vs. others), by role (dispatcher vs. specialist), by task.
 
 ## 3. Feature ideas: effort vs. impact (all hypotheses)
+
+```mermaid
+mindmap
+  root((3 Features))
+    Dispatcher home
+      Effort M / Impact High
+      Metric: top-5 task time
+      Guardrail: specialist success
+    Spreadsheet-free data
+      Effort M / Impact High
+      Metric: workarounds per shift
+      Guardrail: data accuracy
+    Progressive disclosure
+      Effort M / Impact Med-High
+      Target H: no regression
+    Inline validation
+      Effort L / Impact Med
+      Quick win
+      Guardrail: false alerts
+    Role layouts
+      Effort H / Impact Med-High
+    TENSION 1
+      Simplicity vs specialist power
+```
 
 | Idea | Effort | Impact | Rank |
 |---|---|---|---|
@@ -112,6 +190,26 @@ Effort sizing (S/M/L) is a hypothesis from product judgement; engineering must r
 
 ## 4. Commercial paths and tradeoffs
 
+```mermaid
+mindmap
+  root((4 Commercial))
+    Retain customer
+      Pilot with them
+      Metric: renewal outcome
+      Baseline: seats and usage
+      Risk: bespoke work
+    Packaging
+      Base plan
+        Lower churn risk
+      Paid add-on
+        Simplicity as premium
+    Upsell
+      Specialist tiers
+      Guardrail: specialist churn
+    TENSION 2
+      One account vs broad market
+```
+
 - **Retain the at-risk major customer:** run a tailored pilot with them. Upside: directly addresses the stated threat. Tradeoff: bespoke work may not generalize.
 - **Pricing/packaging:** include Velocity in the base plan or sell as an add-on. Included lowers churn risk but gives up revenue; add-on risks signalling that simplicity is a premium.
 - **Upsell:** specialist tools stay in higher tiers. Tradeoff: gating them could contradict "specialists keep their tools".
@@ -130,6 +228,28 @@ Pricing options to test (hypotheses): (a) Velocity in base plan, (b) paid add-on
 > **TENSION 2: Major customer vs. broad market.** Optimizing for one account may skew the roadmap away from the wider base. Debate: how much do we shape Velocity around that account?
 
 ## 5. Retention risks and mitigations
+
+```mermaid
+mindmap
+  root((5 Retention))
+    Customer leaves
+      Indicator: account WAU
+      Mitigation: early pilot
+    Usage keeps falling
+      Indicator: WAU by role
+      Mitigation: instrument tasks
+    Specialist backlash
+      Indicator: task success, CSAT
+      Mitigation: co-design
+    New complexity
+      Indicator: time and errors
+      Mitigation: usability tests
+    Release guardrails
+      No specialist regression
+      No error increase
+    TENSION 3
+      Speed vs quality
+```
 
 | Risk | Mitigation (hypothesis) |
 |---|---|
