@@ -1,5 +1,16 @@
 # Hypothesis & Success Metrics (Module 3)
 
+## Your hypothesis statement
+
+> Based on dispatchers waiting 8-15 min for reassignments and seeing stale status for 20-60 min, and coordinators losing 31 min/day to workarounds, I believe simplifying everyday dispatch work for dispatchers and fleet coordinators will move them off phone and WhatsApp, as measured by a 35% cut (31 to 20 min or less) in daily time lost. I will protect manager Reporting CSAT (floor 4.2) and Core Dispatch CSAT (4.1) and decide go/no-go after a 12-week pilot.
+
+**Key learning:** "My Module 1 hook bet on dispatch speed and trust, but the data showed coordinators are happiest with core dispatch and the real leak is the admin work around it, so my bet widened to total time lost to workarounds."
+
+**At a glance**
+- **Primary metric:** 31 → 20 min or less of daily time lost (hypothesis).
+- **Guardrails:** Reporting CSAT ≥ 4.2, Core Dispatch CSAT ≥ 4.1.
+- **Decision window:** 12 weeks, week-6 check-in.
+
 ## Pre-work · Hypothesis check
 - **Role , who you are solving for (from M2):** Dispatchers and fleet coordinators at delivery fleets. They reassign routes and monitor live delivery status all day, relying on drivers' real-time updates.
 - **Goal , what this user is ultimately trying to achieve:** Keep every delivery on time by redirecting drivers quickly and trusting the dashboard, without calling or messaging drivers to confirm.
@@ -36,6 +47,4 @@
 - **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Average daily time lost to manual workarounds per coordinator; baseline 31 min, target 20 min or less (hypothesis).
 - **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Manager Reporting CSAT at 4.2 or above (baseline 4.5) and coordinator Core Dispatch CSAT at 4.1 or above.
 - **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** 12 weeks, with a week-6 check-in. Scale if the target is met and no guardrail is breached; pivot if the improvement is under about 15%; kill if there is none by week 12. All targets and thresholds are hypotheses to agree with the team.
-- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on dispatchers waiting 8-15 min for reassignments and seeing stale status for 20-60 min, and coordinators losing 31 min/day to workarounds, I believe simplifying everyday dispatch work for dispatchers and fleet coordinators will move them off phone and WhatsApp, as measured by a 35% cut (31 to 20 min or less) in daily time lost. I will protect manager Reporting CSAT (floor 4.2) and Core Dispatch CSAT (4.1) and decide go/no-go after a 12-week pilot.
-
-  **Key-learning line:** "My Module 1 hook bet on dispatch speed and trust, but the data showed coordinators are happiest with core dispatch and the real leak is the admin work around it, so my bet widened to total time lost to workarounds."
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** See the hypothesis statement at the top.
