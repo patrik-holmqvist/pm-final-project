@@ -29,7 +29,7 @@ RouteLogic Velocity helps dispatchers and fleet coordinators keep deliveries mov
 - **M1 Hook:** RouteLogic is losing share to simpler, faster tools; Velocity must make everyday dispatch quicker and easier.
 - **M2 Persona:** Dispatchers and fleet coordinators who fall back on phone calls and WhatsApp because reassignments and status lag.
 - **M3 Data:** Coordinators lose 31 min/day to workarounds; the biggest leaks are the admin steps around dispatch.
-- **M3 Hypothesis:** Simplifying everyday dispatch work cuts daily time lost from 31 to 20 min or less (hypothesis).
+- **M3 Hypothesis:** Simplifying everyday dispatch work cuts daily time lost to workarounds per coordinator (minutes per day on calls, messages or manual re-entry outside RouteLogic) from 31 to 20 min or less (hypothesis). See `03-analytics/hypothesis-and-metrics.md#primary-success-metric`.
 
 ## How to submit
 
