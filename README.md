@@ -2,6 +2,8 @@
 
 > My final project for Product School's **Product Management** certification: one product concept, **RouteLogic Velocity**, taken from a raw problem to a launch-ready concept across six in-class labs.
 
+**Live pages:** https://patrik-holmqvist.github.io/pm-final-project/ · [Working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html)
+
 ---
 
 ## Deliverables at a glance

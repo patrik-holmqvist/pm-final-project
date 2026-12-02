@@ -4,6 +4,10 @@ Working prototype of the B1 feature from [../prd-and-prototype.md](../prd-and-pr
 
 ## Run it (one step)
 
+Online: https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html (GitHub Pages, deployed from main).
+
+Locally:
+
 Open **`index.html`** in any browser (double-click it). No install, no build, no server.
 
 React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 19 checks).
