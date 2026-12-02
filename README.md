@@ -14,6 +14,7 @@
 | 2 | **Competitive Analysis & Journey Map** | M2 | ☑ | `02-discovery/competitive-and-journey.md` |
 | 3 | **Hypothesis & Success Metrics** | M3 | ☑ | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
+| 4 | **Interactive Roadmap** (Now / Next / Later) | M4 | ☑ | `04-roadmap/roadmap-routelogic.html` |
 | 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
 | 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
