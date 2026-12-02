@@ -7,7 +7,7 @@
 **Key learning:** "My Module 1 hook bet on dispatch speed and trust, but the data showed coordinators are happiest with core dispatch and the real leak is the admin work around it, so my bet widened to total time lost to workarounds."
 
 **At a glance**
-- **Primary metric:** 31 → 20 min or less of daily time lost (hypothesis).
+- **Primary metric:** daily time lost to workarounds, 31 → 20 min or less (hypothesis); see [Primary success metric](#primary-success-metric).
 - **Guardrails:** Reporting CSAT ≥ 4.2, Core Dispatch CSAT ≥ 4.1.
 - **Decision window:** 12 weeks, week-6 check-in.
 
@@ -15,6 +15,32 @@
 - **Method:** time-and-motion study or short self-reported time diary with 6-8 pilot coordinators, compared with a control group.
 - **Proxy:** calls or WhatsApp messages per route change.
 - **Cadence:** baseline before the pilot, then weekly; review at week 6 and week 12.
+
+## Primary success metric
+
+**Metric:** Average daily time lost to manual workarounds per coordinator. Baseline 31 min/day (up from about 9); target 20 min or less, a 35% cut (hypothesis).
+
+**Definition:** Minutes per coordinator per day spent on calls, messages (WhatsApp/SMS) or manual re-entry to confirm routes, reassignments or delivery status outside RouteLogic.
+
+**Why it's the right primary metric**
+- It measures the behaviour we want to change (leaving the product to phone or WhatsApp), not activity inside it.
+- It covers all three leaks (dispatch lag, compliance, handoff), matching the widened bet.
+- It is a leading indicator that should move within weeks, while NPS (+18 to −12) and churn (4 of 5 accounts cite complexity) lag.
+- It ties to the crisis: time lost rose from about 9 to 31 min as NPS fell.
+
+**Supporting evidence**
+- 31 min/day now vs about 9 two years ago; NPS +18 to −12; 4 of 5 accounts vs 1 of 8 citing complexity (Module 3 snapshots).
+- 8-15 min reassignment lag and 20-60 min stale status (`02-discovery/ai-synthesis.md`; UXR-02, UXR-09; BUG-2044, BUG-2072).
+- Route assignment 8.2 vs 4.0 min, Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min (workflow snapshot).
+
+**Supporting signals (not primary)**
+- % of route reassignments confirmed in-app without a call or WhatsApp (product data; baseline to capture).
+- Route-assignment time: 8.2 vs 4.0 min benchmark; pilot showed +34% speed.
+- Workflow completion: 31% reach handoff, 18% file the daily report today.
+
+**Pilot cohort (hypothesis):** Coordinators at pilot accounts, including the at-risk major account, with a control group; baseline captured before the pilot.
+
+**Guardrails:** Manager Reporting CSAT ≥ 4.2 (baseline 4.5); coordinator Core Dispatch CSAT ≥ 4.1.
 
 ## Evidence and assumptions
 
@@ -27,6 +53,7 @@
 | Handoff 31%, daily report 18%; Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min | Module 3 snapshots, quoted in this file | Evidence |
 | CSAT: Reporting 4.5, Core Dispatch 4.1 (coordinators) / 4.3 (drivers), Compliance 3.9; Financial Suite 86% | Module 3 snapshots, quoted in this file | Evidence |
 | Target 20 min or less (35% cut); floors 4.2 / 4.1; pivot under ~15%; 12 weeks, week-6 check-in | Proposed by me | Hypothesis |
+| Pilot cohort with control group; in-app reassignment confirmation rate (baseline to capture) | Proposed by me | Hypothesis |
 | Measurement: time study or diary (6-8 pilot coordinators vs control); calls/WhatsApp per route change; weekly cadence | Proposed by me | Hypothesis |
 
 **Data notes**
@@ -66,7 +93,7 @@
 - **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Dispatchers and fleet coordinators; goal is keeping deliveries moving without calling drivers. Confirmed friction is the time lost around dispatch (31 min/day; route assignment 8.2 vs 4.0 min).
 - **Problem you are solving , one sentence describing the specific friction this initiative removes:** Coordinators lose about 31 minutes a day to slow, hard-to-trust everyday work, so they fall back on phone calls and WhatsApp.
 - **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Coordinators do everyday dispatch work inside RouteLogic instead of phoning or WhatsApping drivers. This attacks the complexity churn reason (4 of 5 accounts) and helps keep the major customer who is testing a competitor.
-- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Average daily time lost to manual workarounds per coordinator; baseline 31 min, target 20 min or less (hypothesis).
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** See the Primary success metric section above.
 - **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Manager Reporting CSAT at 4.2 or above (baseline 4.5) and coordinator Core Dispatch CSAT at 4.1 or above.
 - **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** 12 weeks, with a week-6 check-in. Scale if the target is met and no guardrail is breached; pivot if the improvement is under about 15%; kill if there is none by week 12. All targets and thresholds are hypotheses to agree with the team.
 - **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** See the hypothesis statement at the top.
