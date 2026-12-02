@@ -6,208 +6,254 @@
 <title>Roadmap · RouteLogic Velocity</title>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: #07162C; color: #fff; line-height: 1.5;
-  background-image: radial-gradient(ellipse at 20% 0%, rgba(59,130,246,.16) 0%, transparent 55%), radial-gradient(ellipse at 85% 100%, rgba(52,211,153,.08) 0%, transparent 55%); }
-.wrap { max-width: 1320px; margin: 0 auto; padding: 34px 26px 70px; }
-.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
-.head { background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(7,22,44,.4)); border: 1px solid rgba(96,165,250,.25); border-radius: 16px; padding: 22px 26px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
-@media (max-width: 880px) { .head { grid-template-columns: 1fr; } }
-.head h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; }
-.head .sub { font-size: 14px; margin-top: 6px; color: #dbe7f6; }
-.facts { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-.facts div { padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
-.facts b { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #93c5fd; margin-bottom: 2px; }
-.goal { margin-top: 16px; border-radius: 14px; padding: 14px 18px; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.4); display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
-.goal .k { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #6ee7b7; }
-.goal .t { font-weight: 800; font-size: 16px; }
-.goal .m { font-size: 12.5px; color: #dbe7f6; }
-.goal .big { font-size: 22px; font-weight: 900; color: #6ee7b7; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; font-family: ui-monospace, Menlo, monospace; margin: 18px 0 6px; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 11px; height: 11px; border-radius: 4px; }
-.hint { font-size: 12.5px; color: #dbe7f6; margin-bottom: 12px; }
-.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
-@media (max-width: 980px) { .lanes, .bottom { grid-template-columns: 1fr; } }
-.lane { border-radius: 14px; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.06); padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-.lane.now { --lc: #34d399; } .lane.next { --lc: #60a5fa; } .lane.later { --lc: #94a3b8; }
-.lh { padding: 8px 10px; border-top: 3px solid var(--lc); border-radius: 10px 10px 0 0; background: rgba(255,255,255,.03); font-weight: 900; font-size: 17px; }
-.lh small { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--lc); }
-.rc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-left: 3px solid var(--lc); border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
-.rc:hover { border-color: var(--lc); box-shadow: 0 10px 22px rgba(0,0,0,.3); }
-.rc summary { list-style: none; cursor: pointer; padding: 11px 13px; }
+:root { --blue: #0058A3; --blue-d: #004F93; --blue-l: #E5EFF8; --yellow: #FFDB00; --grey: #F5F5F5; --line: #DFDFDF; --text: #111; --mute: #484848; --green: #0A8A4A; --red: #E00751; }
+body { font-family: "Noto Sans", Verdana, Geneva, sans-serif; background: #fff; color: var(--text); line-height: 1.5; }
+.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 56px; }
+.hero { background: var(--blue); color: #fff; }
+.hero .wrap { padding-top: 30px; padding-bottom: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: center; }
+@media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } }
+.tag { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: #111; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
+.hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.1; margin-top: 12px; }
+.hero p { margin-top: 8px; font-size: 15px; max-width: 58ch; }
+.facts { display: grid; gap: 10px; }
+.fact { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.12); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+.fact .ic { font-size: 24px; color: var(--yellow); }
+.fact b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.goal { margin-top: -18px; background: var(--yellow); border-radius: 16px; padding: 16px 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.12); position: relative; }
+.goal .ic { font-size: 34px; }
+.goal .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.goal .t { font-weight: 800; font-size: 17px; }
+.arrow { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 800; color: var(--blue); }
+.arrow .ic { font-size: 30px; color: var(--blue); }
+.goal .m { font-size: 12.5px; flex-basis: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; background: var(--grey); padding: 6px 12px; border-radius: 999px; }
+.legend .ic { font-size: 16px; }
+.hint { font-size: 12.5px; color: var(--mute); margin-bottom: 14px; }
+.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .lanes { grid-template-columns: 1fr; } }
+.lane { background: var(--grey); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.lh { display: flex; align-items: center; gap: 12px; padding: 6px 6px 2px; }
+.lh .badge { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; color: #fff; }
+.lh h2 { font-size: 22px; font-weight: 800; line-height: 1.1; }
+.lh small { display: block; font-size: 12px; color: var(--mute); font-weight: 400; }
+.now .badge { background: var(--green); } .next .badge { background: var(--blue); } .later .badge { background: #6F6F6F; }
+.now { border-top: 5px solid var(--green); } .next { border-top: 5px solid var(--blue); } .later { border-top: 5px solid #6F6F6F; }
+.rc { background: #fff; border: 1px solid var(--line); border-radius: 14px; transition: box-shadow .15s, border-color .15s; }
+.rc:hover { border-color: var(--blue); box-shadow: 0 6px 16px rgba(0,0,0,.1); }
+.rc summary { list-style: none; cursor: pointer; padding: 14px; }
 .rc summary::-webkit-details-marker { display: none; }
-.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.name { font-weight: 800; font-size: 14px; line-height: 1.3; }
-.code { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #93c5fd; margin-right: 6px; }
-.quad { flex: none; font-family: ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 700; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
-.q-qw { background: rgba(52,211,153,.16); color: #6ee7b7; }
-.q-mp { background: rgba(96,165,250,.16); color: #93c5fd; }
-.q-fi { background: rgba(148,163,184,.18); color: #e2e8f0; }
-.q-ts { background: rgba(251,113,133,.16); color: #fda4af; }
-.why { font-size: 12.5px; color: #dbe7f6; margin-top: 6px; }
-.meters { display: flex; align-items: center; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
-.meter { display: inline-flex; align-items: center; gap: 3px; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: #cbd5e1; }
-.meter b { font-weight: 400; margin-right: 4px; }
-.meter i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); display: inline-block; }
-.meter i.on { background: #fff; border-color: #fff; }
-.more { margin-left: auto; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; color: #93c5fd; }
-.more::after { content: ' +'; }
-.rc[open] .more::after { content: ' \2212'; }
-.body { padding: 10px 13px 12px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.08); }
-.body b { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: #93c5fd; font-weight: 400; }
-.body p { font-size: 12.5px; color: #e6edf7; line-height: 1.45; }
-.bottom { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
-.box { border-radius: 14px; padding: 14px 16px; }
-.box h3 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; font-family: ui-monospace, Menlo, monospace; }
-.box p.note { font-size: 12.5px; color: #dbe7f6; margin-bottom: 10px; }
-.cut { border: 1px dashed rgba(251,113,133,.4); background: rgba(251,113,133,.05); --lc: #fb7185; } .cut h3 { color: #fda4af; }
-.cutgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; align-items: start; }
-.foot { margin-top: 24px; font-size: 12.5px; color: #dbe7f6; text-align: center; }
+.top { display: flex; gap: 12px; align-items: flex-start; }
+.ftype { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-l); color: var(--blue); display: grid; place-items: center; font-size: 22px; flex: none; }
+.cut .ftype { background: #FCE4EC; color: var(--red); }
+.name { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.code { font-size: 11px; font-weight: 700; color: var(--blue); display: block; letter-spacing: .04em; }
+.quad { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; padding: 3px 9px 3px 7px; border-radius: 999px; margin-top: 5px; text-transform: uppercase; letter-spacing: .03em; }
+.quad .ic { font-size: 13px; }
+.q-qw { background: #DDF3E7; color: #076B39; }
+.q-mp { background: var(--blue-l); color: var(--blue-d); }
+.q-fi { background: #E8E8E8; color: #333; }
+.q-ts { background: #FCE4EC; color: #A0063A; }
+.why { font-size: 12.5px; color: var(--mute); margin: 10px 0 0; }
+.gauges { display: flex; gap: 16px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+.g { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }
+.g .ic { font-size: 15px; }
+.g.v { color: var(--blue); } .g.e { color: #8A6D00; }
+.bars { display: inline-flex; gap: 3px; }
+.bars i { width: 14px; height: 8px; border-radius: 3px; background: #E2E2E2; }
+.v .bars i.on { background: var(--blue); } .e .bars i.on { background: var(--yellow); box-shadow: inset 0 0 0 1px #C9AE00; }
+.num { font-weight: 800; font-size: 12px; color: #111; }
+.more { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--blue); }
+.more .ic { transition: transform .15s; }
+.rc[open] .more .ic { transform: rotate(180deg); }
+.body { border-top: 1px solid var(--line); padding: 12px 14px 14px; display: grid; gap: 10px; }
+.body > div { display: flex; gap: 10px; }
+.body .ic { font-size: 18px; color: var(--blue); margin-top: 2px; }
+.body b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.body p { font-size: 12.5px; }
+.cutbox { margin-top: 22px; border-radius: 18px; padding: 14px; background: #FFF4F7; border: 2px dashed #E9A0B8; }
+.cutbox .lh .badge { background: var(--red); }
+.cutgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; align-items: start; margin-top: 10px; }
+.foot { margin-top: 22px; font-size: 12px; color: var(--mute); text-align: center; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="head">
-    <div>
-      <div class="mono" style="font-size:11px;color:#93c5fd;letter-spacing:.1em;text-transform:uppercase">Module 4 · Roadmap</div>
-      <h1>RouteLogic Velocity</h1>
-      <p class="sub">Now / Next / Later roadmap for dispatchers and fleet coordinators: make everyday dispatch work quicker so they stay inside RouteLogic instead of phoning and WhatsApping drivers.</p>
-    </div>
-    <div class="facts">
-      <div><b>Team</b>2 engineers + 1 designer + 1 CS lead</div>
-      <div><b>Now = pilot</b>4 weeks, 3 accounts</div>
-      <div><b>Scoring</b>Value / Effort 1-5, team estimates (hypothesis). B4 and B5 scores are rougher estimates.</div>
-    </div>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 3-3M8 16h8"/></symbol>
+    <symbol id="i-confirm" viewBox="0 0 24 24"><path d="M3 12l4 4L14 8M10 16l1 1L21 7"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-why" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 14c3 0 6 1.5 6 5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-value" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-effort" viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 0 5 5l-9 9-4-4 9-9a4 4 0 0 0-1-1z"/></symbol>
+  </defs>
+</svg>
 
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag"><svg class="ic"><use href="#i-flag"/></svg>Module 4 · Roadmap</span>
+    <h1>RouteLogic Velocity</h1>
+    <p>Now / Next / Later roadmap for dispatchers and fleet coordinators: make everyday dispatch work quicker so they stay inside RouteLogic instead of phoning and WhatsApping drivers.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><svg class="ic"><use href="#i-team"/></svg><div><b>Team</b>2 engineers + 1 designer + 1 CS lead</div></div>
+    <div class="fact"><svg class="ic"><use href="#i-bolt"/></svg><div><b>Now = pilot</b>4 weeks, 3 accounts</div></div>
+    <div class="fact"><svg class="ic"><use href="#i-scale"/></svg><div><b>Scoring</b>Value / Effort 1-5, team estimates (hypothesis). B4 and B5 are rougher estimates.</div></div>
+  </div>
+</div></header>
+
+<main class="wrap">
   <div class="goal">
+    <svg class="ic"><use href="#i-clock"/></svg>
     <div><div class="k">Goal</div><div class="t">Cut daily time lost to manual workarounds per coordinator</div></div>
-    <div class="big">31 → ≤20 min</div>
+    <div class="arrow">31 min<svg class="ic"><use href="#i-next"/></svg>≤20 min</div>
     <div class="m">Target is a hypothesis (35% cut). Baseline 31 min/day, up from ~9 (Module 3 snapshot). Guardrails: manager Reporting CSAT ≥4.2 (baseline 4.5), coordinator Core Dispatch CSAT ≥4.1.</div>
   </div>
 
   <div class="legend">
-    <span><i class="dot" style="background:#6ee7b7"></i>Quick Win (high value, low effort)</span>
-    <span><i class="dot" style="background:#93c5fd"></i>Major Project (high value, high effort)</span>
-    <span><i class="dot" style="background:#e2e8f0"></i>Fill-In (low value, low effort)</span>
-    <span><i class="dot" style="background:#fda4af"></i>Time Sinker (low value, high effort)</span>
+    <span><svg class="ic" style="color:#076B39"><use href="#i-star"/></svg>Quick Win · high value, low effort</span>
+    <span><svg class="ic" style="color:var(--blue)"><use href="#i-layers"/></svg>Major Project · high value, high effort</span>
+    <span><svg class="ic"><use href="#i-plus"/></svg>Fill-In · low value, low effort</span>
+    <span><svg class="ic" style="color:#A0063A"><use href="#i-hourglass"/></svg>Time Sinker · low value, high effort</span>
+    <span><svg class="ic" style="color:var(--blue)"><use href="#i-value"/></svg>Value (blue bars)</span>
+    <span><svg class="ic" style="color:#8A6D00"><use href="#i-effort"/></svg>Effort (yellow bars)</span>
   </div>
-  <p class="hint">Click a card to expand rationale and signal to watch.</p>
+  <p class="hint">Click a card to expand rationale and the signal to watch.</p>
 
   <div class="lanes">
     <section class="lane now" aria-label="Now">
-      <div class="lh"><small>4-week pilot · 3 accounts</small>NOW</div>
+      <div class="lh"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><h2>NOW<small>4-week pilot · 3 accounts</small></h2></div>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B1</span>One-Click Compliance Checklist</div><span class="quad q-qw">QUICK WIN</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-check"/></svg></div><div><span class="code">B1</span><div class="name">One-Click Compliance Checklist</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
         <p class="why">Compliance logging takes 14.6 min vs a 3.0 min benchmark, the biggest funnel leak.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Targets the largest of the three time leaks, which is why it leads the pilot.</p></div>
-        <div><b>Signal to watch</b><p>Compliance task time (baseline 14.6 min; benchmark 3.0). Any target is a hypothesis.</p></div>
-        <div><b>Source</b><p>Module 3 workflow snapshot.</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Targets the largest of the three time leaks, which is why it leads the pilot.</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Compliance task time (baseline 14.6 min; benchmark 3.0). Any target is a hypothesis.</p></span></div>
+        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>Module 3 workflow snapshot.</p></span></div>
       </div></details>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B6</span>Driver Alert Notifications</div><span class="quad q-qw">QUICK WIN</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-bell"/></svg></div><div><span class="code">B6</span><div class="name">Driver Alert Notifications</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
         <p class="why">Push alerts remove the call/WhatsApp confirmation loop.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Reassignments have no push notification today, so dispatchers phone or message drivers to check.</p></div>
-        <div><b>Signal to watch</b><p>% of reassignments confirmed in-app without a call or WhatsApp (baseline to capture).</p></div>
-        <div><b>Source</b><p>ai-synthesis.md (UXR-02, UXR-09).</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Reassignments have no push notification today, so dispatchers phone or message drivers to check.</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>% of reassignments confirmed in-app without a call or WhatsApp (baseline to capture).</p></span></div>
+        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>ai-synthesis.md (UXR-02, UXR-09).</p></span></div>
       </div></details>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B11</span>Reassignment Delivery Confirmation</div><span class="quad q-qw">QUICK WIN</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-confirm"/></svg></div><div><span class="code">B11</span><div class="name">Reassignment Delivery Confirmation</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
         <p class="why">Driver-acknowledged receipt with live dispatcher status, aimed at the 8-15 min lag.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Reassignments take 8-15 min to reach drivers; dispatchers cannot see whether a change landed. Based on the Module 2 findings.</p></div>
-        <div><b>Signal to watch</b><p>Reassignment-to-driver lag (baseline 8-15 min; target is a hypothesis to set with the team).</p></div>
-        <div><b>Source</b><p>ai-synthesis.md (UXR-02, UXR-09; BUG-2044, BUG-2072).</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Reassignments take 8-15 min to reach drivers; dispatchers cannot see whether a change landed. Based on the Module 2 findings.</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Reassignment-to-driver lag (baseline 8-15 min; target is a hypothesis to set with the team).</p></span></div>
+        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>ai-synthesis.md (UXR-02, UXR-09; BUG-2044, BUG-2072).</p></span></div>
       </div></details>
     </section>
 
     <section class="lane next" aria-label="Next">
-      <div class="lh"><small>Following 1-2 sprints</small>NEXT</div>
+      <div class="lh"><div class="badge"><svg class="ic"><use href="#i-next"/></svg></div><h2>NEXT<small>Following 1-2 sprints</small></h2></div>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B3</span>Shift Handoff Wizard</div><span class="quad q-qw">QUICK WIN</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-swap"/></svg></div><div><span class="code">B3</span><div class="name">Shift Handoff Wizard</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
         <p class="why">Handoff takes 11.3 min vs a 4.5 min benchmark; only 31% reach handoff.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Second admin leak around core dispatch. Follows the pilot once compliance and alerts are measured.</p></div>
-        <div><b>Signal to watch</b><p>Handoff time (11.3 vs 4.5 min) and handoff completion (31% today).</p></div>
-        <div><b>Source</b><p>Module 3 workflow snapshot.</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Second admin leak around core dispatch. Follows the pilot once compliance and alerts are measured.</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Handoff time (11.3 vs 4.5 min) and handoff completion (31% today).</p></span></div>
+        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>Module 3 workflow snapshot.</p></span></div>
       </div></details>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B5</span>Step Progress Indicator</div><span class="quad q-fi">FILL-IN</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-steps"/></svg></div><div><span class="code">B5</span><div class="name">Step Progress Indicator</div><span class="quad q-fi"><svg class="ic"><use href="#i-plus"/></svg>Fill-In</span></div></div>
         <p class="why">Shows where a coordinator is in a multi-step task. Cheap polish.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num">1/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Low effort and supports the wizard flows. Value score is an estimate.</p></div>
-        <div><b>Signal to watch</b><p>Workflow completion rate (baseline in snapshot).</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Low effort and supports the wizard flows. Value score is an estimate.</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Workflow completion rate (baseline in snapshot).</p></span></div>
       </div></details>
     </section>
 
     <section class="lane later" aria-label="Later">
-      <div class="lh"><small>Backlog</small>LATER</div>
+      <div class="lh"><div class="badge"><svg class="ic"><use href="#i-clock"/></svg></div><h2>LATER<small>Backlog</small></h2></div>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B2</span>Smart Daily Report Auto-Fill</div><span class="quad q-mp">MAJOR PROJECT</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-report"/></svg></div><div><span class="code">B2</span><div class="name">Smart Daily Report Auto-Fill</div><span class="quad q-mp"><svg class="ic"><use href="#i-layers"/></svg>Major Project</span></div></div>
         <p class="why">Daily report takes 9.7 min vs 3.0 min; high effort and a guardrail risk.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Real leak, but auto-fill touches reporting that managers rate 4.5 CSAT, so it risks the Reporting guardrail (floor 4.2).</p></div>
-        <div><b>Signal to watch</b><p>Daily report time (9.7 vs 3.0 min) and Reporting CSAT.</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Real leak, but auto-fill touches reporting that managers rate 4.5 CSAT, so it risks the Reporting guardrail (floor 4.2).</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Daily report time (9.7 vs 3.0 min) and Reporting CSAT.</p></span></div>
       </div></details>
 
       <details class="rc"><summary>
-        <div class="top"><div class="name"><span class="code">B4</span>Mobile-First Coordinator Dashboard</div><span class="quad q-mp">MAJOR PROJECT</span></div>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-dash"/></svg></div><div><span class="code">B4</span><div class="name">Mobile-First Coordinator Dashboard</div><span class="quad q-mp"><svg class="ic"><use href="#i-layers"/></svg>Major Project</span></div></div>
         <p class="why">A coordinator view built for mobile. Large build; revisit after the pilot.</p>
-        <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="more">details</span></div>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
       </summary><div class="body">
-        <div><b>Rationale</b><p>Score is an estimate. Needs evidence that mobile is where coordinators lose time.</p></div>
-        <div><b>Signal to watch</b><p>To define after the pilot.</p></div>
+        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Score is an estimate. Needs evidence that mobile is where coordinators lose time.</p></span></div>
+        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>To define after the pilot.</p></span></div>
       </div></details>
     </section>
   </div>
 
-  <div class="bottom">
-    <section class="box cut" aria-label="Cut List">
-      <h3>Cut List · not doing now</h3>
-      <p class="note">Low value for the primary metric; revisit only if evidence changes.</p>
-      <div class="cutgrid">
-        <details class="rc"><summary>
-          <div class="top"><div class="name"><span class="code">B7</span>Contextual AI ETA Display</div><span class="quad q-ts">TIME SINKER</span></div>
-          <p class="why">AI/Predictions CSAT is only 2.4.</p>
-          <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="more">details</span></div>
-        </summary><div class="body"><div><b>Why cut</b><p>Users rate AI/Predictions low (CSAT 2.4), and it does not address the confirmation loop.</p></div></div></details>
+  <section class="cutbox" aria-label="Cut List">
+    <div class="lh"><div class="badge"><svg class="ic"><use href="#i-cut"/></svg></div><h2>CUT LIST<small>Not doing now · low value for the primary metric; revisit only if evidence changes</small></h2></div>
+    <div class="cutgrid">
+      <details class="rc cut"><summary>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-pin"/></svg></div><div><span class="code">B7</span><div class="name">Contextual AI ETA Display</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
+        <p class="why">AI/Predictions CSAT is only 2.4.</p>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num">1/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
+      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>Users rate AI/Predictions low (CSAT 2.4), and it does not address the confirmation loop.</p></span></div></div></details>
 
-        <details class="rc"><summary>
-          <div class="top"><div class="name"><span class="code">B8</span>Fleet Analytics Manager View</div><span class="quad q-ts">TIME SINKER</span></div>
-          <p class="why">A Sales ask; Reporting CSAT is already 4.5.</p>
-          <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="more">details</span></div>
-        </summary><div class="body"><div><b>Why cut</b><p>Managers are already satisfied with reporting, and it is not a coordinator workaround.</p></div></div></details>
+      <details class="rc cut"><summary>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-chart"/></svg></div><div><span class="code">B8</span><div class="name">Fleet Analytics Manager View</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
+        <p class="why">A Sales ask; Reporting CSAT is already 4.5.</p>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num">1/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
+      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>Managers are already satisfied with reporting, and it is not a coordinator workaround.</p></span></div></div></details>
 
-        <details class="rc"><summary>
-          <div class="top"><div class="name"><span class="code">B9</span>Compliance Audit Trail Export</div><span class="quad q-ts">TIME SINKER</span></div>
-          <p class="why">Serves managers, not the coordinator leak.</p>
-          <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="more">details</span></div>
-        </summary><div class="body"><div><b>Why cut</b><p>B1 already attacks compliance time for coordinators; export adds scope without moving the primary metric.</p></div></div></details>
+      <details class="rc cut"><summary>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-export"/></svg></div><div><span class="code">B9</span><div class="name">Compliance Audit Trail Export</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
+        <p class="why">Serves managers, not the coordinator leak.</p>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
+      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>B1 already attacks compliance time for coordinators; export adds scope without moving the primary metric.</p></span></div></div></details>
 
-        <details class="rc"><summary>
-          <div class="top"><div class="name"><span class="code">B10</span>In-App Coordinator Training</div><span class="quad q-ts">TIME SINKER</span></div>
-          <p class="why">Training does not fix lag or stale status.</p>
-          <div class="meters"><span class="meter"><b>Value</b><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="meter"><b>Effort</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="more">details</span></div>
-        </summary><div class="body"><div><b>Why cut</b><p>The leaks are product delays, not knowledge gaps, so training would not change the behaviour we target.</p></div></div></details>
-      </div>
-    </section>
-  </div>
+      <details class="rc cut"><summary>
+        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-learn"/></svg></div><div><span class="code">B10</span><div class="name">In-App Coordinator Training</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
+        <p class="why">Training does not fix lag or stale status.</p>
+        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
+      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>The leaks are product delays, not knowledge gaps, so training would not change the behaviour we target.</p></span></div></div></details>
+    </div>
+  </section>
 
   <p class="foot">Targets and scores are hypotheses to agree with the team. Figures: Module 3 snapshots and 02-discovery/ai-synthesis.md. UXR/BUG IDs are citations from the AI synthesis.</p>
-</div>
+</main>
 </body>
 </html>
