@@ -17,6 +17,8 @@
 
 > Based on dispatchers waiting 8-15 min for reassignments and seeing stale status for 20-60 min, and coordinators losing 31 min/day to workarounds, I believe simplifying everyday dispatch work for dispatchers and fleet coordinators will move them off phone and WhatsApp, as measured by a 35% cut (31 to 20 min or less) in daily time lost. I will protect manager Reporting CSAT (floor 4.2) and Core Dispatch CSAT (4.1) and decide go/no-go after a 12-week pilot.
 
+**Primary metric:** minutes per coordinator per day on calls, messages or manual re-entry to confirm routes or status outside RouteLogic. Definition and rationale: `03-analytics/hypothesis-and-metrics.md#primary-success-metric`.
+
 **How the hook evolved:** "My Module 1 hook bet on dispatch speed and trust, but the data showed coordinators are happiest with core dispatch and the real leak is the admin work around it, so my bet widened to total time lost to workarounds."
 
 ## Link to full artifact

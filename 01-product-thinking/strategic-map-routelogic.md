@@ -74,7 +74,7 @@ Overview above; each section below has a detail diagram. Targets in the diagrams
 
 - **Fact** = stated in the problem hook (falling frontline usage, a major customer testing a competitor, context switching causing manual errors).
 - **Hypothesis (H)** = proposed by this map; unverified.
-- **Evidence** = from the Module 3 snapshots (see `03-analytics/hypothesis-and-metrics.md`): daily time lost 31 min, manager Reporting CSAT 4.5, coordinator Core Dispatch CSAT 4.1. Primary metric: daily time lost, target 20 min or less (hypothesis). Guardrails: Reporting CSAT at 4.2 or above, Core Dispatch CSAT at 4.1 or above.
+- **Evidence** = from the Module 3 snapshots (see `03-analytics/hypothesis-and-metrics.md`): daily time lost 31 min, manager Reporting CSAT 4.5, coordinator Core Dispatch CSAT 4.1. Primary metric: Daily time lost to workarounds per coordinator (31 → 20 min or less, hypothesis). Supporting signal: % of reassignments confirmed in-app without call/WhatsApp (baseline to capture). Guardrails: Reporting CSAT at 4.2 or above, Core Dispatch CSAT at 4.1 or above.
 - **Baseline** = a number we must capture before any target is meaningful. Apart from the evidence above, no baselines exist in the repo, so every target below is a placeholder of the form "improve vs. baseline", to be set once baselines are measured.
 - **Guardrail** = a metric that must not get worse while we chase the success metric.
 

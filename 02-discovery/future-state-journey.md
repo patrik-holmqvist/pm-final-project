@@ -44,7 +44,7 @@ Visual version: [future-state-journey.html](future-state-journey.html)
    - Pain Point Addressed: No push notification; reassignment took 8-15 min to reach drivers (BUG-2044).
    - Milestone state after step 3: **Changes reach drivers instantly.** Before: 8-15 min lag, no push, WhatsApp check. After (hypothesis): push delivered, driver acknowledges.
      - Reassignment-to-driver lag down (baseline 8-15 min; target (H): near real time).
-     - Calls/WhatsApp checks per shift down (baseline TBD).
+     - % of reassignments confirmed in-app without call/WhatsApp up (baseline to capture).
      - Manual re-keying errors down (baseline TBD).
    - Why this sells: Removes the workaround itself, so the product replaces WhatsApp rather than competing with it.
 
@@ -55,7 +55,7 @@ Visual version: [future-state-journey.html](future-state-journey.html)
    - Internal State: *Mindset:* calm and proactive instead of reactive. *System:* dashboard matches the road; specialist tools one step away.
    - Pain Point Addressed: Distrust of the dashboard driving calls and WhatsApp (UXR-02, UXR-09).
    - End state after step 4: **Velocity is her default tool.** Today: dashboard doubted, phone, WhatsApp. Future (hypothesis): one live view, reassign + push, specialist tools.
-     - Daily time lost to workarounds down (primary; baseline 31 min/day, M3; target (H): 20 min or less).
+     - Daily time lost to workarounds per coordinator down (primary; baseline 31 min/day, M3; target (H): 20 min or less).
      - Core Dispatch CSAT held (guardrail; baseline 4.1, M3; floor (H): 4.1 or above).
      - Major-customer retention up (customer is testing a competitor).
    - Why this sells: Reverses falling usage and gives the at-risk customer a reason to stay.
