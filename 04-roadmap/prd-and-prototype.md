@@ -2,7 +2,7 @@
 
 **Author:** Patrik Holmqvist · **Status:** Draft · **Target:** High-Fidelity Prototype
 
-Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and the [interactive roadmap](roadmap-routelogic.html). All targets below are hypotheses.
+Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and the [interactive roadmap](roadmap-routelogic.html). Live prototype: [open on GitHub Pages](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html) ([folder](<Routelogic Prototype/README.md>)). All targets below are hypotheses.
 
 ## 1. The Big Picture
 
@@ -21,10 +21,10 @@ Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and th
 2. As a coordinator, I want one confirm tap so that I finish quickly. AC: all required checks done → one tap submits.
 3. As a coordinator, I want to be blocked on missed checks so that records stay valid. AC: submit disabled and the missing check highlighted.
 
-**Screens (3)**
-1. Entry point: task list with a "Compliance due" card, route and driver summary, Start button.
-2. Feature core: pre-filled fields, required-check list, Confirm button.
-3. Confirmation: success state, record summary, elapsed time.
+**Screens (3)** (built as an iOS-style app inside an iPhone frame, with emoji and simple graphics: a 3-step progress bar, a checks progress ring, circular checkmarks)
+1. Entry point: task list with "Compliance due" cards (🚚 route, 🪪 driver, ⚠️ when data is missing), Start button.
+2. Feature core: pre-filled fields, required-check list with progress ring, Confirm button at the bottom.
+3. Confirmation: 🎉 success state, record summary, elapsed time.
 
 **Functional requirements**
 1. Pre-fill route, vehicle, driver on open.
@@ -49,18 +49,20 @@ Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and th
 
 **Edge cases**
 - Required check missed → submit blocked.
-- Source data missing → field blank and flagged.
+- Source data missing → field blank and flagged (⚠️). It does not block Confirm, only unticked checks do.
 - Coordinator abandons midway → nothing saved (draft is a Should).
 - Safety guard: the prototype never auto-ticks a check.
 
 **Decision log**
 1. Time-on-task logging and draft-save demoted to Should, keeping 3 Musts for 2 engineers in 4 weeks.
 2. Validation kept as a Must, because speed must not come from skipped checks.
+3. A missing source field is flagged and left blank but does not block Confirm, because only unticked required checks block. The record shows "Not provided".
+4. Prototype restyled as an iOS app in an iPhone frame, with emoji and simple graphics; behaviour unchanged.
 
 **Evals (hypotheses)**
-1. Time-on-task ≤5 min in prototype tests vs 14.6 min.
-2. 100% of incomplete submissions blocked.
-3. 0 auto-ticked checks.
+1. Time-on-task ≤5 min in prototype tests vs 14.6 min. Not yet measured (hypothesis); the 1 min 34 s on the demo confirmation is sample data.
+2. 100% of incomplete submissions blocked. Prototype tests pass (19/19 in `tests.html`, headless Chrome).
+3. 0 auto-ticked checks. Prototype tests pass (19/19).
 
 ## MoSCoW
 

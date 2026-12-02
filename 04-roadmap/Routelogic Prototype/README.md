@@ -1,6 +1,6 @@
 # RouteLogic Prototype · One-Click Compliance Checklist
 
-Working prototype of the B1 feature from [../prd-and-prototype.md](../prd-and-prototype.md). Mock data only, no external APIs, no login. All targets are hypotheses.
+Working prototype (iOS-style, in an iPhone frame) of the B1 feature from [../prd-and-prototype.md](../prd-and-prototype.md). Mock data only, no external APIs, no login. All targets are hypotheses.
 
 ## Run it (one step)
 
