@@ -11,6 +11,11 @@
 - **Guardrails:** Reporting CSAT ≥ 4.2, Core Dispatch CSAT ≥ 4.1.
 - **Decision window:** 12 weeks, week-6 check-in.
 
+**How we measure it** (all proposed, hypothesis)
+- **Method:** time-and-motion study or short self-reported time diary with 6-8 pilot coordinators, compared with a control group.
+- **Proxy:** calls or WhatsApp messages per route change.
+- **Cadence:** baseline before the pilot, then weekly; review at week 6 and week 12.
+
 ## Evidence and assumptions
 
 | Figure | Source | Type |
@@ -22,6 +27,7 @@
 | Handoff 31%, daily report 18%; Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min | Module 3 snapshots, quoted in this file | Evidence |
 | CSAT: Reporting 4.5, Core Dispatch 4.1 (coordinators) / 4.3 (drivers), Compliance 3.9; Financial Suite 86% | Module 3 snapshots, quoted in this file | Evidence |
 | Target 20 min or less (35% cut); floors 4.2 / 4.1; pivot under ~15%; 12 weeks, week-6 check-in | Proposed by me | Hypothesis |
+| Measurement: time study or diary (6-8 pilot coordinators vs control); calls/WhatsApp per route change; weekly cadence | Proposed by me | Hypothesis |
 
 **Data notes**
 - The "69% abandon after route assignment" line conflicts with the funnel: 29% are lost at assignment and 69% by handoff.
