@@ -24,18 +24,18 @@ window.RL = window.RL || {};
     }
 
     return h("section", { className: "card" },
-      h("button", { type: "button", className: "link", onClick: p.onBack }, "← Back to tasks"),
+      h("button", { type: "button", className: "link", onClick: p.onBack }, "‹ Tasks"),
       h("h1", null, "Compliance checklist"),
       h("p", { className: "lead" }, "Review the pre-filled details, tick every required check, then confirm."),
       h("div", { className: "fields" },
         h(RL.FieldRow, { label: "Route", value: fields.route, original: origin.route, onChange: setField("route") }),
         h(RL.FieldRow, { label: "Vehicle", value: fields.vehicle, original: origin.vehicle, onChange: setField("vehicle") }),
         h(RL.FieldRow, { label: "Driver", value: fields.driver, original: origin.driver, onChange: setField("driver") })),
-      h("h2", null, "Required checks ", h("span", { className: "count" }, (RL.REQUIRED_CHECKS.length - missing.length) + " / " + RL.REQUIRED_CHECKS.length)),
+      h("h2", null, h("span", null, "✅ Required checks"), h(RL.Ring, { done: RL.REQUIRED_CHECKS.length - missing.length, total: RL.REQUIRED_CHECKS.length })),
       h("ul", { className: "checks" }, RL.REQUIRED_CHECKS.map(function (k) {
         return h(RL.CheckItem, { key: k.id, check: k, checked: !!checks[k.id], showErrors: showErrors, onToggle: toggle });
       })),
-      showErrors && !ready ? h("p", { className: "alert", role: "alert" }, missing.length + " required check" + (missing.length > 1 ? "s" : "") + " still open. Confirm stays blocked until all are ticked.") : null,
-      h(RL.Button, { id: "confirm", disabled: !ready, onClick: confirm }, "Confirm compliance"));
+      showErrors && !ready ? h("p", { className: "alert", role: "alert" }, "⚠️ " + missing.length + " required check" + (missing.length > 1 ? "s" : "") + " still open. Confirm stays blocked until all are ticked.") : null,
+      h("div", { className: "dock" }, h(RL.Button, { id: "confirm", disabled: !ready, onClick: confirm }, "Confirm compliance")));
   };
 })();

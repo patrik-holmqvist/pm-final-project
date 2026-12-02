@@ -40,8 +40,16 @@ window.RL = window.RL || {};
       : screen === 1 ? h(RL.ChecklistScreen, { key: taskId, task: task, startWithAttempt: init.attempt, onBack: home, onConfirm: confirm })
       : h(RL.ConfirmationScreen, { record: record, elapsedMs: elapsed, onDone: home });
 
-    return h("div", { className: "app" }, h(RL.Header, { step: screen }), h("main", null, body),
-      h("footer", null, "Mock data only · targets are hypotheses · checks are never auto-ticked"));
+    return h("div", { className: "stage" },
+      h("div", { className: "phone" },
+        h("div", { className: "island" }),
+        h("div", { className: "screen" },
+          h(RL.StatusBar),
+          h(RL.Header, { step: screen }),
+          h("main", { key: screen + (taskId || "") }, body),
+          h("footer", null, "Mock data only · targets are hypotheses · checks are never auto-ticked")),
+        h("div", { className: "home-ind" })),
+      h("p", { className: "caption" }, "RouteLogic Velocity · B1 One-Click Compliance Checklist prototype"));
   };
 
   ReactDOM.createRoot(document.getElementById("root")).render(h(RL.App));
