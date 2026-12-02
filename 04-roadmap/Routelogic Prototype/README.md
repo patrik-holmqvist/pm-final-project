@@ -10,7 +10,7 @@ Locally:
 
 Open **`index.html`** in any browser (double-click it). No install, no build, no server.
 
-React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 19 checks).
+The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 19 checks).
 
 ## Screens
 
@@ -34,7 +34,7 @@ Routelogic Prototype/
     ├── logic.js          PRD rules (canConfirm, isEdited, isMissing)
     ├── data/mock.js      3 mock tasks + 5 required checks
     ├── screens/          the 3 screens
-    ├── components/       Header/Badge/Button, FieldRow, CheckItem
+    ├── components/       StatusBar/Header/Badge/Button/Ring, FieldRow, CheckItem
     └── styles.css
 ```
 
