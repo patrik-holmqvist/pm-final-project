@@ -1,36 +1,70 @@
-# PRD & Prototype Sprint (Module 4)
+# One-Click Compliance Checklist · PRD
 
-## Pick & scope with MoSCoW
-- **The “Now” feature I’m scoping (name + one-line core description):** **B1 One-Click Compliance Checklist**
+**Author:** Patrik Holmqvist · **Status:** Draft · **Target:** High-Fidelity Prototype
 
+Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and the [interactive roadmap](roadmap-routelogic.html). All targets below are hypotheses.
 
-A pre-filled, one-screen checklist that lets a coordinator finish compliance with one confirm tap, cutting the 14.6 min step toward 3.0 min (hypothesis target: 5 min or less).
+## 1. The Big Picture
 
+**Vision:** A coordinator completes compliance on one pre-filled screen with one confirm tap.
 
-**Why it's the right one:**
+**Press release:** RouteLogic Velocity coordinators lose 14.6 min on each compliance step, against a 3.0 min benchmark. The One-Click Compliance Checklist pre-fills route, vehicle and driver, so coordinators review instead of retyping. In the pilot, coordinators confirm in one tap, and required checks still block an incomplete record. Target: 14.6 → ≤5 min (hypothesis).
 
+**Success metrics:**
+- Primary: average daily time lost to manual workarounds per coordinator, 31 → ≤20 min (hypothesis).
+- Guardrail: compliance-record completeness stays at 100% of required checks (no baseline yet; hypothesis).
 
-- **Evidence:** compliance is the largest measured leak (14.6 vs 3.0 min).
-- **Metric:** it moves daily time lost, 31 → ≤20 min (hypothesis).
-- **Feasible:** Value 5, Effort 2, so it fits 2 engineers in 4 weeks.
-- **My finalized Must-Haves (after overriding the AI):** 1. **Pre-fill known fields** (route, vehicle, driver): removes the re-entry behind 14.6 vs 3.0 min.
-2. **One-screen checklist with one confirm tap:** the "one click" itself.
-3. **Required-check validation:** protects compliance-record completeness.
-- **What I demoted from Must → Should/Won’t, and why:** **Moved from Must to Should:**
+## 2. The Details
 
+**User stories**
+1. As a coordinator, I want known fields pre-filled so that I don't retype them. AC: route, vehicle and driver are populated on open.
+2. As a coordinator, I want one confirm tap so that I finish quickly. AC: all required checks done → one tap submits.
+3. As a coordinator, I want to be blocked on missed checks so that records stay valid. AC: submit disabled and the missing check highlighted.
 
-- **Time-on-task logging.** The checklist works without it. It's still worth building early, because it's how we prove the time saved.
-- **Save draft and resume.** Coordinators can finish the checklist in one sitting. It's a convenience, not a need.
+**Screens (3)**
+1. Entry point: task list with a "Compliance due" card, route and driver summary, Start button.
+2. Feature core: pre-filled fields, required-check list, Confirm button.
+3. Confirmation: success state, record summary, elapsed time.
 
+**Functional requirements**
+1. Pre-fill route, vehicle, driver on open.
+2. Show all required checks on one screen.
+3. Disable Confirm until every required check is ticked.
+4. Highlight any unticked required check on a submit attempt.
+5. Submit in one tap once complete.
+6. Show elapsed time on the confirmation screen.
+7. Allow editing of pre-filled values before confirming.
 
-**Why:** a Must is something the feature can't work without. With 2 engineers and 4 weeks, three Musts leave room to finish, and the Shoulds go in only if time allows.
+**Smart behaviors**
+- All fields pre-filled and checks ticked → Confirm enabled.
+- A required check unticked → Confirm disabled, check highlighted.
+- Pre-filled value edited → marked "edited".
+- Data missing for a field → left blank and flagged, never guessed.
 
+**Technical constraints:** no external APIs, no login, useState only, mock data.
 
-**Moved to Won't:** none. Everything from the AI's list stayed in scope, just lower in priority.
+## 3. The Logistics
 
-## Generate your Simplified PRD
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
+**Features out:** audit PDF export (B9), daily report auto-fill (B2), manager analytics (B8), AI-suggested answers (B7), custom templates.
 
-## Prompt-to-prototype sprint
-- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
-- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** _(not filled in)_
+**Edge cases**
+- Required check missed → submit blocked.
+- Source data missing → field blank and flagged.
+- Coordinator abandons midway → nothing saved (draft is a Should).
+- Safety guard: the prototype never auto-ticks a check.
+
+**Decision log**
+1. Time-on-task logging and draft-save demoted to Should, keeping 3 Musts for 2 engineers in 4 weeks.
+2. Validation kept as a Must, because speed must not come from skipped checks.
+
+**Evals (hypotheses)**
+1. Time-on-task ≤5 min in prototype tests vs 14.6 min.
+2. 100% of incomplete submissions blocked.
+3. 0 auto-ticked checks.
+
+## MoSCoW
+
+- **Must:** pre-fill, one-screen one-tap confirm, required-check validation.
+- **Should:** time-on-task capture, save draft and resume, inline edit of pre-filled values.
+- **Could:** mobile polish, remembered defaults, reassignment-aware pre-fill.
+- **Won't:** audit PDF export (B9), daily report auto-fill (B2), manager analytics (B8), AI-suggested answers (B7), custom templates.
