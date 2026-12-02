@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prototype tests</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<h1 style="padding:16px">Prototype tests <small id="summary"></small></h1>
+<ul id="results" style="padding:0 32px;font-family:monospace"></ul>
+<div id="root" style="display:none"></div>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="src/data/mock.js"></script>
+<script src="src/logic.js"></script>
+<script src="src/components/ui.js"></script>
+<script src="src/components/FieldRow.js"></script>
+<script src="src/components/CheckItem.js"></script>
+<script src="src/screens/EntryScreen.js"></script>
+<script src="src/screens/ChecklistScreen.js"></script>
+<script src="src/screens/ConfirmationScreen.js"></script>
+<script src="src/App.js"></script>
+<script>
+// Drives the real UI in the DOM. Open this file in a browser; every line should start with PASS.
+var out = document.getElementById("results"), fails = 0, total = 0;
+function ok(name, cond) {
+  total++; if (!cond) fails++;
+  var li = document.createElement("li"); li.textContent = (cond ? "PASS " : "FAIL ") + name; out.appendChild(li);
+}
+function $(s) { return document.querySelector(s); }
+function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function tick() { return new Promise(function (r) { setTimeout(r, 30); }); }
+async function click(s) { $(s).click(); await tick(); }
+async function type(el, v) {
+  var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); await tick();
+}
+
+(async function () {
+  await tick();
+  ok("entry lists 3 tasks", $$(".task").length === 3);
+
+  await click("#start-t1");
+  ok("pre-fill route/vehicle/driver on open", $$(".field input").map(function (i) { return i.value; }).join("|") === "Route 14 · Depot North → Zone 3|Van VX-204|A. Lindqvist");
+  ok("no check auto-ticked", $$(".check input").every(function (i) { return !i.checked; }));
+  ok("all required checks on one screen", $$(".check").length === RL.REQUIRED_CHECKS.length);
+  ok("confirm disabled with open checks", $("#confirm").getAttribute("aria-disabled") === "true");
+
+  await click("#confirm");
+  ok("blocked submit stays on checklist", !!$("#confirm") && !$("#elapsed"));
+  ok("every unticked required check highlighted", $$(".check.err").length === RL.REQUIRED_CHECKS.length);
+  ok("alert shown", !!$(".alert"));
+
+  var boxes = $$(".check input");
+  for (var i = 0; i < boxes.length - 1; i++) { boxes[i].click(); await tick(); }
+  await click("#confirm");
+  ok("one check missing still blocks", !$("#elapsed") && $$(".check.err").length === 1);
+
+  await type($$(".field input")[1], "Van VX-999");
+  ok("edited marker appears", !!$(".field .badge.edited"));
+  await type($$(".field input")[1], "Van VX-204");
+  ok("edited marker clears when reverted", !$(".field .badge.edited"));
+  await type($$(".field input")[1], "Van VX-999");
+
+  $$(".check input")[boxes.length - 1].click(); await tick();
+  ok("confirm enabled when all ticked", $("#confirm").getAttribute("aria-disabled") === "false");
+  await click("#confirm");
+  ok("one tap submits to confirmation", !!$("#elapsed"));
+  ok("elapsed time shown", /min .* s/.test($("#elapsed").textContent));
+  ok("summary shows edited value + marker", /VX-999/.test($(".summary").textContent) && !!$(".summary .badge.edited"));
+
+  await click("#again");
+  await click("#start-t3");
+  var veh = $$(".field input")[1];
+  ok("missing data left blank, not guessed", veh.value === "");
+  ok("missing data flagged", !!$(".field.flagged .badge.flag"));
+  $$(".check input").forEach(function (b) { b.click(); });
+  await tick();
+  await click("#confirm");
+  ok("flagged field shown as Not provided in record", /Not provided/.test($(".summary").textContent));
+
+  ok("logic: canConfirm false for initial state", RL.canConfirm(RL.initialChecks()) === false);
+  document.getElementById("summary").textContent = fails ? "FAILED " + fails + "/" + total : "ALL PASSED " + total + "/" + total;
+  document.title = fails ? "FAIL" : "PASS";
+})();
+</script>
+</body>
+</html>
