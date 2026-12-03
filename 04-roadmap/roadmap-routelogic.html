@@ -76,6 +76,62 @@ body { font-family: "Noto Sans", Verdana, Geneva, sans-serif; background: #fff; 
 .cutbox .lh .badge { background: var(--red); }
 .cutgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; align-items: start; margin-top: 10px; }
 .foot { margin-top: 22px; font-size: 12px; color: var(--mute); text-align: center; }
+.ctl { margin: 22px 0 10px; display: grid; gap: 12px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; background: var(--grey); padding: 6px; border-radius: 16px; }
+.tabs button { flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 13.5px; border: 0; background: transparent; color: var(--text); padding: 10px 12px; border-radius: 12px; cursor: pointer; }
+.tabs button .ic { font-size: 18px; }
+.tabs button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 3px 8px rgba(0,88,163,.35); }
+.tabs button:focus-visible, .tools select:focus-visible, .tools input:focus-visible, .tools button:focus-visible, .rc summary:focus-visible, .cell button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 5px var(--blue); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.tools label { display: grid; gap: 3px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.tools select, .tools input[type=number], .tools button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
+.tools button { cursor: pointer; } .tools button.on { background: var(--blue-l); border-color: var(--blue); color: var(--blue-d); }
+.tools .chk { display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text); padding-bottom: 7px; }
+.lensnote { background: var(--blue-l); border-radius: 12px; padding: 10px 14px; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
+.lensnote .ic { font-size: 20px; color: var(--blue); margin-top: 1px; }
+.assume { background: #FFF6CC; border: 2px solid var(--yellow); border-radius: 14px; padding: 12px 16px; font-size: 13px; margin-bottom: 14px; }
+.assume b { text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+.tag-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--grey); color: #333; margin: 5px 4px 0 0; }
+.tag-chip .ic { font-size: 12px; }
+.tag-chip.lane-now { background: #DDF3E7; color: #076B39; } .tag-chip.lane-next { background: var(--blue-l); color: var(--blue-d); } .tag-chip.lane-later { background: #E8E8E8; } .tag-chip.lane-cut { background: #FCE4EC; color: #A0063A; }
+.tag-chip.edited { background: var(--yellow); color: #111; }
+.grp { background: var(--grey); border-radius: 18px; padding: 12px; margin-bottom: 14px; }
+.grp > .lh h2 { font-size: 18px; } .grp .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
+.lh .badge.sm { width: 38px; height: 38px; font-size: 20px; background: var(--blue); }
+.empty { font-size: 12.5px; color: var(--mute); padding: 8px; }
+.cap { background: var(--grey); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+.cap h3, .panel h3 { font-size: 15px; margin-bottom: 6px; }
+.capbar { position: relative; height: 26px; border-radius: 8px; background: #fff; border: 1px solid var(--line); display: flex; overflow: hidden; margin: 10px 0 6px; }
+.capbar i { display: block; height: 100%; } .capbar .s-now { background: var(--green); } .capbar .s-next { background: var(--blue); } .capbar .s-later { background: #6F6F6F; }
+.capmark { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #E00751; }
+.capkey { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; } .capkey span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.capkey .k-now::before { background: var(--green); } .capkey .k-next::before { background: var(--blue); } .capkey .k-later::before { background: #6F6F6F; } .capkey .k-cap::before { background: #E00751; }
+.matrix { display: grid; grid-template-columns: 28px 1fr 1fr; grid-template-rows: auto auto 24px; gap: 8px; margin-bottom: 18px; }
+.axis-y { grid-row: 1 / 3; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.axis-x { grid-column: 2 / 4; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.cell { border-radius: 16px; padding: 12px; min-height: 150px; }
+.cell h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; } .cell p.d { font-size: 11.5px; color: var(--mute); margin-bottom: 8px; }
+.cell.c-qw { background: #EAF7F0; } .cell.c-mp { background: var(--blue-l); } .cell.c-fi { background: #F1F1F1; } .cell.c-ts { background: #FFF0F4; }
+.cell ul { list-style: none; display: grid; gap: 6px; }
+.cell li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; }
+.cell li b { color: var(--blue); margin-right: 6px; } .cell li small { display: block; color: var(--mute); font-size: 11px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+.panel ul { margin: 6px 0 0 18px; font-size: 13px; }
+.tw { overflow-x: auto; margin-bottom: 14px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 640px; }
+table.t th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); padding: 6px 8px; border-bottom: 2px solid var(--line); }
+table.t td { padding: 7px 8px; border-bottom: 1px solid var(--line); } table.t td.n, table.t th.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.t tr.sub td { background: var(--grey); font-weight: 700; } table.t tr.cutrow td { color: var(--mute); }
+.ok { color: #076B39; font-weight: 700; } .over { color: #A0063A; font-weight: 700; }
+.rank { display: grid; gap: 6px; }
+.rank div { display: grid; grid-template-columns: 150px 1fr 70px; gap: 10px; align-items: center; font-size: 12.5px; }
+.rank .bar { height: 12px; border-radius: 6px; background: #E2E2E2; overflow: hidden; } .rank .bar i { display: block; height: 100%; background: var(--blue); }
+.inputs { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; }
+.inputs label { display: grid; gap: 3px; font-size: 11px; font-weight: 700; color: var(--mute); } .inputs input { width: 92px; font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; }
+.edit { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; background: #FFFBE0; border-radius: 10px; padding: 8px 10px; } .edit label { font-size: 12px; font-weight: 700; display: flex; gap: 6px; align-items: center; } .edit select { font: inherit; padding: 3px 6px; }
+.dep { background: #FFF6CC; } .dep .ic { color: #8A6D00 !important; }
+@media (max-width: 640px) { .matrix { grid-template-columns: 1fr; } .axis-y, .axis-x { display: none; } .rank div { grid-template-columns: 90px 1fr 54px; } .wrap { padding: 0 14px 40px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -133,6 +189,25 @@ body { font-family: "Noto Sans", Verdana, Geneva, sans-serif; background: #fff; 
     <div class="m">Target is a hypothesis (35% cut). Baseline 31 min/day, up from ~9 (Module 3 snapshot). Guardrails: manager Reporting CSAT ≥4.2 (baseline 4.5), coordinator Core Dispatch CSAT ≥4.1.</div>
   </div>
 
+  <section class="ctl" aria-label="Roadmap lenses and controls">
+    <div class="tabs" role="tablist" aria-label="Lens" id="tabs">
+      <button type="button" role="tab" id="tab-product" data-lens="product" aria-controls="app"><svg class="ic"><use href="#i-flag"/></svg>Product</button>
+      <button type="button" role="tab" id="tab-eng" data-lens="eng" aria-controls="app"><svg class="ic"><use href="#i-effort"/></svg>Engineering</button>
+      <button type="button" role="tab" id="tab-cs" data-lens="cs" aria-controls="app"><svg class="ic"><use href="#i-team"/></svg>Customer / CS</button>
+      <button type="button" role="tab" id="tab-exec" data-lens="exec" aria-controls="app"><svg class="ic"><use href="#i-scale"/></svg>Executive</button>
+      <button type="button" role="tab" id="tab-cost" data-lens="cost" aria-controls="app"><svg class="ic"><use href="#i-chart"/></svg>Cost (assumption)</button>
+    </div>
+    <div class="lensnote" id="lensnote" aria-live="polite"></div>
+    <div class="tools">
+      <label>Sort by<select id="f-sort"><option value="plan">Plan order (lane)</option><option value="value">Value (high first)</option><option value="effort">Effort (low first)</option><option value="ratio">Value ÷ Effort (high first)</option></select></label>
+      <label>Lane<select id="f-lane"><option value="all">All lanes</option><option value="now">Now</option><option value="next">Next</option><option value="later">Later</option><option value="cut">Cut</option></select></label>
+      <label>Quadrant<select id="f-quad"><option value="all">All quadrants</option><option value="qw">Quick Win</option><option value="mp">Major Project</option><option value="fi">Fill-In</option><option value="ts">Time Sinker</option></select></label>
+      <label>Origin<select id="f-origin"></select></label>
+      <label class="chk"><input type="checkbox" id="f-edit"> Edit Value / Effort</label>
+      <button type="button" id="f-reset">Reset edits</button>
+    </div>
+  </section>
+
   <div class="legend">
     <span><svg class="ic" style="color:#076B39"><use href="#i-star"/></svg>Quick Win · high value, low effort</span>
     <span><svg class="ic" style="color:var(--blue)"><use href="#i-layers"/></svg>Major Project · high value, high effort</span>
@@ -141,119 +216,242 @@ body { font-family: "Noto Sans", Verdana, Geneva, sans-serif; background: #fff; 
     <span><svg class="ic" style="color:var(--blue)"><use href="#i-value"/></svg>Value (blue bars)</span>
     <span><svg class="ic" style="color:#8A6D00"><use href="#i-effort"/></svg>Effort (yellow bars)</span>
   </div>
-  <p class="hint">Click a card to expand rationale and the signal to watch.</p>
+  <p class="hint" id="hint">Click a card to expand rationale and the signal to watch.</p>
 
-  <div class="lanes">
-    <section class="lane now" aria-label="Now">
-      <div class="lh"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><h2>NOW<small>4-week pilot · 3 accounts</small></h2></div>
+  <div id="app" role="tabpanel" aria-live="polite"></div>
 
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-check"/></svg></div><div><span class="code">B1</span><div class="name">One-Click Compliance Checklist</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
-        <p class="why">Compliance logging takes 14.6 min vs a 3.0 min benchmark, the biggest funnel leak.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Targets the largest of the three time leaks, which is why it leads the pilot.</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Compliance task time (baseline 14.6 min; benchmark 3.0). Any target is a hypothesis.</p></span></div>
-        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>Module 3 workflow snapshot.</p></span></div>
-      </div></details>
-
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-bell"/></svg></div><div><span class="code">B6</span><div class="name">Driver Alert Notifications</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
-        <p class="why">Push alerts remove the call/WhatsApp confirmation loop.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Reassignments have no push notification today, so dispatchers phone or message drivers to check.</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>% of reassignments confirmed in-app without a call or WhatsApp (baseline to capture).</p></span></div>
-        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>ai-synthesis.md (UXR-02, UXR-09).</p></span></div>
-      </div></details>
-
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-confirm"/></svg></div><div><span class="code">B11</span><div class="name">Reassignment Delivery Confirmation</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
-        <p class="why">Driver-acknowledged receipt with live dispatcher status, aimed at the 8-15 min lag.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Reassignments take 8-15 min to reach drivers; dispatchers cannot see whether a change landed. Based on the Module 2 findings.</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Reassignment-to-driver lag (baseline 8-15 min; target is a hypothesis to set with the team).</p></span></div>
-        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>ai-synthesis.md (UXR-02, UXR-09; BUG-2044, BUG-2072).</p></span></div>
-      </div></details>
-    </section>
-
-    <section class="lane next" aria-label="Next">
-      <div class="lh"><div class="badge"><svg class="ic"><use href="#i-next"/></svg></div><h2>NEXT<small>Following 1-2 sprints</small></h2></div>
-
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-swap"/></svg></div><div><span class="code">B3</span><div class="name">Shift Handoff Wizard</div><span class="quad q-qw"><svg class="ic"><use href="#i-star"/></svg>Quick Win</span></div></div>
-        <p class="why">Handoff takes 11.3 min vs a 4.5 min benchmark; only 31% reach handoff.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Second admin leak around core dispatch. Follows the pilot once compliance and alerts are measured.</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Handoff time (11.3 vs 4.5 min) and handoff completion (31% today).</p></span></div>
-        <div><svg class="ic"><use href="#i-doc"/></svg><span><b>Source</b><p>Module 3 workflow snapshot.</p></span></div>
-      </div></details>
-
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-steps"/></svg></div><div><span class="code">B5</span><div class="name">Step Progress Indicator</div><span class="quad q-fi"><svg class="ic"><use href="#i-plus"/></svg>Fill-In</span></div></div>
-        <p class="why">Shows where a coordinator is in a multi-step task. Cheap polish.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num">1/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Low effort and supports the wizard flows. Value score is an estimate.</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Workflow completion rate (baseline in snapshot).</p></span></div>
-      </div></details>
-    </section>
-
-    <section class="lane later" aria-label="Later">
-      <div class="lh"><div class="badge"><svg class="ic"><use href="#i-clock"/></svg></div><h2>LATER<small>Backlog</small></h2></div>
-
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-report"/></svg></div><div><span class="code">B2</span><div class="name">Smart Daily Report Auto-Fill</div><span class="quad q-mp"><svg class="ic"><use href="#i-layers"/></svg>Major Project</span></div></div>
-        <p class="why">Daily report takes 9.7 min vs 3.0 min; high effort and a guardrail risk.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Real leak, but auto-fill touches reporting that managers rate 4.5 CSAT, so it risks the Reporting guardrail (floor 4.2).</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>Daily report time (9.7 vs 3.0 min) and Reporting CSAT.</p></span></div>
-      </div></details>
-
-      <details class="rc"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-dash"/></svg></div><div><span class="code">B4</span><div class="name">Mobile-First Coordinator Dashboard</div><span class="quad q-mp"><svg class="ic"><use href="#i-layers"/></svg>Major Project</span></div></div>
-        <p class="why">A coordinator view built for mobile. Large build; revisit after the pilot.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body">
-        <div><svg class="ic"><use href="#i-why"/></svg><span><b>Rationale</b><p>Score is an estimate. Needs evidence that mobile is where coordinators lose time.</p></span></div>
-        <div><svg class="ic"><use href="#i-eye"/></svg><span><b>Signal to watch</b><p>To define after the pilot.</p></span></div>
-      </div></details>
-    </section>
-  </div>
-
-  <section class="cutbox" aria-label="Cut List">
-    <div class="lh"><div class="badge"><svg class="ic"><use href="#i-cut"/></svg></div><h2>CUT LIST<small>Not doing now · low value for the primary metric; revisit only if evidence changes</small></h2></div>
-    <div class="cutgrid">
-      <details class="rc cut"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-pin"/></svg></div><div><span class="code">B7</span><div class="name">Contextual AI ETA Display</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
-        <p class="why">AI/Predictions CSAT is only 2.4.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num">1/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>Users rate AI/Predictions low (CSAT 2.4), and it does not address the confirmation loop.</p></span></div></div></details>
-
-      <details class="rc cut"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-chart"/></svg></div><div><span class="code">B8</span><div class="name">Fleet Analytics Manager View</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
-        <p class="why">A Sales ask; Reporting CSAT is already 4.5.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num">1/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>Managers are already satisfied with reporting, and it is not a coordinator workaround.</p></span></div></div></details>
-
-      <details class="rc cut"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-export"/></svg></div><div><span class="code">B9</span><div class="name">Compliance Audit Trail Export</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
-        <p class="why">Serves managers, not the coordinator leak.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>B1 already attacks compliance time for coordinators; export adds scope without moving the primary metric.</p></span></div></div></details>
-
-      <details class="rc cut"><summary>
-        <div class="top"><div class="ftype"><svg class="ic"><use href="#i-learn"/></svg></div><div><span class="code">B10</span><div class="name">In-App Coordinator Training</div><span class="quad q-ts"><svg class="ic"><use href="#i-hourglass"/></svg>Time Sinker</span></div></div>
-        <p class="why">Training does not fix lag or stale status.</p>
-        <div class="gauges"><span class="g v"><svg class="ic"><use href="#i-value"/></svg>Value<span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2/5</span></span><span class="g e"><svg class="ic"><use href="#i-effort"/></svg>Effort<span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3/5</span></span><span class="more">Details<svg class="ic"><use href="#i-down"/></svg></span></div>
-      </summary><div class="body"><div><svg class="ic"><use href="#i-why"/></svg><span><b>Why cut</b><p>The leaks are product delays, not knowledge gaps, so training would not change the behaviour we target.</p></span></div></div></details>
-    </div>
-  </section>
-
-  <p class="foot">Targets and scores are hypotheses to agree with the team. Figures: Module 3 snapshots and 02-discovery/ai-synthesis.md. UXR/BUG IDs are citations from the AI synthesis.</p>
+  <p class="foot">Targets and scores are hypotheses to agree with the team. Figures: Module 3 snapshots and 02-discovery/ai-synthesis.md. UXR/BUG IDs are citations from the AI synthesis. Quadrant rule used on this page: Value ≥4 is high (Quick Win if Effort ≤3, else Major Project); Value ≤2 is low (Fill-In if Effort ≤2, else Time Sinker); Value 3 is a judgement call (Fill-In if Effort ≤3, else Major Project). Origins, dependencies and all cost numbers are assumptions to confirm with the team; the repo holds no cost data.</p>
 </main>
+
+<script>
+(function () {
+  "use strict";
+  var LS_KEY = "rl-roadmap-lenses-v1";
+  var ORIGINS = { coord: "Coordinator research (M2)", data: "Usage & CSAT data (M3)", team: "Team idea / estimate", sales: "Sales ask", none: "Not sourced in repo" };
+  var PAINS = { compliance: ["Compliance logging", "i-check"], reassign: ["Reassignment & confirmation", "i-confirm"], handoff: ["Shift handoff", "i-swap"], reporting: ["Daily reporting", "i-report"], general: ["Cross-cutting / other", "i-dash"] };
+  var LANES = { now: "Now", next: "Next", later: "Later", cut: "Cut" };
+  var QUADS = { qw: ["q-qw", "i-star", "Quick Win", "High value, low effort"], mp: ["q-mp", "i-layers", "Major Project", "High value, high effort"], fi: ["q-fi", "i-plus", "Fill-In", "Low value, low effort"], ts: ["q-ts", "i-hourglass", "Time Sinker", "Low value, high effort"] };
+  var LENS_NOTE = {
+    product: ["i-flag", "Product lens: the plan by lane (Now / Next / Later / Cut), each card tied to the pain it removes and the metric signal to watch."],
+    eng: ["i-effort", "Engineering lens: grouped by effort, with dependencies and risks (hypotheses to confirm with engineering) and the 2-engineer pilot capacity."],
+    cs: ["i-team", "Customer / CS lens: grouped by the pain coordinators feel, or by who asked for it. Origins are our best reading of the repo, to confirm."],
+    exec: ["i-scale", "Executive lens: the Value vs Effort matrix, the goal and guardrails, and what is cut and why."],
+    cost: ["i-chart", "Cost lens: ASSUMPTION-based. Effort 1-5 maps to editable engineer-weeks and an editable day rate. The repo holds no real cost data."]
+  };
+  var DEFAULT_WEEKS = { 1: 0.5, 2: 1, 3: 2, 4: 3.5, 5: 5 };
+
+  var F = [
+    { c: "B1", n: "One-Click Compliance Checklist", i: "i-check", lane: "now", v: 5, e: 2, pain: "compliance", org: "data", why: "Compliance logging takes 14.6 min vs a 3.0 min benchmark, the biggest funnel leak.", rat: "Targets the largest of the three time leaks, which is why it leads the pilot.", sig: "Compliance task time (baseline 14.6 min; benchmark 3.0). Any target is a hypothesis.", src: "Module 3 workflow snapshot.", dep: "Needs reliable route, vehicle and driver source data for the pre-fill (PRD: missing data is flagged, never guessed)." },
+    { c: "B6", n: "Driver Alert Notifications", i: "i-bell", lane: "now", v: 4, e: 2, pain: "reassign", org: "coord", why: "Push alerts remove the call/WhatsApp confirmation loop.", rat: "Reassignments have no push notification today, so dispatchers phone or message drivers to check.", sig: "% of reassignments confirmed in-app without a call or WhatsApp (baseline to capture).", src: "ai-synthesis.md (UXR-02, UXR-09).", dep: "Needs a push channel to drivers (assumed driver app; to confirm)." },
+    { c: "B11", n: "Reassignment Delivery Confirmation", i: "i-confirm", lane: "now", v: 5, e: 3, pain: "reassign", org: "coord", why: "Driver-acknowledged receipt with live dispatcher status, aimed at the 8-15 min lag.", rat: "Reassignments take 8-15 min to reach drivers; dispatchers cannot see whether a change landed. Based on the Module 2 findings.", sig: "Reassignment-to-driver lag (baseline 8-15 min; target is a hypothesis to set with the team).", src: "ai-synthesis.md (UXR-02, UXR-09; BUG-2044, BUG-2072).", dep: "Depends on the driver app returning an acknowledgement (to confirm); weak signal may delay receipts (assumption)." },
+    { c: "B3", n: "Shift Handoff Wizard", i: "i-swap", lane: "next", v: 4, e: 3, pain: "handoff", org: "data", why: "Handoff takes 11.3 min vs a 4.5 min benchmark; only 31% reach handoff.", rat: "Second admin leak around core dispatch. Follows the pilot once compliance and alerts are measured.", sig: "Handoff time (11.3 vs 4.5 min) and handoff completion (31% today).", src: "Module 3 workflow snapshot.", dep: "May reuse the B1 checklist pattern (to confirm)." },
+    { c: "B5", n: "Step Progress Indicator", i: "i-steps", lane: "next", v: 3, e: 1, pain: "general", org: "team", why: "Shows where a coordinator is in a multi-step task. Cheap polish.", rat: "Low effort and supports the wizard flows. Value score is an estimate.", sig: "Workflow completion rate (baseline in snapshot).", src: "", dep: "Supports the B1 and B3 wizard flows; small." },
+    { c: "B2", n: "Smart Daily Report Auto-Fill", i: "i-report", lane: "later", v: 4, e: 5, pain: "reporting", org: "data", why: "Daily report takes 9.7 min vs 3.0 min; high effort and a guardrail risk.", rat: "Real leak, but auto-fill touches reporting that managers rate 4.5 CSAT, so it risks the Reporting guardrail (floor 4.2).", sig: "Daily report time (9.7 vs 3.0 min) and Reporting CSAT.", src: "", dep: "Touches reporting data; risk to the Reporting CSAT guardrail (floor 4.2)." },
+    { c: "B4", n: "Mobile-First Coordinator Dashboard", i: "i-dash", lane: "later", v: 3, e: 5, pain: "general", org: "team", why: "A coordinator view built for mobile. Large build; revisit after the pilot.", rat: "Score is an estimate. Needs evidence that mobile is where coordinators lose time.", sig: "To define after the pilot.", src: "", dep: "Needs a mobile layout across dispatch screens; rough estimate." },
+    { c: "B7", n: "Contextual AI ETA Display", i: "i-pin", lane: "cut", v: 1, e: 3, pain: "general", org: "data", why: "AI/Predictions CSAT is only 2.4.", cutWhy: "Users rate AI/Predictions low (CSAT 2.4), and it does not address the confirmation loop.", dep: "Depends on prediction quality; current AI/Predictions CSAT is 2.4." },
+    { c: "B8", n: "Fleet Analytics Manager View", i: "i-chart", lane: "cut", v: 1, e: 4, pain: "reporting", org: "sales", why: "A Sales ask; Reporting CSAT is already 4.5.", cutWhy: "Managers are already satisfied with reporting, and it is not a coordinator workaround.", dep: "Needs fleet-level data aggregation (to confirm)." },
+    { c: "B9", n: "Compliance Audit Trail Export", i: "i-export", lane: "cut", v: 2, e: 3, pain: "compliance", org: "none", why: "Serves managers, not the coordinator leak.", cutWhy: "B1 already attacks compliance time for coordinators; export adds scope without moving the primary metric.", dep: "Export format and audit requirements are not defined." },
+    { c: "B10", n: "In-App Coordinator Training", i: "i-learn", lane: "cut", v: 2, e: 3, pain: "general", org: "none", why: "Training does not fix lag or stale status.", cutWhy: "The leaks are product delays, not knowledge gaps, so training would not change the behaviour we target.", dep: "Needs content creation, not only code." }
+  ];
+
+  var defaults = { lens: "product", sort: "plan", lane: "all", quad: "all", origin: "all", edit: false, groupCS: "pain", scores: {}, weeks: DEFAULT_WEEKS, rate: 500, engineers: 2, pilotWeeks: 4 };
+  var S = JSON.parse(JSON.stringify(defaults)), open = {};
+  try { var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (saved) { ["scores", "weeks", "rate", "engineers", "pilotWeeks", "lens", "groupCS"].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; }); } } catch (e) {}
+  var hashLens = (location.hash || "").replace("#", "");
+  if (LENS_NOTE[hashLens]) S.lens = hashLens;
+
+  function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify({ scores: S.scores, weeks: S.weeks, rate: S.rate, engineers: S.engineers, pilotWeeks: S.pilotWeeks, lens: S.lens, groupCS: S.groupCS })); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+  function ic(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function val(f) { return S.scores[f.c] && S.scores[f.c].v ? S.scores[f.c].v : f.v; }
+  function eff(f) { return S.scores[f.c] && S.scores[f.c].e ? S.scores[f.c].e : f.e; }
+  function edited(f) { return val(f) !== f.v || eff(f) !== f.e; }
+  function quad(f) {
+    var v = val(f), e = eff(f);
+    if (v >= 4) return e <= 3 ? "qw" : "mp";
+    if (v === 3) return e <= 3 ? "fi" : "mp";
+    return e <= 2 ? "fi" : "ts";
+  }
+  function weeks(f) { return Number(S.weeks[eff(f)]) || 0; }
+  function cost(f) { return weeks(f) * 5 * S.rate; }
+  function num(n) { return (Math.round(n * 10) / 10).toString(); }
+  function money(n) { return Math.round(n).toLocaleString("en-GB"); }
+  function ratio(f) { return val(f) / eff(f); }
+
+  function bars(n, cls) { var h = ""; for (var i = 1; i <= 5; i++) h += '<i' + (i <= n ? ' class="on"' : "") + "></i>"; return '<span class="bars" aria-hidden="true">' + h + "</span>"; }
+  function gauges(f) {
+    return '<div class="gauges"><span class="g v">' + ic("i-value") + "Value" + bars(val(f)) + '<span class="num">' + val(f) + '/5</span></span><span class="g e">' + ic("i-effort") + "Effort" + bars(eff(f)) + '<span class="num">' + eff(f) + '/5</span></span><span class="more">Details' + ic("i-down") + "</span></div>";
+  }
+  function chip(cls, icon, text) { return '<span class="tag-chip ' + cls + '">' + (icon ? ic(icon) : "") + esc(text) + "</span>"; }
+
+  // One card for every lens. `lens` only changes the emphasis lines (chips and extra detail rows).
+  function card(f, lens) {
+    var q = QUADS[quad(f)], cut = f.lane === "cut";
+    var chips = "";
+    if (lens === "product") chips += chip("", PAINS[f.pain][1], PAINS[f.pain][0]);
+    if (lens === "eng") chips += chip("lane-" + f.lane, "", LANES[f.lane]) + chip("", "i-effort", "≈ " + num(weeks(f)) + " eng-wk (assumed)");
+    if (lens === "cs") chips += chip("lane-" + f.lane, "", LANES[f.lane]) + chip("", "i-doc", ORIGINS[f.org]);
+    if (lens === "cost") chips += chip("lane-" + f.lane, "", LANES[f.lane]) + chip("", "i-chart", "≈ " + money(cost(f)) + " (assumed)");
+    if (edited(f)) chips += chip("edited", "", "edited");
+    var body = "";
+    if (cut) body += '<div>' + ic("i-why") + "<span><b>Why cut</b><p>" + esc(f.cutWhy) + "</p></span></div>";
+    else {
+      body += '<div>' + ic("i-why") + "<span><b>Rationale</b><p>" + esc(f.rat) + "</p></span></div>";
+      body += '<div>' + ic("i-eye") + "<span><b>Signal to watch</b><p>" + esc(f.sig) + "</p></span></div>";
+      if (f.src) body += '<div>' + ic("i-doc") + "<span><b>Source</b><p>" + esc(f.src) + "</p></span></div>";
+    }
+    if (lens === "eng") body += '<div class="dep">' + ic("i-bolt") + "<span><b>Dependency / risk (hypothesis)</b><p>" + esc(f.dep) + "</p></span></div>";
+    if (lens === "cs") body += "<div>" + ic("i-team") + "<span><b>Requested by (best reading, to confirm)</b><p>" + esc(ORIGINS[f.org]) + "</p></span></div>";
+    if (lens === "cost") body += "<div>" + ic("i-chart") + "<span><b>Cost (assumption)</b><p>" + num(weeks(f)) + " engineer-weeks × 5 days × " + money(S.rate) + " per day = " + money(cost(f)) + ". Placeholder numbers, edit them in the Cost lens.</p></span></div>";
+    if (S.edit) body += '<div class="edit"><label>Value <select id="ev-' + f.c + '" data-edit="v" data-code="' + f.c + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<option' + (n === val(f) ? " selected" : "") + ">" + n + "</option>"; }).join("") + '</select></label><label>Effort <select id="ee-' + f.c + '" data-edit="e" data-code="' + f.c + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<option' + (n === eff(f) ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></label><span>Quadrant updates automatically.</span></div>";
+    return '<details class="rc' + (cut ? " cut" : "") + '" data-code="' + f.c + '"' + (open[f.c] ? " open" : "") + "><summary>" +
+      '<div class="top"><div class="ftype">' + ic(f.i) + '</div><div><span class="code">' + f.c + '</span><div class="name">' + esc(f.n) + '</div><span class="quad ' + q[0] + '">' + ic(q[1]) + q[2] + "</span>" + (chips ? "<div>" + chips + "</div>" : "") + "</div></div>" +
+      '<p class="why">' + esc(f.why) + "</p>" + gauges(f) + "</summary><div class=\"body\">" + body + "</div></details>";
+  }
+
+  function visible() {
+    var order = { now: 0, next: 1, later: 2, cut: 3 };
+    var list = F.map(function (f, i) { return { f: f, i: i }; }).filter(function (x) {
+      var f = x.f;
+      return (S.lane === "all" || f.lane === S.lane) && (S.quad === "all" || quad(f) === S.quad) && (S.origin === "all" || f.org === S.origin);
+    });
+    list.sort(function (a, b) {
+      if (S.sort === "value") return val(b.f) - val(a.f) || a.i - b.i;
+      if (S.sort === "effort") return eff(a.f) - eff(b.f) || a.i - b.i;
+      if (S.sort === "ratio") return ratio(b.f) - ratio(a.f) || val(b.f) - val(a.f) || a.i - b.i;
+      return order[a.f.lane] - order[b.f.lane] || a.i - b.i;
+    });
+    return list.map(function (x) { return x.f; });
+  }
+  function cards(list, lens) { return list.length ? list.map(function (f) { return card(f, lens); }).join("") : '<p class="empty">No features match the current filters.</p>'; }
+  function head(icon, title, sub, cls) { return '<div class="lh"><div class="badge sm' + (cls ? " " + cls : "") + '">' + ic(icon) + "</div><h2>" + title + (sub ? "<small>" + sub + "</small>" : "") + "</h2></div>"; }
+
+  // ---- lenses ----
+  function productLens(list) {
+    var meta = { now: ["i-bolt", "NOW", "4-week pilot · 3 accounts"], next: ["i-next", "NEXT", "Following 1-2 sprints"], later: ["i-clock", "LATER", "Backlog"] };
+    var h = '<div class="lanes">' + ["now", "next", "later"].map(function (l) {
+      var items = list.filter(function (f) { return f.lane === l; });
+      return '<section class="lane ' + l + '" aria-label="' + LANES[l] + '"><div class="lh"><div class="badge">' + ic(meta[l][0]) + "</div><h2>" + meta[l][1] + "<small>" + meta[l][2] + "</small></h2></div>" + cards(items, "product") + "</section>";
+    }).join("") + "</div>";
+    var cuts = list.filter(function (f) { return f.lane === "cut"; });
+    h += '<section class="cutbox" aria-label="Cut List"><div class="lh"><div class="badge">' + ic("i-cut") + '</div><h2>CUT LIST<small>Not doing now · low value for the primary metric; revisit only if evidence changes</small></h2></div><div class="cutgrid">' + cards(cuts, "product") + "</div></section>";
+    return h;
+  }
+
+  function planWeeks() {
+    var t = { now: 0, next: 0, later: 0 };
+    F.forEach(function (f) { if (f.lane !== "cut") t[f.lane] += weeks(f); });
+    return t;
+  }
+  function capBar(unit) {
+    var t = planWeeks(), cap = S.engineers * S.pilotWeeks, total = t.now + t.next + t.later, max = Math.max(cap, total) * 1.05 || 1;
+    function seg(k, c) { return '<i class="s-' + k + '" style="width:' + (100 * c / max) + '%" title="' + LANES[k] + ' ' + num(c) + ' eng-wk"></i>'; }
+    return '<div class="cap" id="capacity"><h3>Pilot capacity vs planned effort <small>(assumption-based)</small></h3>' +
+      "<p>Capacity: " + S.engineers + " engineers × " + S.pilotWeeks + " weeks = <b>" + num(cap) + " engineer-weeks</b> (team spec). Planned effort uses the editable effort→weeks mapping (assumption).</p>" +
+      '<div class="capbar" role="img" aria-label="Now ' + num(t.now) + ", Next " + num(t.next) + ", Later " + num(t.later) + " engineer-weeks against capacity " + num(cap) + '">' + seg("now", t.now) + seg("next", t.next) + seg("later", t.later) + '<span class="capmark" style="left:' + (100 * cap / max) + '%"></span></div>' +
+      '<div class="capkey"><span class="k-now">Now ' + num(t.now) + " wk" + '</span><span class="k-next">Next ' + num(t.next) + " wk</span><span class=\"k-later\">Later " + num(t.later) + ' wk</span><span class="k-cap">Pilot capacity ' + num(cap) + " wk</span></div>" +
+      "<p><b>" + (t.now <= cap ? "Now fits" : "Now exceeds") + "</b> the pilot capacity under these assumptions (" + num(t.now) + " of " + num(cap) + " wk). Next and Later land after the pilot.</p></div>";
+  }
+  function engLens(list) {
+    var names = { 5: "Very large", 4: "Large", 3: "Medium", 2: "Small", 1: "Very small" };
+    var h = capBar();
+    h += '<div class="panel"><h3>Dependencies and risks</h3><p>Shown on each card (expand it). They are hypotheses to confirm with engineering, not findings. Weak signal / offline behaviour is an open assumption to validate in the pilot.</p></div>';
+    for (var e = 5; e >= 1; e--) {
+      var items = list.filter(function (f) { return eff(f) === e; });
+      if (!items.length) continue;
+      h += '<section class="grp" aria-label="Effort ' + e + '">' + head("i-effort", "Effort " + e + " · " + names[e], "≈ " + num(Number(S.weeks[e]) || 0) + " engineer-weeks each (assumption)") + '<div class="cards">' + cards(items, "eng") + "</div></section>";
+    }
+    return h || '<p class="empty">No features match.</p>';
+  }
+  function csLens(list) {
+    var by = S.groupCS, keys = by === "pain" ? Object.keys(PAINS) : Object.keys(ORIGINS);
+    var counts = Object.keys(ORIGINS).map(function (k) { return chip("", "i-doc", ORIGINS[k] + ": " + F.filter(function (f) { return f.org === k; }).length); }).join("");
+    var h = '<div class="panel"><h3>Group by</h3><div class="tools"><button type="button" id="g-pain" class="' + (by === "pain" ? "on" : "") + '" data-group="pain">Pain addressed</button><button type="button" id="g-origin" class="' + (by === "origin" ? "on" : "") + '" data-group="origin">Requested by</button></div><p style="margin-top:8px">Requests by origin (all features): ' + counts + "</p></div>";
+    keys.forEach(function (k) {
+      var items = list.filter(function (f) { return (by === "pain" ? f.pain : f.org) === k; });
+      if (!items.length) return;
+      h += '<section class="grp" aria-label="' + esc(by === "pain" ? PAINS[k][0] : ORIGINS[k]) + '">' + head(by === "pain" ? PAINS[k][1] : "i-doc", esc(by === "pain" ? PAINS[k][0] : ORIGINS[k]), items.length + " feature" + (items.length > 1 ? "s" : "")) + '<div class="cards">' + cards(items, "cs") + "</div></section>";
+    });
+    return h;
+  }
+  function execLens(list) {
+    function cell(k, cls) {
+      var q = QUADS[k], items = list.filter(function (f) { return quad(f) === k; });
+      return '<div class="cell ' + cls + '"><h3>' + ic(q[1]) + q[2] + "</h3><p class=\"d\">" + q[3] + "</p>" + (items.length ? "<ul>" + items.map(function (f) { return "<li><b>" + f.c + "</b>" + esc(f.n) + "<small>V" + val(f) + " / E" + eff(f) + " · " + LANES[f.lane] + "</small></li>"; }).join("") + "</ul>" : '<p class="empty">None</p>') + "</div>";
+    }
+    var h = '<div class="panel"><h3>The bet</h3><p>Cut daily time lost to manual workarounds per coordinator, 31 → ≤20 min (hypothesis). Now = B1, B6, B11 in a 4-week pilot with 3 accounts. Guardrails: Reporting CSAT ≥4.2 (baseline 4.5), Core Dispatch CSAT ≥4.1.</p></div>';
+    h += '<div class="matrix" id="matrix"><div class="axis-y">Value → higher</div>' + cell("qw", "c-qw") + cell("mp", "c-mp") + cell("fi", "c-fi") + cell("ts", "c-ts") + '<div class="axis-x" style="grid-column:2/4">← Effort lower · higher →</div></div>';
+    h += '<section class="cutbox" aria-label="Cut and why"><div class="lh"><div class="badge">' + ic("i-cut") + '</div><h2>What is cut and why<small>Time Sinkers kept out of the plan</small></h2></div><div class="cutgrid">' + cards(list.filter(function (f) { return f.lane === "cut"; }), "exec") + "</div></section>";
+    return h;
+  }
+  function costLens(list) {
+    var cap = S.engineers * S.pilotWeeks;
+    var h = '<div class="assume"><b>Assumption, not data.</b> The repo has no cost or estimate data. Effort 1-5 is mapped to engineer-weeks below with placeholder values, and the day rate is a placeholder in generic currency units. Change them to your own numbers; everything on this page recalculates.</div>';
+    h += '<div class="panel"><h3>Editable assumptions</h3><div class="inputs">' + [1, 2, 3, 4, 5].map(function (n) { return '<label>Effort ' + n + " (eng-weeks)<input type=\"number\" step=\"0.5\" min=\"0\" id=\"w" + n + '" data-w="' + n + '" value="' + S.weeks[n] + '"></label>'; }).join("") +
+      '<label>Day rate (units)<input type="number" min="0" step="50" id="rate" value="' + S.rate + '"></label><label>Engineers<input type="number" min="1" id="eng" value="' + S.engineers + '"></label><label>Pilot weeks<input type="number" min="1" id="pw" value="' + S.pilotWeeks + '"></label></div></div>';
+    h += capBar();
+    var order = { now: 0, next: 1, later: 2, cut: 3 }, rows = "", cum = 0, sub = { now: 0, next: 0, later: 0, cut: 0 }, subw = { now: 0, next: 0, later: 0, cut: 0 };
+    var plan = list.slice().sort(function (a, b) { return S.sort === "plan" ? 0 : 0; });
+    ["now", "next", "later", "cut"].forEach(function (l) {
+      var items = plan.filter(function (f) { return f.lane === l; });
+      if (!items.length) return;
+      items.forEach(function (f) {
+        var w = weeks(f), c = cost(f), spent = l !== "cut", flag = "—";
+        if (spent) { cum += w; flag = cum <= cap ? '<span class="ok">within pilot capacity</span>' : '<span class="over">beyond pilot capacity</span>'; }
+        sub[l] += c; subw[l] += w;
+        rows += '<tr class="' + (spent ? "" : "cutrow") + '"><td>' + LANES[l] + "</td><td><b>" + f.c + "</b> " + esc(f.n) + '</td><td class="n">' + val(f) + '</td><td class="n">' + eff(f) + '</td><td class="n">' + num(w) + '</td><td class="n">' + money(c) + '</td><td class="n">' + (spent ? num(cum) : "—") + "</td><td>" + flag + "</td></tr>";
+      });
+      rows += '<tr class="sub"><td colspan="4">' + LANES[l] + " subtotal" + (l === "cut" ? " (not spent)" : "") + '</td><td class="n">' + num(subw[l]) + '</td><td class="n">' + money(sub[l]) + '</td><td colspan="2"></td></tr>';
+    });
+    h += '<div class="tw"><table class="t" id="cost-table"><thead><tr><th>Lane</th><th>Feature</th><th class="n">Value</th><th class="n">Effort</th><th class="n">Eng-weeks</th><th class="n">Est. cost (assumed)</th><th class="n">Cumulative wk</th><th>vs pilot capacity (' + num(cap) + ' wk)</th></tr></thead><tbody>' + (rows || '<tr><td colspan="8">No features match the current filters.</td></tr>') + "</tbody></table></div>";
+    var ranked = list.slice().sort(function (a, b) { return val(b) / (weeks(b) || 1) - val(a) / (weeks(a) || 1); }), top = ranked.length ? val(ranked[0]) / (weeks(ranked[0]) || 1) : 1;
+    h += '<div class="panel"><h3>Value per cost ranking <small>(Value points per engineer-week, assumption-based)</small></h3><div class="rank" id="rank">' + ranked.map(function (f) { var r = val(f) / (weeks(f) || 1); return "<div><span><b>" + f.c + "</b> " + esc(f.n.length > 20 ? f.n.slice(0, 19) + "…" : f.n) + '</span><span class="bar"><i style="width:' + (100 * r / top) + '%"></i></span><span>' + num(r) + (f.lane === "cut" ? " · cut" : "") + "</span></div>"; }).join("") + "</div></div>";
+    h += '<div class="grp"><h3 style="margin-bottom:6px">Cards</h3><div class="cards">' + cards(list, "cost") + "</div></div>";
+    return h;
+  }
+
+  var RENDER = { product: productLens, eng: engLens, cs: csLens, exec: execLens, cost: costLens };
+  function render() {
+    var active = document.activeElement && document.activeElement.id, caret = null;
+    var list = visible();
+    document.getElementById("app").innerHTML = RENDER[S.lens](list);
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.lens === S.lens ? "true" : "false"); b.tabIndex = b.dataset.lens === S.lens ? 0 : -1; });
+    document.getElementById("app").setAttribute("aria-labelledby", "tab-" + S.lens);
+    var n = LENS_NOTE[S.lens]; document.getElementById("lensnote").innerHTML = ic(n[0]) + "<span>" + n[1] + "</span>";
+    document.getElementById("f-sort").value = S.sort; document.getElementById("f-lane").value = S.lane; document.getElementById("f-quad").value = S.quad; document.getElementById("f-origin").value = S.origin; document.getElementById("f-edit").checked = S.edit;
+    document.getElementById("hint").textContent = list.length + " of " + F.length + " features shown. Click a card to expand rationale and the signal to watch.";
+    if (active) { var el = document.getElementById(active); if (el && el.focus) el.focus(); }
+  }
+  function setLens(l) { S.lens = l; persist(); history.replaceState(null, "", "#" + l); render(); }
+
+  // origin filter options
+  document.getElementById("f-origin").innerHTML = '<option value="all">All origins</option>' + Object.keys(ORIGINS).map(function (k) { return '<option value="' + k + '">' + ORIGINS[k] + "</option>"; }).join("");
+
+  document.getElementById("tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setLens(b.dataset.lens); });
+  document.getElementById("tabs").addEventListener("keydown", function (e) {
+    var keys = Object.keys(RENDER), i = keys.indexOf(S.lens);
+    if (e.key === "ArrowRight") i = (i + 1) % keys.length; else if (e.key === "ArrowLeft") i = (i + keys.length - 1) % keys.length; else return;
+    e.preventDefault(); setLens(keys[i]); document.getElementById("tab-" + keys[i]).focus();
+  });
+  [["f-sort", "sort"], ["f-lane", "lane"], ["f-quad", "quad"], ["f-origin", "origin"]].forEach(function (p) { document.getElementById(p[0]).addEventListener("change", function (e) { S[p[1]] = e.target.value; render(); }); });
+  document.getElementById("f-edit").addEventListener("change", function (e) { S.edit = e.target.checked; render(); });
+  document.getElementById("f-reset").addEventListener("click", function () { S.scores = {}; S.weeks = JSON.parse(JSON.stringify(DEFAULT_WEEKS)); S.rate = 500; S.engineers = 2; S.pilotWeeks = 4; persist(); render(); });
+  document.addEventListener("toggle", function (e) { var d = e.target; if (d && d.classList && d.classList.contains("rc")) open[d.dataset.code] = d.open; }, true);
+  var app = document.getElementById("app");
+  app.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.dataset.edit) { var c = t.dataset.code; S.scores[c] = S.scores[c] || {}; S.scores[c][t.dataset.edit] = Number(t.value); persist(); render(); }
+    else if (t.dataset.w) { S.weeks[t.dataset.w] = Math.max(0, Number(t.value) || 0); persist(); render(); }
+    else if (t.id === "rate") { S.rate = Math.max(0, Number(t.value) || 0); persist(); render(); }
+    else if (t.id === "eng") { S.engineers = Math.max(1, Number(t.value) || 1); persist(); render(); }
+    else if (t.id === "pw") { S.pilotWeeks = Math.max(1, Number(t.value) || 1); persist(); render(); }
+  });
+  app.addEventListener("click", function (e) { var b = e.target.closest("[data-group]"); if (b) { S.groupCS = b.dataset.group; persist(); render(); } });
+
+  // Expose for tests and screenshots (no network, no side effects)
+  window.RLRoadmap = { state: S, features: F, quad: quad, render: render, setLens: setLens, lenses: Object.keys(RENDER) };
+  render();
+})();
+</script>
 </body>
 </html>
