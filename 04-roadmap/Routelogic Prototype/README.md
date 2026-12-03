@@ -10,7 +10,7 @@ Locally:
 
 Open **`index.html`** in any browser (double-click it). No install, no build, no server.
 
-The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 56 checks).
+The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 68 checks).
 
 ## Screens
 
@@ -35,7 +35,7 @@ The card to the **left of the phone** (below it on narrow screens) simulates the
 
 Rules unchanged: checks are never auto-ticked, an incomplete record is never queued or synced, missing data is never guessed. Weak signal is an assumption to validate in the pilot, not a measured finding; the delays are simulated and excluded from the time card.
 
-Screenshots: `screenshots/` (entry, blocked submit, in-progress, missing data flagged, confirmation, `4-weak-save-retry`, `5-offline-checklist`, `6-offline-queued`).
+Screenshots: `screenshots/` (entry, blocked submit, in-progress, missing data flagged, confirmation, `4-weak-save-retry`, `5-offline-checklist`, `6-offline-queued`, and `7-driver-*` for the B11 driver companion).
 
 ## Structure
 
@@ -49,11 +49,13 @@ Routelogic Prototype/
     ├── logic.js          PRD rules (canConfirm, isEdited, isMissing)
     ├── data/mock.js      3 mock tasks + 5 required checks
     ├── screens/          the 3 screens
-    ├── components/       StatusBar/Header/Badge/Button/Ring, FieldRow, CheckItem
+    ├── components/       StatusBar/Header/Badge/Button/Ring, FieldRow, CheckItem, DriverPhone (B11 companion)
     └── styles.css
 ```
 
-Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record), plus screenshot-only demos `#demo-half/t1` (3/5 pre-ticked) and `#demo-day` (one route done), `#demo-weak-failed`, `#demo-offline`, `#demo-offline-queued`.
+Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record), plus screenshot-only demos `#demo-half/t1` (3/5 pre-ticked) and `#demo-day` (one route done), `#demo-weak-failed`, `#demo-offline`, `#demo-offline-queued`; B11 driver companion: `#driver`, `#driver-delivered`, `#driver-weak-delayed`, `#driver-offline-queued`, `#driver-acked`.
+
+**B11 driver companion (illustrative):** the Test panel has "Show driver phone" and "Send reassignment to driver". A second iPhone shows the driver's push and a one-tap Acknowledge (Sent / Delivered / Acknowledged), driven by the same Good / Weak / Offline setting. Weak delays delivery (Retry); Offline queues the acknowledgement on the device and the coordinator phone shows "waiting for driver signal"; Good syncs it. Nothing is auto-acknowledged. B1 stays the scoped Now feature and B11 is next (feasibility spike); all of this is a hypothesis, not a measured finding.
 
 ## Requirement traceability
 

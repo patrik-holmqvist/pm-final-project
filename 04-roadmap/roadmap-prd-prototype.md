@@ -97,6 +97,7 @@ The gap is real: only 18% file the daily report (Module 3 snapshot), and it take
 **Why these three:** each directly cuts daily time lost per coordinator (31 → ≤20 min, hypothesis). Together they fit the 2-engineer capacity. None touches manager Reporting CSAT.
 
 **Risk:** B11 depends on the driver-side app. Confirm that early.
+**Prototype note:** `Routelogic Prototype/` now includes an illustrative B11 driver companion (second iPhone, same Good / Weak / Offline panel). B1 remains the scoped Now feature; B11 stays Next pending the driver-app feasibility spike, and the companion is a hypothesis, not a measured finding.
 - **What I cut, and the “no” I’m protecting the scope from:**
 
 **What I cut (for this pilot):**
