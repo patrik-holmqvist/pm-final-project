@@ -21,11 +21,11 @@
 | Roadmap + prioritisation | `04-roadmap/roadmap-prd-prototype.md` + interactive HTML with 5 lenses | Complete | 92 |
 | PRD + prototype | `prd-and-prototype.md` + working prototype (69 tests) | Complete, well beyond the template | 95 |
 | Experimentation plan | `05-experimentation/experimentation-plan.md` | **Was blank; now drafted from the M3 decisions** (this PR). Needs your review | 70 |
-| GTM + dashboard | `06-launch/gtm-and-dashboard.md` | **Blank template** | 0 |
+| GTM + dashboard | `06-launch/gtm-and-dashboard.md` | Complete (user export, committed verbatim; not yet reviewed against M3 numbers) | 80 |
 | Individual insights | `06-launch/individual-insights.md` | **Blank template** (personal; must be yours) | 0 |
 | Final presentation | not in repo (generated in the builder) | **Not started** | 0 |
 
-**Weighted headline (inference, equal weight per deliverable, 11 items): about 63/100.** Work you control and have finished is strong (about 90 average over 8 items). The 3 zeros and the unreviewed experimentation plan hold the total down.
+**Weighted headline (inference, equal weight per deliverable, 11 items): about 70/100 (after GTM was added).** Work you control and have finished is strong (about 90 average over 8 items). The 3 zeros and the unreviewed experimentation plan hold the total down.
 
 **Distance from pass (inference):** no pass mark is stated. If a pass needs all deliverables present and a submitted presentation, you are about **3 deliverables plus the deck** away, roughly **4-6 hours of work**. Once these are done I would expect about 85-90/100.
 
@@ -33,7 +33,7 @@
 
 | Criterion | What a grader likely checks | Where you stand |
 |---|---|---|
-| Completeness | Every deliverable filled, no placeholders | 3 blanks (GTM, insights, deck) |
+| Completeness | Every deliverable filled, no placeholders | 2 blanks (insights, deck) |
 | Coherence | One persona, one metric, one hypothesis across modules | Strong: 31 → ≤20 min, B1/B6/B11 consistent |
 | Evidence | Claims cite data; assumptions labelled | Strong; evidence table and hypothesis labels throughout |
 | Prioritisation | Value/Effort logic, cuts explained | Strong (11 features, cut list, lenses) |
@@ -57,7 +57,7 @@
 | # | Gap | Effort | Impact |
 |---|---|---|---|
 | 1 | Write **Individual Insights** (friction, learnings, aha) in your own words | 30 min | High (graded deliverable, must be personal) |
-| 2 | Write **GTM Strategy & Success Dashboard**: channels, launch size, KPI table (baselines/targets from M3) | 1.5 h | High |
+| 2 | ~~Write GTM~~ Done; review KPI baselines/targets against M3 | 20 min | High |
 | 3 | Run the **Final Project Deliverables Builder**, download the HTML deck, submit with the repo link inside 7 days | 1 h | Critical |
 | 4 | Review and approve the drafted **Experimentation plan** (design, decision rule) | 30 min | Medium-high |
 | 5 | Check whether the builder expects the template filenames and content in `strategic-map.md` (currently the water-app answers; the RouteLogic map is in a separate file) | 20 min | Medium |
@@ -83,7 +83,7 @@ Live demo: https://patrik-holmqvist.github.io/pm-final-project/
 | 8 | PRD for B1 and MoSCoW | `prd-and-prototype.md` |
 | 9 | Prototype demo, weak-signal test panel, B11 companion | Pages link, `screenshots/` |
 | 10 | Experimentation plan and decision rule | `experimentation-plan.md` |
-| 11 | GTM and success dashboard | to write |
+| 11 | GTM and success dashboard | `gtm-and-dashboard.md` |
 | 12 | Individual insights | to write |
 
 Key numbers for slides (all as in the repo; targets are hypotheses): 31 min/day lost (from about 9), NPS +18 → −12, compliance 14.6 vs 3.0 min, handoff 11.3 vs 4.5 min, daily report 9.7 vs 3.0 min, reassignment lag 8-15 min.
