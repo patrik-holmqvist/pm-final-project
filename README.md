@@ -16,7 +16,7 @@
 | 2 | **Competitive Analysis & Journey Map** | M2 | ☑ | `02-discovery/competitive-and-journey.md` |
 | 3 | **Hypothesis & Success Metrics** | M3 | ☑ | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☑ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **Interactive Roadmap** (Now / Next / Later) | M4 | ☑ | `04-roadmap/roadmap-routelogic.html` |
+| 4 | **Interactive Roadmap** (Now / Next / Later, with Product, Engineering, Customer/CS, Executive and Cost lenses; cost view is assumption-based) | M4 | ☑ | `04-roadmap/roadmap-routelogic.html` |
 | 4 | **PRD & Prototype Sprint** (B1 PRD) | M4 | ☑ | `04-roadmap/prd-and-prototype.md` |
 | 4 | **Working Prototype** (B1 One-Click Compliance Checklist) | M4 | ☑ | `04-roadmap/Routelogic Prototype/index.html` ([README](<04-roadmap/Routelogic Prototype/README.md>)) |
 | 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
@@ -57,7 +57,7 @@ pm-final-project/
 ├── 04-roadmap/
 │   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
 │   ├── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
-│   ├── roadmap-routelogic.html            ← interactive roadmap
+│   ├── roadmap-routelogic.html            ← interactive roadmap with 5 lenses (+ roadmap-lens-*.png screenshots)
 │   └── Routelogic Prototype/              ← iOS-style working prototype (open index.html)
 ├── 05-experimentation/
 │   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5

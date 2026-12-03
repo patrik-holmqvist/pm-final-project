@@ -112,5 +112,5 @@ The gap is real: only 18% file the daily report (Module 3 snapshot), and it take
 
 **Revisit when:** the pilot shows the metric moving, or an account makes a request a renewal condition.
 - **Prototype/roadmap screenshot link (paste into your deliverables):**
-  - Roadmap screenshot: [roadmap-screenshot.png](roadmap-screenshot.png), interactive roadmap: [roadmap-routelogic.html](roadmap-routelogic.html)
+  - Roadmap screenshot: [roadmap-screenshot.png](roadmap-screenshot.png), interactive roadmap: [roadmap-routelogic.html](roadmap-routelogic.html) (lenses: Product, Engineering, Customer/CS, Executive, Cost; the cost lens is assumption-based with editable engineer-weeks and day rate, no real cost data; per-lens screenshots `roadmap-lens-*.png`)
   - Working prototype (iOS-style, B1 One-Click Compliance Checklist): https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html, folder: [Routelogic Prototype](<Routelogic Prototype/README.md>), PRD: [prd-and-prototype.md](prd-and-prototype.md)
