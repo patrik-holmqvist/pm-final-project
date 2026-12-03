@@ -10,7 +10,7 @@ Locally:
 
 Open **`index.html`** in any browser (double-click it). No install, no build, no server.
 
-The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 34 checks).
+The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 56 checks).
 
 ## Screens
 
@@ -22,7 +22,20 @@ The UI is styled as an iOS app inside an iPhone frame (system font stack, groupe
 
 The flow is continuous: no back navigation, one primary button that changes label ("N checks left" → "Confirm compliance ✅"), and checks are never auto-ticked. Level and time comparison are prototype feedback, not measured data.
 
-Screenshots: `screenshots/` (entry, blocked submit, in-progress, missing data flagged, confirmation).
+### Test panel: weak signal scenario
+
+The card to the **left of the phone** (below it on narrow screens) simulates the driver's connection. Mock only, no real network. The status bar shows signal bars and a banner appears in the flow.
+
+| Setting | What happens |
+|---|---|
+| 📶 Good | Saves at once. Any queued records sync automatically ("Synced ✅"). |
+| 🟠 Weak | Route pre-fill loads slowly, Confirm shows "Saving…", the first save times out (simulated) and Retry succeeds. Ticks and edits are kept. |
+| 🔴 Offline | Checks can still be ticked; Confirm queues the complete record ("Saved on device, will sync ⏳", pending badge). It syncs when you set Good. |
+| ↺ Reset | Back to Good, entry screen, nothing queued. |
+
+Rules unchanged: checks are never auto-ticked, an incomplete record is never queued or synced, missing data is never guessed. Weak signal is an assumption to validate in the pilot, not a measured finding; the delays are simulated and excluded from the time card.
+
+Screenshots: `screenshots/` (entry, blocked submit, in-progress, missing data flagged, confirmation, `4-weak-save-retry`, `5-offline-checklist`, `6-offline-queued`).
 
 ## Structure
 
@@ -40,7 +53,7 @@ Routelogic Prototype/
     └── styles.css
 ```
 
-Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record), plus screenshot-only demos `#demo-half/t1` (3/5 pre-ticked) and `#demo-day` (one route done).
+Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record), plus screenshot-only demos `#demo-half/t1` (3/5 pre-ticked) and `#demo-day` (one route done), `#demo-weak-failed`, `#demo-offline`, `#demo-offline-queued`.
 
 ## Requirement traceability
 
@@ -63,6 +76,7 @@ Design note: a missing source field is flagged and stays blank; the PRD does not
 
 - [x] 100% of incomplete submissions blocked (tests: blocked submit, one check missing)
 - [x] 0 auto-ticked checks (test: no check auto-ticked)
+- [x] 0 lost submissions when the signal drops (tests: weak, offline, queue, sync, mid-flow changes; connection is simulated)
 - [ ] Time-on-task ≤5 min vs 14.6 min today: needs real prototype sessions with coordinators. The 1 min 34 s on the demo confirmation is sample data, not a result.
 
 Not in scope (PRD "Features out"): audit PDF export (B9), daily report auto-fill (B2), manager analytics (B8), AI-suggested answers (B7), custom templates.

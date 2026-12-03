@@ -19,7 +19,7 @@ window.RL = window.RL || {};
             onClick: function () { if (!isDone) p.onStart(t.id); } },
             h("span", { className: "tico" + (t.vehicle ? "" : " warn") + (isDone ? " okc" : "") }, isDone ? "✅" : t.vehicle ? "🚚" : "⚠️"),
             h("span", { className: "tmain" },
-              h("span", { className: "due" }, isDone ? "Done" : "🕒 " + t.due),
+              h("span", { className: "due" }, isDone ? (p.done[t.id] === "pending" ? "Saved on device ⏳ waiting to sync" : p.done[t.id] === "syncing" ? "Syncing 🔄" : p.done[t.id] === "synced" ? "Done · Synced ✅" : "Done") : "🕒 " + t.due),
               h("b", null, t.route),
               h("span", { className: "meta" }, "🪪 ", t.driver, " · 🚐 ", t.vehicle || "missing"),
               t.vehicle || isDone ? null : h(RL.Badge, { kind: "flag" }, t.note)),

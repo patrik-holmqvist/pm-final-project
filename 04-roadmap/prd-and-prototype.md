@@ -42,6 +42,8 @@ A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5)
 - A required check unticked → Confirm disabled, check highlighted.
 - Pre-filled value edited → marked "edited".
 - Data missing for a field → left blank and flagged, never guessed.
+- Weak signal (assumption, hypothesis) → loading and saving are slower, the screen shows "Saving…", a timed-out save keeps all ticks and edits and offers Retry.
+- Offline → checks can still be ticked locally; Confirm (once all required checks are ticked) saves the record on the device with a pending badge ("Saved on device, will sync ⏳"), and it syncs automatically when the connection is Good ("Synced ✅"). The record is never marked synced before that.
 
 **Technical constraints:** no external APIs, no login, useState only, mock data.
 
@@ -54,6 +56,7 @@ A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5)
 - Source data missing → field blank and flagged (⚠️). It does not block Confirm, only unticked checks do.
 - Coordinator abandons midway → nothing saved (draft is a Should).
 - Safety guard: the prototype never auto-ticks a check.
+- Weak signal or offline (assumption, hypothesis; no repo evidence yet, to validate in the pilot) → no ticks, edits or submissions are lost when the signal drops mid-flow; an incomplete record is never queued. A Test panel to the left of the phone simulates Good / Weak / Offline (mock only, no real network).
 
 **Decision log**
 1. Time-on-task logging and draft-save demoted to Should, keeping 3 Musts for 2 engineers in 4 weeks.
@@ -62,11 +65,13 @@ A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5)
 4. Prototype restyled as an iOS app in an iPhone frame, with emoji and simple graphics; behaviour unchanged.
 5. Fewer taps and a continuous flow: card tap starts the checklist, checks and fields share one screen, the primary button label follows state, no back navigation. No "tick all" shortcut, because checks are never auto-ticked.
 6. Tasteful gamification (progress ring, levels, coach text, time card, confetti) so users see how far along they are. Levels and the comparison are prototype feedback only, not measured data (hypothesis).
+7. Weak-signal scenario kept deliberately small: an in-memory queue of finished records (useState only, mock) that syncs when the Test panel is set to Good. It is not the "save draft and resume" Should: unfinished work is still not saved and ✕ still saves nothing. Only a complete record (all required checks ticked) can be queued, so offline tolerance never skips validation. Weak signal is an assumption to validate in the pilot, not a finding.
 
 **Evals (hypotheses)**
 1. Time-on-task ≤5 min in prototype tests vs 14.6 min. Not yet measured (hypothesis); the 1 min 34 s on the demo confirmation is sample data.
-2. 100% of incomplete submissions blocked. Prototype tests pass (34/34 in `tests.html`, headless Chrome).
-3. 0 auto-ticked checks. Prototype tests pass (34/34).
+2. 100% of incomplete submissions blocked. Prototype tests pass (56/56 in `tests.html`, headless Chrome).
+3. 0 auto-ticked checks. Prototype tests pass (56/56).
+4. 0 lost submissions when signal drops (weak or offline): records are saved on the device and sync later (hypothesis). Prototype tests pass for weak, offline, queue, sync and no data loss; how often drivers lose signal is not measured, to validate in the pilot.
 
 ## MoSCoW
 

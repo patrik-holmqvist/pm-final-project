@@ -19,9 +19,12 @@ window.RL = window.RL || {};
 
     function setField(k) { return function (v) { var n = Object.assign({}, fields); n[k] = v; setFields(n); }; }
     function confirm() {
+      if (busy) return;
+      if (failed) { p.onRetry(); return; }
       if (!ready) { setShowErrors(true); return; }
       p.onConfirm({ fields: fields, original: origin, checks: checks });
     }
+    var sv = p.saving, busy = sv && sv.status === "saving", failed = sv && sv.status === "failed";
 
     return h("section", { className: "card" },
       h("div", { className: "titlerow" }, h("h1", null, "Verify & confirm"), h("button", { type: "button", id: "cancel", className: "x", "aria-label": "Cancel, nothing is saved", onClick: p.onCancel }, "✕")),
@@ -34,9 +37,11 @@ window.RL = window.RL || {};
       h("ul", { className: "checks" }, RL.REQUIRED_CHECKS.map(function (k) {
         return h(RL.CheckItem, { key: k.id, check: k, checked: !!checks[k.id], showErrors: showErrors, onToggle: p.onToggle });
       })),
+      busy ? h("p", { className: "alert warnmsg", id: "savemsg", role: "status" }, "🟠 Saving… weak signal, this can take a moment. Your checks are kept.") : null,
+      failed ? h("p", { className: "alert", id: "savemsg", role: "alert" }, "⚠️ Weak signal: the save timed out. Nothing is lost, your checks and edits are kept. Tap Retry.") : null,
       showErrors && !ready ? h("p", { className: "alert", role: "alert" }, "⚠️ " + missing.length + " required check" + (missing.length > 1 ? "s" : "") + " still open. Confirm stays blocked until all are ticked.") : null,
       h("div", { className: "dock" },
-        h(RL.Button, { id: "confirm", disabled: !ready, onClick: confirm },
-          ready ? "Confirm compliance ✅" : missing.length + " check" + (missing.length > 1 ? "s" : "") + " left")));
+        h(RL.Button, { id: "confirm", disabled: !ready || busy, onClick: confirm },
+          busy ? "Saving… ⏳" : failed ? "Retry save 🔁" : ready ? "Confirm compliance ✅" : missing.length + " check" + (missing.length > 1 ? "s" : "") + " left")));
   };
 })();
