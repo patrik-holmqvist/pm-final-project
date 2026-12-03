@@ -91,12 +91,19 @@ window.RL = window.RL || {};
     }, p.children);
   };
 
-  // CSS-only confetti shown once on completion
+  // Wrapped-candy confetti shown once on completion. Original inline SVG (body, stripe, twisted wrapper ends),
+  // or the user's own image when RL.CONFETTI_IMAGE is set (see data/confetti.js).
+  function candy(c) {
+    return h("svg", { width: 26, height: 14, viewBox: "0 0 26 14", "aria-hidden": "true" },
+      h("path", { d: "M1 1 L7 5 L7 9 L1 13 Z M25 1 L19 5 L19 9 L25 13 Z", fill: c[1], stroke: c[0], strokeWidth: 1, strokeLinejoin: "round" }),
+      h("ellipse", { cx: 13, cy: 7, rx: 8, ry: 6, fill: c[0] }),
+      h("path", { d: "M9 2.5 Q12 7 9 11.5", stroke: "#fff", strokeWidth: 1.6, fill: "none", strokeLinecap: "round", opacity: .8 }));
+  }
   RL.Confetti = function () {
-    var cols = ["#007aff", "#34c759", "#ff9500", "#ff2d55", "#ffcc00"];
-    var bits = [];
-    for (var i = 0; i < 22; i++) {
-      bits.push(h("i", { key: i, style: { left: (i * 4.6 + 2) + "%", background: cols[i % 5], animationDelay: (i % 7) * 0.08 + "s", transform: "rotate(" + i * 37 + "deg)" } }));
+    var cols = RL.CONFETTI_COLOURS, bits = [];
+    for (var i = 0; i < RL.CONFETTI_COUNT; i++) {
+      var piece = RL.CONFETTI_IMAGE ? h("img", { src: RL.CONFETTI_IMAGE, alt: "", width: 28, height: 28 }) : candy(cols[i % cols.length]);
+      bits.push(h("i", { key: i, className: "candy", style: { left: (i * 5.2 + 2) + "%", animationDelay: (i % 7) * 0.08 + "s", animationDuration: (1.9 + (i % 4) * 0.25) + "s", "--rot": (i % 2 ? 1 : -1) * (360 + i * 25) + "deg" } }, piece));
     }
     return h("div", { className: "confetti", "aria-hidden": "true" }, bits);
   };
