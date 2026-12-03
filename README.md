@@ -22,7 +22,7 @@
 | 5 | **Experimentation Plan** (scoped to B1; desk validation, no A/B run) | M5 | ☑ | `05-experimentation/experimentation-plan.md`, `05-experimentation/desk-validation.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☑ | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ☑ | `06-launch/individual-insights.md` |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | Draft: `final-presentation.html`; designed version: `final-presentation-designed.html`; download the official deck from the builder and submit with the repo link |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | Primary share link: `final-presentation-story.html` (story deck with click-through evidence and the live prototype); draft: `final-presentation.html`; designed version: `final-presentation-designed.html`; download the official deck from the builder and submit with the repo link |
 
 **Readiness:** see [FINAL-READINESS.md](FINAL-READINESS.md) for the submission audit and presentation outline.
 
