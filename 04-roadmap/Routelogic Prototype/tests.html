@@ -17,6 +17,7 @@
 <script src="src/components/ui.js"></script>
 <script src="src/components/FieldRow.js"></script>
 <script src="src/components/CheckItem.js"></script>
+<script src="src/components/DriverPhone.js"></script>
 <script src="src/screens/EntryScreen.js"></script>
 <script src="src/screens/ChecklistScreen.js"></script>
 <script src="src/screens/ConfirmationScreen.js"></script>
@@ -172,6 +173,32 @@ async function type(el, v) {
 
   await click("#sig-reset"); await click("#start-t1"); await tickAll(); await click("#confirm"); await wait(150);
   ok("success confetti is the candy SVG by default and decorative", $$(".confetti i.candy svg").length === RL.CONFETTI_COUNT && $(".confetti").getAttribute("aria-hidden") === "true");
+  // B11 driver companion
+  await click("#sig-reset");
+  ok("driver phone hidden by default", !$("#driver-phone"));
+  await click("#b11-toggle");
+  ok("driver phone shows empty state, no chip", !!$("#dv-empty") && !$("#b11-status"));
+  await click("#b11-send"); await wait(150);
+  ok("good: delivered, not auto-acknowledged", /Delivered/.test($("#b11-text").textContent) && !$("#dv-acked") && !!$("#dv-ack"));
+  await click("#dv-ack");
+  ok("good: one tap acknowledges, coordinator sees it", !!$("#dv-acked") && /Acknowledged/.test($("#b11-text").textContent));
+  await click("#sig-reset"); await click("#sig-offline"); await click("#b11-send"); await wait(150);
+  ok("offline: delivery waits, driver has no ack button", !!$("#dv-waiting") && !$("#dv-ack") && /Sent/.test($("#b11-text").textContent));
+  await click("#sig-good"); await wait(1800);
+  ok("back to good: delivered but still not auto-acknowledged", !!$("#dv-ack") && !$("#dv-acked"));
+  await click("#sig-offline"); await click("#dv-ack");
+  ok("offline ack queued on device, coordinator shows waiting for driver signal", /Saved on device/.test($("#dv-queued").textContent) && /waiting for driver signal/i.test($("#b11-text").textContent));
+  await click("#sig-good"); await wait(1800);
+  ok("good again: acknowledgement synced", !!$("#dv-acked") && /Acknowledged/.test($("#b11-text").textContent));
+  await click("#sig-reset"); await click("#b11-send"); await click("#sig-weak"); await wait(150);
+  await click("#sig-reset"); await click("#sig-weak"); await click("#b11-send"); await wait(150);
+  ok("weak: first delivery is delayed with retry", /delayed/i.test($("#b11-text").textContent) && !!$("#b11-retry"));
+  await click("#b11-retry"); await wait(150);
+  ok("weak: retry delivers", /Delivered/.test($("#b11-text").textContent));
+  ok("B1 flow unaffected: checklist still has no auto-ticks", (await click("#start-t1"), $$(".check input").every(function (i) { return !i.checked; })));
+  await click("#sig-reset");
+  ok("reset clears the B11 status", !$("#b11-status"));
+
   ok("logic: canConfirm false for initial state", RL.canConfirm(RL.initialChecks()) === false);
   document.getElementById("summary").textContent = fails ? "FAILED " + fails + "/" + total : "ALL PASSED " + total + "/" + total;
   document.title = fails ? "FAIL" : "PASS";

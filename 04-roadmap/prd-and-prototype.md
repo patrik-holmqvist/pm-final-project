@@ -43,6 +43,7 @@ A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5)
 - Pre-filled value edited → marked "edited".
 - Data missing for a field → left blank and flagged, never guessed.
 - Weak signal (assumption, hypothesis) → loading and saving are slower, the screen shows "Saving…", a timed-out save keeps all ticks and edits and offers Retry.
+- B11 companion (hypothesis): Sent → Delivered → Acknowledged on a second, driver-side iPhone. Acknowledge is enabled only after delivery and only by a driver tap; the coordinator phone shows a live status chip only after a reassignment is sent, so the B1 flow is unchanged.
 - Offline → checks can still be ticked locally; Confirm (once all required checks are ticked) saves the record on the device with a pending badge ("Saved on device, will sync ⏳"), and it syncs automatically when the connection is Good ("Synced ✅"). The record is never marked synced before that.
 
 **Technical constraints:** no external APIs, no login, useState only, mock data.
@@ -57,6 +58,7 @@ A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5)
 - Coordinator abandons midway → nothing saved (draft is a Should).
 - Safety guard: the prototype never auto-ticks a check.
 - Weak signal or offline (assumption, hypothesis; no repo evidence yet, to validate in the pilot) → no ticks, edits or submissions are lost when the signal drops mid-flow; an incomplete record is never queued. A Test panel to the left of the phone simulates Good / Weak / Offline (mock only, no real network).
+- B11 companion (illustrative): weak signal → push delivery is delayed once and the dispatcher sees a Retry; offline → the driver's Acknowledge is saved on the device ("Saved on device ⏳") and the dispatcher sees "waiting for driver signal"; on Good it syncs to Acknowledged ✅. Nothing is auto-acknowledged.
 
 **Decision log**
 1. Time-on-task logging and draft-save demoted to Should, keeping 3 Musts for 2 engineers in 4 weeks.
@@ -66,12 +68,14 @@ A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5)
 5. Fewer taps and a continuous flow: card tap starts the checklist, checks and fields share one screen, the primary button label follows state, no back navigation. No "tick all" shortcut, because checks are never auto-ticked.
 6. Tasteful gamification (progress ring, levels, coach text, time card, confetti) so users see how far along they are. Levels and the comparison are prototype feedback only, not measured data (hypothesis).
 7. Weak-signal scenario kept deliberately small: an in-memory queue of finished records (useState only, mock) that syncs when the Test panel is set to Good. It is not the "save draft and resume" Should: unfinished work is still not saved and ✕ still saves nothing. Only a complete record (all required checks ticked) can be queued, so offline tolerance never skips validation. Weak signal is an assumption to validate in the pilot, not a finding.
+8. B11 driver companion: B1 keeps its scope as the Now feature and the coordinator flow is unchanged. A small second iPhone ("Driver", toggled from the Test panel) shows the driver side of B11: reassignment push, one-tap Acknowledge, Sent / Delivered / Acknowledged, driven by the same Good / Weak / Offline panel. It is illustrative only (mock, useState only, never auto-acknowledges) and B11 stays Next, pending a feasibility spike on the driver app. Weak-signal framing now covers both the coordinator (in depot or mobile) and the driver in the field; it remains an assumption to validate in the pilot.
 
 **Evals (hypotheses)**
 1. Time-on-task ≤5 min in prototype tests vs 14.6 min. Not yet measured (hypothesis); the 1 min 34 s on the demo confirmation is sample data.
 2. 100% of incomplete submissions blocked. Prototype tests pass (56/56 in `tests.html`, headless Chrome).
 3. 0 auto-ticked checks. Prototype tests pass (56/56).
 4. 0 lost submissions when signal drops (weak or offline): records are saved on the device and sync later (hypothesis). Prototype tests pass for weak, offline, queue, sync and no data loss; how often drivers lose signal is not measured, to validate in the pilot.
+5. B11 driver companion (illustrative, hypothesis): 0 acknowledgements auto-sent, and an offline acknowledgement is queued on the driver device and shown to the dispatcher as "waiting for driver signal" until it syncs. Prototype tests pass for good, weak and offline; real driver-app behaviour is not measured.
 
 ## MoSCoW
 

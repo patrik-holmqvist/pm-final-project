@@ -45,10 +45,15 @@ window.RL = window.RL || {};
         h("li", null, h("b", null, "📶 Good"), " saves at once."),
         h("li", null, h("b", null, "🟠 Weak"), " loads and saves slowly. The first save attempt times out, then Retry."),
         h("li", null, h("b", null, "🔴 Offline"), " checks stay on the device. Confirm queues the record until you set Good.")),
+      h("div", { className: "tp-b11", id: "tp-b11" },
+        h("b", null, "🔁 B11 driver companion"),
+        h("small", null, "Illustrative. B1 stays the scoped Now feature; B11 is next (feasibility spike)."),
+        h("button", { type: "button", id: "b11-toggle", className: "tp-btn", "aria-pressed": p.showDriver ? "true" : "false", onClick: p.onToggleDriver }, p.showDriver ? "📱 Hide driver phone" : "📱 Show driver phone"),
+        h("button", { type: "button", id: "b11-send", className: "tp-btn", onClick: p.onSend }, "🔁 Send reassignment to driver")),
       h("div", { className: "tp-stat" }, h("span", null, "Waiting to sync"), h("b", { id: "pending-count" }, String(p.pending))),
       h("div", { className: "tp-log", id: "tp-log" }, p.log.length ? p.log.map(function (l, i) { return h("div", { key: i }, l); }) : h("div", null, "No events yet.")),
       h("button", { type: "button", id: "sig-reset", className: "tp-reset", onClick: p.onReset }, "↺ Reset prototype"),
-      h("p", { className: "tp-note" }, "Weak signal is an assumption to validate in the pilot, not a measured finding. Delays and the failed first save are simulated."));
+      h("p", { className: "tp-note" }, "Weak signal (coordinator and driver side) is an assumption to validate in the pilot, not a measured finding. Delays and the failed first save are simulated."));
   };
 
   RL.Ring = function (p) {
