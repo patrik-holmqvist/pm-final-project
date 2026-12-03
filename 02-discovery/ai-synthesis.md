@@ -1,5 +1,7 @@
 # AI Synthesis, Product Health & Insights Summary (Module 2)
 
+> **Evidence status:** this synthesis is AI-generated (Claude output) from the provided Module 2 materials. Its figures and the UXR/BUG IDs are **unverified**: no source files are in this repo. Treat them as discovery hypotheses to validate with coordinators in the pilot.
+
 ## Responses
 - **Moment of misery / red flag #1 (e.g., “user gave up after 3 tries”):** A routine delivery takes too much effort — Marking a stop delivered requires three taps across three screens, so drivers resort to texting the dispatcher instead. (UXR-01; BUG-2055)
 - **Moment of misery / red flag #2:** The route disappears or can’t be accessed when drivers need it most — Crashes can erase remaining stops, and poor connectivity can leave the stop list blank; drivers fall back to calling the office or keeping paper manifests. (UXR-03, UXR-06, UXR-12; BUG-2031, BUG-2050)

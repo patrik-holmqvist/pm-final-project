@@ -1,5 +1,7 @@
 # Roadmap, PRD & Prototype (Module 4)
 
+> **Evidence status:** the 8-15 min reassignment lag, 20-60 min stale status and the UXR/BUG IDs come from `02-discovery/ai-synthesis.md`, which is AI-generated. They are **unverified** (IDs cannot be checked in this repo) and should be validated with coordinators in the pilot.
+
 ## Your strategic anchors
 - **Persona (M2), who are you solving for?:** Dispatchers and fleet coordinators at delivery fleets.
 
@@ -51,7 +53,7 @@ Admin reporting is already a strength (manager Reporting CSAT 4.5), and Sales re
 **B2 Smart Daily Report Auto-Fill: Effort 4 → 5 (Value stays 4).**
 
 The gap is real: only 18% file the daily report (Module 3 snapshot), and it takes 9.7 vs 3.0 min. But AI auto-fill risks my compliance-completeness guardrail, and a 4-week pilot with 2 engineers is too short to validate it. It becomes a Major Project and goes to Later.
-- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** **Yes, on two features.** The AI over-valued requests that come from Sales and Legal/CS, which my M2 research doesn't support.
+- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** **Yes, on two features.** The AI over-valued requests that come from Sales and Legal/Customer Success, which my M2 research doesn't support.
 
 **B8 Fleet Analytics Manager View (origin: Sales): Value 3 → 1.**
 
@@ -59,7 +61,7 @@ The gap is real: only 18% file the daily report (Module 3 snapshot), and it take
 - Admin reporting is already a strength ("a clear strength", `ai-synthesis.md`), with manager Reporting CSAT at 4.5.
 - It does nothing for coordinators' daily time lost. It also tempts the team to spend its 2 engineers on a Sales ask.
 
-**B9 Compliance Audit Trail Export (origin: Legal/CS): Value 3 → 2.**
+**B9 Compliance Audit Trail Export (origin: Legal/Customer Success): Value 3 → 2.**
 
 - No interview names audit export as a pain. The compliance friction in my data is the time it takes to complete the checklist (14.6 vs 3.0 min), not exporting records.
 - It is a plausible later need, but it doesn't move my primary metric, so it can't score high. It is Cut for this pilot, to match the interactive roadmap.
@@ -104,14 +106,14 @@ The gap is real: only 18% file the daily report (Module 3 snapshot), and it take
 
 - **B8 Fleet Analytics Manager View (Sales).** It serves managers, whose Reporting CSAT is already 4.5. It does nothing for coordinator time lost.
 - **B7 Contextual AI ETA Display.** AI/Predictions CSAT is 2.4. Surfacing it more widely amplifies a weak feature (adoption 23%).
-- **B9 Compliance Audit Trail Export (Legal/CS).** The pain is completing compliance, not exporting records.
-- **B10 In-App Coordinator Training (CS).** Training treats the symptom, not the friction. Fix the workflow first.
+- **B9 Compliance Audit Trail Export (Legal/Customer Success).** The pain is completing compliance, not exporting records.
+- **B10 In-App Coordinator Training (Customer Success).** Training treats the symptom, not the friction. Fix the workflow first.
 
-**The "no" I'm protecting scope from:** "No Sales, Legal or CS requests this pilot. Only work that cuts coordinators' daily time lost (31 → ≤20 min) gets built."
+**The "no" I'm protecting scope from:** "No Sales, Legal or Customer Success requests this pilot. Only work that cuts coordinators' daily time lost (31 → ≤20 min) gets built."
 
 **Why:** with 2 engineers and 4 weeks, each added item pushes out a Now item.
 
 **Revisit when:** the pilot shows the metric moving, or an account makes a request a renewal condition.
 - **Prototype/roadmap screenshot link (paste into your deliverables):**
-  - Roadmap screenshot: [roadmap-screenshot.png](roadmap-screenshot.png), interactive roadmap: [roadmap-routelogic.html](roadmap-routelogic.html) (lenses: Product, Engineering, Customer/CS, Executive, Cost; the cost lens is assumption-based with editable engineer-weeks and day rate, no real cost data; per-lens screenshots `roadmap-lens-*.png`)
+  - Roadmap screenshot: [roadmap-screenshot.png](roadmap-screenshot.png), interactive roadmap: [roadmap-routelogic.html](roadmap-routelogic.html) (lenses: Product, Engineering, Customer/Customer Success, Executive, Cost; the cost lens is assumption-based with editable engineer-weeks and day rate, no real cost data; per-lens screenshots `roadmap-lens-*.png`)
   - Working prototype (iOS-style, B1 One-Click Compliance Checklist): https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html, folder: [Routelogic Prototype](<Routelogic Prototype/README.md>), PRD: [prd-and-prototype.md](prd-and-prototype.md)
