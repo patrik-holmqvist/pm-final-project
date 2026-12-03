@@ -107,8 +107,9 @@ footer { text-align:center; font-size:11px; color:var(--label2); padding:18px 20
 .cbar { height:10px; border-radius:5px; background:var(--sep); overflow:hidden; } .cbar i { display:block; height:100%; background:var(--green); border-radius:5px; }
 .timecard .hyp { margin:8px 0 0; }
 .confetti { position:absolute; left:0; right:0; top:0; height:0; pointer-events:none; z-index:6; }
-.confetti i { position:absolute; top:-10px; width:8px; height:12px; border-radius:2px; animation:fall 1.6s ease-in forwards; }
-@keyframes fall { to { transform:translateY(420px) rotate(540deg); opacity:0; } }
+.confetti i { position:absolute; top:-24px; line-height:0; animation:fall 2s ease-in forwards; }
+.confetti i img { display:block; }
+@keyframes fall { to { transform:translateY(520px) rotate(var(--rot, 540deg)); opacity:0; } }
 .center { position:relative; }
 @media (prefers-reduced-motion: reduce) { main, .tick, .coach, .confetti i, .spin { animation:none; } .confetti { display:none; } }
 

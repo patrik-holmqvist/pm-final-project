@@ -12,6 +12,7 @@
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="src/data/mock.js"></script>
+<script src="src/data/confetti.js"></script>
 <script src="src/logic.js"></script>
 <script src="src/components/ui.js"></script>
 <script src="src/components/FieldRow.js"></script>
@@ -169,6 +170,8 @@ async function type(el, v) {
   await click("#sig-reset");
   ok("reset returns to entry with Good signal and no queue", $("#day-count").textContent === "0 of 3" && $("#pending-count").textContent === "0" && $("#signal-bars").getAttribute("data-signal") === "good");
 
+  await click("#sig-reset"); await click("#start-t1"); await tickAll(); await click("#confirm"); await wait(150);
+  ok("success confetti is the candy SVG by default and decorative", $$(".confetti i.candy svg").length === RL.CONFETTI_COUNT && $(".confetti").getAttribute("aria-hidden") === "true");
   ok("logic: canConfirm false for initial state", RL.canConfirm(RL.initialChecks()) === false);
   document.getElementById("summary").textContent = fails ? "FAILED " + fails + "/" + total : "ALL PASSED " + total + "/" + total;
   document.title = fails ? "FAIL" : "PASS";

@@ -10,7 +10,7 @@ Locally:
 
 Open **`index.html`** in any browser (double-click it). No install, no build, no server.
 
-The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 56 checks).
+The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 57 checks).
 
 ## Screens
 
@@ -80,3 +80,7 @@ Design note: a missing source field is flagged and stays blank; the PRD does not
 - [ ] Time-on-task ≤5 min vs 14.6 min today: needs real prototype sessions with coordinators. The 1 min 34 s on the demo confirmation is sample data, not a result.
 
 Not in scope (PRD "Features out"): audit PDF export (B9), daily report auto-fill (B2), manager analytics (B8), AI-suggested answers (B7), custom templates.
+
+## Success confetti (swappable)
+
+The confirmation screen drops original wrapped-candy illustrations (inline SVG, falling and spinning; hidden when the OS asks for reduced motion). To use your own image instead, put it in `assets/` (for example `assets/polly.png`) and set `RL.CONFETTI_IMAGE = "assets/polly.png"` in `src/data/confetti.js` (`null` = built-in candy). Count and colours are in the same file. You are responsible for having the rights to any image you add; no third-party artwork is bundled and the built-in candy is generic, not any brand's product.
