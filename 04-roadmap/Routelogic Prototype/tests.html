@@ -39,12 +39,17 @@ async function type(el, v) {
 (async function () {
   await tick();
   ok("entry lists 3 tasks", $$(".task").length === 3);
+  ok("entry shows day progress 0 of 3", $("#day-count").textContent === "0 of 3");
+  ok("header shows step 1 of 3", /Step 1 of 3/.test($("#stepline").textContent));
 
   await click("#start-t1");
   ok("pre-fill route/vehicle/driver on open", $$(".field input").map(function (i) { return i.value; }).join("|") === "Route 14 · Depot North → Zone 3|Van VX-204|A. Lindqvist");
   ok("no check auto-ticked", $$(".check input").every(function (i) { return !i.checked; }));
   ok("all required checks on one screen", $$(".check").length === RL.REQUIRED_CHECKS.length);
   ok("confirm disabled with open checks", $("#confirm").getAttribute("aria-disabled") === "true");
+  ok("Start opens checklist directly, header step 2 of 3", /Step 2 of 3/.test($("#stepline").textContent));
+  ok("progress counter starts at 0/5", $("#progress-ring .count").textContent === "0/5");
+  ok("button label shows checks left", /5 checks left/.test($("#confirm").textContent));
 
   await click("#confirm");
   ok("blocked submit stays on checklist", !!$("#confirm") && !$("#elapsed"));
@@ -52,7 +57,11 @@ async function type(el, v) {
   ok("alert shown", !!$(".alert"));
 
   var boxes = $$(".check input");
-  for (var i = 0; i < boxes.length - 1; i++) { boxes[i].click(); await tick(); }
+  boxes[0].click(); await tick();
+  ok("progress counter updates to 1/5", $("#progress-ring .count").textContent === "1/5");
+  ok("button label updates", /4 checks left/.test($("#confirm").textContent));
+  for (var i = 1; i < boxes.length - 1; i++) { boxes[i].click(); await tick(); }
+  ok("level coach shows one to go", /One check to go/.test($("#coach").textContent));
   await click("#confirm");
   ok("one check missing still blocks", !$("#elapsed") && $$(".check.err").length === 1);
 
@@ -64,12 +73,22 @@ async function type(el, v) {
 
   $$(".check input")[boxes.length - 1].click(); await tick();
   ok("confirm enabled when all ticked", $("#confirm").getAttribute("aria-disabled") === "false");
+  ok("button label becomes Confirm", /Confirm compliance/.test($("#confirm").textContent));
+  ok("progress counter 5/5", $("#progress-ring .count").textContent === "5/5");
   await click("#confirm");
   ok("one tap submits to confirmation", !!$("#elapsed"));
   ok("elapsed time shown", /min .* s/.test($("#elapsed").textContent));
+  ok("time comparison labelled as prototype, not measured", /not measured data/.test($("#timecard").textContent) && /hypothesis/.test($("#timecard").textContent));
   ok("summary shows edited value + marker", /VX-999/.test($(".summary").textContent) && !!$(".summary .badge.edited"));
 
   await click("#again");
+  ok("completed route marked done and day progress 1 of 3", $("#day-count").textContent === "1 of 3" && $("#start-t1").getAttribute("aria-disabled") === "true");
+  await click("#start-t1");
+  ok("done route cannot be restarted", /Step 1 of 3/.test($("#stepline").textContent));
+  await click("#start-t3");
+  ok("fresh run starts with no ticked checks", $$(".check input").every(function (i) { return !i.checked; }) && $("#progress-ring .count").textContent === "0/5");
+  await click("#cancel");
+  ok("cancel returns to entry, nothing saved", $("#day-count").textContent === "1 of 3");
   await click("#start-t3");
   var veh = $$(".field input")[1];
   ok("missing data left blank, not guessed", veh.value === "");

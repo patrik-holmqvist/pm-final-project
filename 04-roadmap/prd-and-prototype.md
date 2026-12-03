@@ -22,9 +22,11 @@ Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and th
 3. As a coordinator, I want to be blocked on missed checks so that records stay valid. AC: submit disabled and the missing check highlighted.
 
 **Screens (3)** (built as an iOS-style app inside an iPhone frame, with emoji and simple graphics: a 3-step progress bar, a checks progress ring, circular checkmarks)
-1. Entry point: task list with "Compliance due" cards (🚚 route, 🪪 driver, ⚠️ when data is missing), Start button.
-2. Feature core: pre-filled fields, required-check list with progress ring, Confirm button at the bottom.
-3. Confirmation: 🎉 success state, record summary, elapsed time.
+1. Entry point: "Compliance due" task cards (🚚 route, 🪪 driver, ⚠️ when data is missing). Tapping a card starts the checklist directly (no separate Start step); a day-progress card shows routes done today.
+2. Feature core: one scrollable screen with pre-filled fields and required checks (large tappable rows), a coach strip and level label, and one primary button that changes with state ("N checks left" → "Confirm compliance ✅"). A ✕ cancels (nothing saved).
+3. Confirmation: 🎉 success state, record summary, elapsed time, and a time card comparing this run with 14.6 min today and the ≤5 min target (prototype session, not measured data; hypothesis). "Next route ›" continues the flow.
+
+A persistent header shows "Step X of 3", a progress ring (checks done, e.g. 3/5) and a 3-segment bar, so there is no back-and-forth navigation.
 
 **Functional requirements**
 1. Pre-fill route, vehicle, driver on open.
@@ -58,11 +60,13 @@ Roadmap context: see [roadmap-prd-prototype.md](roadmap-prd-prototype.md) and th
 2. Validation kept as a Must, because speed must not come from skipped checks.
 3. A missing source field is flagged and left blank but does not block Confirm, because only unticked required checks block. The record shows "Not provided".
 4. Prototype restyled as an iOS app in an iPhone frame, with emoji and simple graphics; behaviour unchanged.
+5. Fewer taps and a continuous flow: card tap starts the checklist, checks and fields share one screen, the primary button label follows state, no back navigation. No "tick all" shortcut, because checks are never auto-ticked.
+6. Tasteful gamification (progress ring, levels, coach text, time card, confetti) so users see how far along they are. Levels and the comparison are prototype feedback only, not measured data (hypothesis).
 
 **Evals (hypotheses)**
 1. Time-on-task ≤5 min in prototype tests vs 14.6 min. Not yet measured (hypothesis); the 1 min 34 s on the demo confirmation is sample data.
-2. 100% of incomplete submissions blocked. Prototype tests pass (19/19 in `tests.html`, headless Chrome).
-3. 0 auto-ticked checks. Prototype tests pass (19/19).
+2. 100% of incomplete submissions blocked. Prototype tests pass (34/34 in `tests.html`, headless Chrome).
+3. 0 auto-ticked checks. Prototype tests pass (34/34).
 
 ## MoSCoW
 
