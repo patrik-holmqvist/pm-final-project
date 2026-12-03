@@ -7,15 +7,48 @@ window.RL = window.RL || {};
   }
 
   // iOS status bar: time, signal, wifi, battery (static graphics)
-  RL.StatusBar = function () {
+  // The signal bars follow the Test panel: good 4 bars, weak 1 orange bar, offline none.
+  RL.StatusBar = function (p) {
+    var sig = p.signal || "good", lit = sig === "good" ? 4 : sig === "weak" ? 1 : 0;
     return h("div", { className: "statusbar" },
       h("span", { className: "time" }, "9:41"),
-      h("span", { className: "sys" },
-        svg(18, 12, [0, 1, 2, 3].map(function (i) { return h("rect", { key: i, x: i * 5, y: 9 - i * 3, width: 3, height: 3 + i * 3, rx: 1, fill: "currentColor" }); })),
+      h("span", { className: "sys", id: "signal-bars", "data-signal": sig },
+        sig === "offline" ? h("small", { className: "nosvc" }, "✕") : null,
+        svg(18, 12, [0, 1, 2, 3].map(function (i) { return h("rect", { key: i, x: i * 5, y: 9 - i * 3, width: 3, height: 3 + i * 3, rx: 1, fill: sig === "weak" ? "#ff9500" : "currentColor", opacity: i < lit ? 1 : .22 }); })),
         svg(16, 12, h("path", { d: "M1 4.5a10 10 0 0 1 14 0M3.5 7.2a6.4 6.4 0 0 1 9 0M6 9.8a2.8 2.8 0 0 1 4 0", stroke: "currentColor", strokeWidth: 1.7, fill: "none", strokeLinecap: "round" })),
         svg(26, 12, [h("rect", { key: "a", x: .5, y: .5, width: 22, height: 11, rx: 3.5, fill: "none", stroke: "currentColor", opacity: .45 }),
           h("rect", { key: "b", x: 2, y: 2, width: 17, height: 8, rx: 2, fill: "currentColor" }),
           h("rect", { key: "c", x: 24, y: 4, width: 2, height: 4, rx: 1, fill: "currentColor", opacity: .45 })])));
+  };
+
+  // In-flow connection banner (only shown when the signal is not good, or while records sync)
+  RL.NetBanner = function (p) {
+    var pend = p.pending, sync = p.syncing, txt = null, kind = "";
+    if (p.signal === "weak") { kind = "weak"; txt = "🟠 Weak signal · loading and saving are slower. Your checks stay on this device."; }
+    else if (p.signal === "offline") { kind = "off"; txt = "🔴 Offline · you can keep ticking checks. Confirm saves the record on the device and it syncs when signal returns."; }
+    else if (sync) { kind = "sync"; txt = "🔄 Syncing " + sync + " record" + (sync > 1 ? "s" : "") + "…"; }
+    if (!txt) return null;
+    return h("div", { className: "netbar " + kind, id: "netbar", role: "status" }, txt, pend && p.signal !== "good" ? h("b", null, " · ⏳ " + pend + " waiting to sync") : null);
+  };
+
+  // Test panel (left of the phone): simulates the driver's connection. Mock only, no real network.
+  RL.TestPanel = function (p) {
+    var opts = [["good", "📶", "Good"], ["weak", "🟠", "Weak"], ["offline", "🔴", "Offline"]];
+    return h("aside", { className: "testpanel", id: "testpanel", "aria-label": "Test panel" },
+      h("h2", null, "🧪 Test panel"),
+      h("p", { className: "tp-lead" }, "Where is the driver? Simulate the connection and watch the phone."),
+      h("div", { className: "seg", role: "group", "aria-label": "Connection" }, opts.map(function (o) {
+        return h("button", { key: o[0], type: "button", id: "sig-" + o[0], className: p.signal === o[0] ? "on " + o[0] : "", "aria-pressed": p.signal === o[0] ? "true" : "false", onClick: function () { p.onSignal(o[0]); } },
+          h("span", null, o[1]), o[2]);
+      })),
+      h("ul", { className: "tp-help" },
+        h("li", null, h("b", null, "📶 Good"), " saves at once."),
+        h("li", null, h("b", null, "🟠 Weak"), " loads and saves slowly. The first save attempt times out, then Retry."),
+        h("li", null, h("b", null, "🔴 Offline"), " checks stay on the device. Confirm queues the record until you set Good.")),
+      h("div", { className: "tp-stat" }, h("span", null, "Waiting to sync"), h("b", { id: "pending-count" }, String(p.pending))),
+      h("div", { className: "tp-log", id: "tp-log" }, p.log.length ? p.log.map(function (l, i) { return h("div", { key: i }, l); }) : h("div", null, "No events yet.")),
+      h("button", { type: "button", id: "sig-reset", className: "tp-reset", onClick: p.onReset }, "↺ Reset prototype"),
+      h("p", { className: "tp-note" }, "Weak signal is an assumption to validate in the pilot, not a measured finding. Delays and the failed first save are simulated."));
   };
 
   RL.Ring = function (p) {

@@ -98,6 +98,77 @@ async function type(el, v) {
   await click("#confirm");
   ok("flagged field shown as Not provided in record", /Not provided/.test($(".summary").textContent));
 
+  // ---- Weak signal / offline scenarios (mock connection from the Test panel) ----
+  RL.DELAY = 40;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function tickAll() { $$(".check input").forEach(function (b) { if (!b.checked) b.click(); }); await tick(); }
+
+  await click("#sig-reset");
+  ok("test panel present with Good/Weak/Offline and reset", !!$("#testpanel") && !!$("#sig-good") && !!$("#sig-weak") && !!$("#sig-offline") && !!$("#sig-reset"));
+  ok("signal bars show good by default, no banner", $("#signal-bars").getAttribute("data-signal") === "good" && !$("#netbar"));
+
+  // Offline: tick locally, Confirm queues, then auto-sync on Good
+  await click("#sig-offline");
+  ok("offline: status bar and banner reflect it", $("#signal-bars").getAttribute("data-signal") === "offline" && /Offline/.test($("#netbar").textContent));
+  await click("#start-t1");
+  await click("#confirm");
+  ok("offline: incomplete record cannot be queued", !!$("#confirm") && !$("#syncstatus") && $("#pending-count").textContent === "0");
+  await type($$(".field input")[1], "Van VX-999");
+  await tickAll();
+  ok("offline: checks can still be ticked locally", $$(".check input").every(function (i) { return i.checked; }));
+  await click("#confirm");
+  ok("offline: record queued, pending badge shown", /Saved on device/.test($("#syncstatus").textContent) && $("#pending-count").textContent === "1");
+  ok("offline: edited value kept in queued record", /VX-999/.test($(".summary").textContent));
+  await click("#again");
+  ok("offline: entry card shows waiting to sync", /waiting to sync/.test($("#start-t1").textContent));
+  await click("#sig-weak");
+  await wait(120);
+  ok("weak: queued record is not synced until signal is Good", $("#pending-count").textContent === "1");
+  await click("#sig-good");
+  ok("good: syncing starts automatically", /Syncing/.test($("#netbar").textContent));
+  await wait(120);
+  ok("good: queued record synced, none pending", $("#pending-count").textContent === "0" && /Synced/.test($("#start-t1").textContent));
+
+  // Weak: slow load, Saving…, first save times out, retry succeeds, nothing lost
+  await click("#sig-reset");
+  await click("#sig-weak");
+  ok("weak: banner and one bar", /Weak signal/.test($("#netbar").textContent) && $("#signal-bars").getAttribute("data-signal") === "weak");
+  await click("#start-t1");
+  ok("weak: pre-fill loads slowly (loading state first)", !!$("#loading"));
+  await wait(120);
+  ok("weak: checklist opens after the delay, nothing auto-ticked", !!$("#confirm") && $$(".check input").every(function (i) { return !i.checked; }));
+  await type($$(".field input")[1], "Van VX-999");
+  await tickAll();
+  await click("#confirm");
+  ok("weak: Saving… state, Confirm locked", /Saving/.test($("#confirm").textContent) && $("#confirm").getAttribute("aria-disabled") === "true");
+  await wait(120);
+  ok("weak: first save times out with Retry, checks and edit kept", /Retry/.test($("#confirm").textContent) && $$(".check input").every(function (i) { return i.checked; }) && $$(".field input")[1].value === "Van VX-999");
+  await click("#confirm");
+  await wait(120);
+  ok("weak: retry succeeds and record is synced", /Synced/.test($("#syncstatus").textContent) && /VX-999/.test($(".summary").textContent));
+  ok("weak: time card still labelled prototype, simulated delay excluded", /not measured data/.test($("#timecard").textContent) && /Simulated signal delays/.test($("#timecard").textContent));
+
+  // Signal drops mid-save: record is queued, not lost
+  await click("#again");
+  await click("#start-t2");
+  await wait(120);
+  await tickAll();
+  await click("#confirm");
+  await click("#sig-offline");
+  await wait(120);
+  ok("signal lost mid-save: record queued, not lost", /Saved on device/.test($("#syncstatus").textContent) && $("#pending-count").textContent === "1");
+
+  // Signal drops mid-flow: ticks and edits survive
+  await click("#sig-reset");
+  await click("#start-t1");
+  $$(".check input")[0].click(); await tick();
+  await type($$(".field input")[2], "B. Test");
+  await click("#sig-offline"); await click("#sig-weak"); await click("#sig-good");
+  ok("signal changes mid-flow lose no ticks or edits", $$(".check input")[0].checked && $$(".field input")[2].value === "B. Test" && $("#progress-ring .count").textContent === "1/5");
+  ok("no check auto-ticked by signal changes", $$(".check input").filter(function (i) { return i.checked; }).length === 1);
+  await click("#sig-reset");
+  ok("reset returns to entry with Good signal and no queue", $("#day-count").textContent === "0 of 3" && $("#pending-count").textContent === "0" && $("#signal-bars").getAttribute("data-signal") === "good");
+
   ok("logic: canConfirm false for initial state", RL.canConfirm(RL.initialChecks()) === false);
   document.getElementById("summary").textContent = fails ? "FAILED " + fails + "/" + total : "ALL PASSED " + total + "/" + total;
   document.title = fails ? "FAIL" : "PASS";

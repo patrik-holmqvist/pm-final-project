@@ -54,6 +54,7 @@
 | CSAT: Reporting 4.5, Core Dispatch 4.1 (coordinators) / 4.3 (drivers), Compliance 3.9; Financial Suite 86% | Module 3 snapshots, quoted in this file | Evidence |
 | Target 20 min or less (35% cut); floors 4.2 / 4.1; pivot under ~15%; 12 weeks, week-6 check-in | Proposed by me | Hypothesis |
 | Pilot cohort with control group; in-app reassignment confirmation rate (baseline to capture) | Proposed by me | Hypothesis |
+| Weak or no signal in the field may block in-app confirmation and push coordinators back to calls/WhatsApp; no data on how often (prototype simulates it; validate in the pilot) | Assumption, no repo evidence | Hypothesis |
 | Measurement: time study or diary (6-8 pilot coordinators vs control); calls/WhatsApp per route change; weekly cadence | Proposed by me | Hypothesis |
 
 **Data notes**

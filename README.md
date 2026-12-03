@@ -34,7 +34,7 @@ RouteLogic Velocity helps dispatchers and fleet coordinators keep deliveries mov
 - **M2 Persona:** Dispatchers and fleet coordinators who fall back on phone calls and WhatsApp because reassignments and status lag.
 - **M3 Data:** Coordinators lose 31 min/day to workarounds; the biggest leaks are the admin steps around dispatch.
 - **M3 Hypothesis:** Simplifying everyday dispatch work cuts daily time lost from 31 to 20 min or less (hypothesis).
-- **M4 Roadmap & prototype:** Now = B1, B6, B11 for a 4-week pilot; B1 One-Click Compliance Checklist is built as an iOS-style [working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html) (mock data; time-on-task ≤5 min is an unmeasured hypothesis).
+- **M4 Roadmap & prototype:** Now = B1, B6, B11 for a 4-week pilot; B1 One-Click Compliance Checklist is built as an iOS-style [working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html) (mock data; time-on-task ≤5 min is an unmeasured hypothesis). A Test panel simulates weak signal and offline (assumption to validate in the pilot).
 
 ## How to submit
 
