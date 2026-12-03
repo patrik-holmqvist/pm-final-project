@@ -1,5 +1,7 @@
 # Velocity: Future State Journey
 
+> **Evidence status:** the 8-15 min reassignment lag, 20-60 min stale status and the UXR/BUG IDs come from `02-discovery/ai-synthesis.md`, which is AI-generated. They are **unverified** (IDs cannot be checked in this repo) and should be validated with coordinators in the pilot.
+
 The M2 persona's future state: how everyday dispatch moves off phone and WhatsApp and into Velocity.
 
 Visual version: [future-state-journey.html](future-state-journey.html)

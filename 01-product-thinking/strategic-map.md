@@ -1,31 +1,40 @@
-# Strategic Discovery Map (Module 1)
+# Strategic Discovery Map (Module 1): RouteLogic Velocity
+
+> The earlier version of this file held exercise answers about a different product (a water-tracking app). It now covers RouteLogic Velocity. The full map (jobs, friction, features, commercial paths, retention, tensions, next steps, all hypotheses) is in [strategic-map-routelogic.md](strategic-map-routelogic.md), with a visual board in [strategic-map-routelogic.html](strategic-map-routelogic.html).
+
+Nothing here is measured data. Anything not stated in [problem-hook.md](problem-hook.md) is a **hypothesis** to validate.
+
+## Map on a page
+
+```mermaid
+mindmap
+  root((Velocity))
+    Jobs
+      Act on at-risk delivery
+      Re-plan mid-day
+      Hand over status
+      Specialists keep depth
+    Friction
+      Context switching
+      Manual re-keying errors
+      Complexity on top tasks
+    Features
+      Pre-filled compliance
+      Progressive disclosure
+    Commercial
+      Retain at-risk account
+      Packaging
+    Retention risks
+      Specialist backlash
+      Rushed quality
+    Tensions
+      Simple vs power
+      One account vs market
+      Speed vs quality
+```
 
 ## Responses
-- **Write one feature from the map that, if an engineer asked “why is this a priority for our 12-week roadmap?”, you honestly could not give a strategic answer for.:** Themes and widgets. I can describe what they do, but without user research or roadmap goals, I can’t honestly explain why they should take priority over core features like quick logging or reminders in a 12-week roadmap.
-- **Write one feature that looks “correct” for the app but has zero strategic weight, you have no idea if it helps the company make money or whether a single user actually asked for it.:** Home-screen widgets. They sound like a natural fit for a water-tracking app, but we have no evidence that users asked for them, that they improve retention, or that they contribute to revenue.
-- **Compare V3 to your Step 1 baseline. What changed, and is the output objectively better, did the AI get smarter, or did your added PM knowledge (JTBD, effort/impact, retention) force it to be useful?:** Compared with the Step 1 baseline—a broad map of app features like logging, reminders, insights, integrations, privacy, and success measures—V3 is more focused on a specific audience and on product decisions.
 
-What changed
-Audience and problem: V3 centers busy adults aged 25–40 who intend to drink more but forget, rather than describing a generic hydration app.
-
-User perspective: It adds jobs-to-be-done and concrete friction points, such as task switching, forgotten logging, and reminder fatigue.
-
-Prioritization: It groups feature ideas by effort and impact, with an explicit caveat that these are directional hypotheses.
-
-Business model: It compares monetization paths and their tradeoffs, including trust and privacy concerns.
-
-Outcomes and risks: It adds retention risks with possible responses, plus tensions like personalization versus simplicity and revenue versus accessibility.
-
-Discovery next steps: It suggests what to investigate before committing to features.
-
-Is it objectively better?
-It’s better for the stated discovery-sprint brief: it is more targeted, decision-oriented, and useful for framing research and discussion. But it is not objectively better in every sense. It’s denser, and the effort/impact rankings and user assumptions are not backed by research in the map. They should be treated as hypotheses, not findings.
-
-Did the AI get smarter?
-Not in any demonstrated way. The prompt supplied more useful product framing. JTBD, effort/impact, monetization, and retention gave the AI a structure for turning a feature brainstorm into a product discussion. That made the output more useful for this purpose; it did not prove the ideas are right. The next test is whether research with the target users supports the assumptions.
-- **Key takeaway: how does this prove the PM’s role is to think while the AI’s role is to execute?:** It doesn’t prove that the PM thinks and the AI only executes. It shows that the output changed when the prompt included stronger product framing: a target audience, JTBD, prioritization criteria, monetization, and retention risks.
-
-The PM’s contribution here was to set the problem and supply decision context. The AI then structured and elaborated that context into a mindmap. But the map’s rankings and assumptions weren’t validated just because the AI produced them.
-
-Better takeaway: AI can help execute and extend product thinking; the PM remains responsible for choosing the right question, challenging assumptions, gathering evidence, and making accountable decisions.
-
+- **One feature from the map I could not strategically justify for a 12-week roadmap:** B7 Contextual AI ETA Display. AI/Predictions CSAT is 2.4 and adoption is 23% (repo figures), and it does not reduce time lost to workarounds, so surfacing it more widely is not justified now.
+- **One feature that looks "correct" but has little strategic weight:** B8 Fleet Analytics Manager View. It serves managers, whose Reporting CSAT is already 4.5, and does nothing for coordinator time lost. It is Cut for the pilot.
+- **What changed from a generic first pass to the structured map:** the structured map names the persona (dispatchers and fleet coordinators), adds jobs-to-be-done and concrete friction (context switching, manual re-keying errors, complexity on top tasks), ranks feature ideas by effort and impact (as hypotheses), compares commercial paths with their tradeoffs, and flags three real tensions to debate: simplicity vs specialist power, the at-risk major customer vs the broad market, and speed to launch vs quality. Later modules narrowed the bet to total daily time lost to manual workarounds (31 → ≤20 min, hypothesis).

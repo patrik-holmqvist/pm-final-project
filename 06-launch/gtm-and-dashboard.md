@@ -12,6 +12,16 @@
 
 No A/B test was run. The evidence is the Module 3 baseline (31 min/day lost; compliance 14.6 vs 3.0 min), a prototype (mock data, behaviour tests only) and AI-synthesised discovery. The pilot is the first real validation, and results will be judged against the guardrails.
 
+## Assumptions box
+
+| Item | Status |
+|---|---|
+| Go/no-go date | End of week 6 (first review) and end of week 12 (final). Calendar dates are **placeholders until the pilot start date is agreed** (week 1 = pilot start). |
+| Pilot cohort | Size and accounts are placeholders; criteria are listed under Goal & Audience. |
+| Costs | About 1 engineer-week (Effort 2) and internal Customer Success and Support hours are assumptions; no real cost data in the repo. |
+| Owners | The Dude, Bob the Builder, Mary Poppins, Winnie the Pooh, Alice and Sherlock Bones are **fictional placeholders**. |
+| Targets and thresholds | All hypotheses; no pilot or A/B data exists. |
+
 ## Goal & Audience
 
 - **Goal:** Engagement.
@@ -111,7 +121,7 @@ No A/B test was run. The evidence is the Module 3 baseline (31 min/day lost; com
 - **Phase 2: Launch moment (weeks 5-6).** Release to all coordinators; in-app prompt, banner, release note and demo video go live; Customer Success and Support are ready with the FAQ.
 - **Phase 3: Post-launch (weeks 7-12).** Track time lost, compliance time, weekly use and CSAT; share pilot results and peer stories (champions step); start the B11 driver-app feasibility spike.
 
-**Go/no-go reviews:** week 6 and week 12, owned by The Dude (backup: Mary Poppins). **Rollout rule (hypothesis):** widen the rollout only if CSAT is ≥4.2 (Reporting) and ≥4.1 (Core Dispatch) and adoption is at or above target for two consecutive weeks.
+**Go/no-go reviews (dates: see Assumptions box):** end of week 6 and end of week 12, owned by The Dude (backup: Mary Poppins). **Rollout rule (hypothesis):** widen the rollout only if CSAT is ≥4.2 (Reporting) and ≥4.1 (Core Dispatch) and adoption is at or above target for two consecutive weeks.
 
 All dates and targets are hypotheses.
 

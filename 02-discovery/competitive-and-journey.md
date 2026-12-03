@@ -1,5 +1,7 @@
 # Competitive Analysis & Journey Map (Module 2)
 
+> **Evidence status:** the 8-15 min reassignment lag, 20-60 min stale status and the UXR/BUG IDs come from `02-discovery/ai-synthesis.md`, which is AI-generated. They are **unverified** (IDs cannot be checked in this repo) and should be validated with coordinators in the pilot.
+
 ## Responses
 - **Role, who are you solving for? (the specific user segment or profile):** Dispatchers and fleet coordinators at delivery fleets. They reassign routes and monitor live delivery status throughout the day, and they depend on drivers' real-time updates to keep deliveries moving.
 - **Goal, what is this user ultimately trying to achieve?:** Keep every delivery moving on time by redirecting drivers quickly and trusting that what the dashboard shows is what is actually happening on the road, without having to call or message drivers to confirm.

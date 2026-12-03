@@ -1,5 +1,7 @@
 # Problem Hook & Value Proposition (Module 1)
 
+> **Evidence status:** the 8-15 min reassignment lag, 20-60 min stale status and the UXR/BUG IDs come from `02-discovery/ai-synthesis.md`, which is AI-generated. They are **unverified** (IDs cannot be checked in this repo) and should be validated with coordinators in the pilot.
+
 ## Responses
 - **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
 - **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** Losing market share to simpler, faster competitors.

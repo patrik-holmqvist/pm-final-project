@@ -53,7 +53,7 @@ mindmap
         Guardrail: specialist churn
       Risk: Med likelihood / High severity
       TENSION 2 one account vs market
-      Owner: Sales + CS / Timing: wk 7
+      Owner: Sales + Customer Success / Timing: wk 7
     5 Retention
       Competitor trial
         Likelihood High / Severity High
@@ -276,7 +276,7 @@ mindmap
       Baseline: account share
       Source: finance data
     Owner and timing
-      Sales + CS
+      Sales + Customer Success
       Week 7
     TENSION 2
       One account vs broad market
@@ -290,7 +290,7 @@ mindmap
 
 | Question | Metric | Baseline to capture | Method | Target (H) |
 |---|---|---|---|---|
-| Is the at-risk customer retained? | Renewal outcome; competitor-trial status; seats active | Seats and usage today; renewal date; contract value | Account review with CS/sales; customer interviews | Retain, contingent on pilot success criteria agreed with them |
+| Is the at-risk customer retained? | Renewal outcome; competitor-trial status; seats active | Seats and usage today; renewal date; contract value | Account review with Customer Success/sales; customer interviews | Retain, contingent on pilot success criteria agreed with them |
 | Is Velocity worth paying for? | Willingness to pay; discount requests | Current plan structure and price points | Price-sensitivity interviews, packaging test | Decide base vs. add-on after evidence |
 | Does upsell work without hurting specialists? | Upgrade rate; complaints about gating | Current tier mix | Cohort tracking | No increase in specialist churn (guardrail) |
 | Is revenue concentrated? | Share of revenue from the at-risk account | Account revenue share | Finance data | Informs how much to tailor |

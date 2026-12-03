@@ -16,13 +16,13 @@
 | 2 | **Competitive Analysis & Journey Map** | M2 | ☑ | `02-discovery/competitive-and-journey.md` |
 | 3 | **Hypothesis & Success Metrics** | M3 | ☑ | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☑ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **Interactive Roadmap** (Now / Next / Later, with Product, Engineering, Customer/CS, Executive and Cost lenses; cost view is assumption-based) | M4 | ☑ | `04-roadmap/roadmap-routelogic.html` |
+| 4 | **Interactive Roadmap** (Now / Next / Later, with Product, Engineering, Customer Success, Executive and Cost lenses; cost view is assumption-based) | M4 | ☑ | `04-roadmap/roadmap-routelogic.html` |
 | 4 | **PRD & Prototype Sprint** (B1 PRD) | M4 | ☑ | `04-roadmap/prd-and-prototype.md` |
 | 4 | **Working Prototype** (B1 One-Click Compliance Checklist) | M4 | ☑ | `04-roadmap/Routelogic Prototype/index.html` ([README](<04-roadmap/Routelogic Prototype/README.md>)) |
-| 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
+| 5 | **Experimentation Plan** (scoped to B1; desk validation, no A/B run) | M5 | ☑ | `05-experimentation/experimentation-plan.md`, `05-experimentation/desk-validation.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☑ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
+| 6 | **Individual Insights** (reflection) | M6 | ☑ | `06-launch/individual-insights.md` |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | Draft: `final-presentation.html`; download the official deck from the builder and submit with the repo link |
 
 **Readiness:** see [FINAL-READINESS.md](FINAL-READINESS.md) for the submission audit and presentation outline.
 

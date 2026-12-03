@@ -1,5 +1,7 @@
 # Hypothesis & Success Metrics (Module 3)
 
+> **Evidence status:** the 8-15 min reassignment lag, 20-60 min stale status and the UXR/BUG IDs come from `02-discovery/ai-synthesis.md`, which is AI-generated. They are **unverified** (IDs cannot be checked in this repo) and should be validated with coordinators in the pilot.
+
 ## Your hypothesis statement
 
 > Based on dispatchers waiting 8-15 min for reassignments and seeing stale status for 20-60 min, and coordinators losing 31 min/day to workarounds, I believe simplifying everyday dispatch work for dispatchers and fleet coordinators will move them off phone and WhatsApp, as measured by a 35% cut (31 to 20 min or less) in daily time lost. I will protect manager Reporting CSAT (floor 4.2) and Core Dispatch CSAT (4.1) and decide go/no-go after a 12-week pilot.
@@ -35,8 +37,8 @@
 
 **Supporting signals (not primary)**
 - % of route reassignments confirmed in-app without a call or WhatsApp (product data; baseline to capture).
-- Route-assignment time: 8.2 vs 4.0 min benchmark; pilot showed +34% speed.
-- Workflow completion: 31% reach handoff, 18% file the daily report today.
+- Route-assignment time: 8.2 vs 4.0 min benchmark (the earlier "pilot +34% speed" claim was removed: no source in this repo).
+- Workflow completion: 31% reach handoff and 18% file the daily report today (both **unverified**: quoted from the snapshot, not checkable in this repo; the 48% step before handoff is also unverified).
 
 **Pilot cohort (hypothesis):** Coordinators at pilot accounts, including the at-risk major account, with a control group; baseline captured before the pilot.
 
@@ -46,11 +48,12 @@
 
 | Figure | Source | Type |
 |---|---|---|
-| 8-15 min reassignment lag; 20-60 min stale status | `02-discovery/ai-synthesis.md` (Platform Sync) | Evidence |
-| UXR-02, UXR-09; BUG-2044, BUG-2072 | Citations copied from `ai-synthesis.md`; not verifiable in this repo | Evidence (unverified IDs) |
+| 8-15 min reassignment lag; 20-60 min stale status | AI-generated `02-discovery/ai-synthesis.md` (Platform Sync) | Unverified (AI-generated) |
+| UXR-02, UXR-09; BUG-2044, BUG-2072 | Citations copied from the AI-generated `ai-synthesis.md`; not verifiable in this repo | Unverified |
 | 31 min/day lost (up from about 9); NPS +18 to −12; 4 of 5 accounts cite complexity (vs 1 of 8) | Module 3 snapshots, quoted in this file | Evidence |
-| Route assignment 8.2 vs 4.0 min; pilot +34% speed | Module 3 snapshots, quoted in this file | Evidence |
-| Handoff 31%, daily report 18%; Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min | Module 3 snapshots, quoted in this file | Evidence |
+| Route assignment 8.2 vs 4.0 min | Module 3 snapshot, quoted in this file | Evidence |
+| Handoff 31%, daily report 18% (48% → 31% step) | Snapshot figures, not verifiable in this repo | Unverified |
+| Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min | Module 3 snapshots, quoted in this file | Evidence |
 | CSAT: Reporting 4.5, Core Dispatch 4.1 (coordinators) / 4.3 (drivers), Compliance 3.9; Financial Suite 86% | Module 3 snapshots, quoted in this file | Evidence |
 | Target 20 min or less (35% cut); floors 4.2 / 4.1; pivot under ~15%; 12 weeks, week-6 check-in | Proposed by me | Hypothesis |
 | Pilot cohort with control group; in-app reassignment confirmation rate (baseline to capture) | Proposed by me | Hypothesis |
@@ -58,7 +61,7 @@
 | Measurement: time study or diary (6-8 pilot coordinators vs control); calls/WhatsApp per route change; weekly cadence | Proposed by me | Hypothesis |
 
 **Data notes**
-- The "69% abandon after route assignment" line conflicts with the funnel: 29% are lost at assignment and 69% by handoff.
+- Funnel wording: the snapshot line "69% abandon after route assignment" conflicts with its own funnel. I use the step figures only: 71% reach route assignment (29% lost before it) and 31% reach handoff (69% lost by handoff, not after assignment). Both are unverified.
 - The NPS was printed as "-12" in the snapshot; I read it as −12 because the drop is stated as 30 points.
 
 ## Pre-work · Hypothesis check
@@ -70,16 +73,25 @@
 - **Value Proposition , the outcome your initiative promised to deliver (M1):** For dispatchers and fleet coordinators, Velocity makes it quicker and easier to keep deliveries moving. Specialists keep their advanced tools, and launching now matters because frontline use is falling and a major customer is testing a competitor.
 
 ## Read your data snapshots
-- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _Not applicable to RouteLogic_
-- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _Not applicable to RouteLogic_
-- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _Not applicable to RouteLogic_
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:**
+  - Aligns: only 71% reach route assignment, 31% reach handoff and 18% file the daily report (31% and 18% unverified), so much of the work is finished outside RouteLogic, matching the phone/WhatsApp workaround.
+  - Diverges: the funnel has no call or WhatsApp step, so it cannot confirm the reassignment lag directly; the biggest time gaps are Compliance (14.6 vs 3.0 min) and Handoff (11.3 vs 4.5 min).
+  - **Verdict:** Nuance. Supports the workaround story; the admin steps are the larger leak.
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:**
+  - The repo has no retention or Month 0→1 data for RouteLogic, so I cannot check onboarding drop-off.
+  - The closest signals are the crisis indicators: coordinator NPS +18 to −12, 4 of 5 accounts citing complexity (vs 1 of 8), and a major customer testing a competitor.
+  - **Verdict:** Not testable with this data. Capture retention and baseline usage in the pilot.
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:**
+  - The repo has no LTV or content-mix data for RouteLogic. The closest equivalent is CSAT by role and feature.
+  - My persona is coordinators: Core Dispatch is their strongest score (4.1), while frustration sits around it (Compliance 2.2, Reporting 1.3, Scheduling 2.6), which fits the finding that the admin work around dispatch is the pain.
+  - **Verdict:** Nuance. Supports the time-lost framing; no revenue or LTV link can be shown.
 - **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:**
   - Coordinators concentrate on Live Dispatch Board (91%), Route Optimizer (85%) and Compliance Checklist (77%); the rest sits below 45% (Scheduling 42%, AI ETAs 23%).
   - My friction (reassignment lag, stale status) lives in the heavily used dispatch tools, so scheduling's 42% doesn't match it; the damage is trust, not discoverability.
   - Low adoption alone doesn't prove clutter slows them down; that needs research.
   - **Verdict:** Nuance. Supports focusing on the dispatch board, not the scheduling angle.
 - **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:**
-  - Work is finished outside RouteLogic: only 71% reach route assignment and 18% file the daily report; route assignment takes 8.2 min vs a 4.0 benchmark.
+  - Work is finished outside RouteLogic: only 71% reach route assignment and 18% file the daily report (18% unverified); route assignment takes 8.2 min vs a 4.0 benchmark.
   - The biggest gaps are around dispatch: Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min, Daily Report 9.7 vs 3.0 min.
   - The funnel has no step for calls or WhatsApp, so it can't confirm the lag directly.
   - **Verdict:** Nuance. Dispatch trust is real, but the biggest leak is admin steps (Compliance, Handoff).
