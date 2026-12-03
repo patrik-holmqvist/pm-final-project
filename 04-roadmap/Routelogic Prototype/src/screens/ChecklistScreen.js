@@ -3,39 +3,40 @@ window.RL = window.RL || {};
   var h = React.createElement;
   var useState = React.useState;
 
-  // Screen 2: feature core. Pre-filled fields, required checks, Confirm.
+  // Screen 2: feature core. Pre-filled details and required checks on one scrollable screen.
+  // Checks state lives in App so the persistent header can show progress.
   RL.ChecklistScreen = function (p) {
-    var task = p.task;
+    var task = p.task, checks = p.checks;
     var s = useState({ route: task.route, vehicle: task.vehicle || "", driver: task.driver });
     var fields = s[0], setFields = s[1];
-    var c = useState(RL.initialChecks()); // never auto-ticked
-    var checks = c[0], setChecks = c[1];
     var e = useState(!!p.startWithAttempt);
     var showErrors = e[0], setShowErrors = e[1];
     var ready = RL.canConfirm(checks);
     var missing = RL.missingChecks(checks);
+    var done = RL.REQUIRED_CHECKS.length - missing.length;
     var origin = { route: task.route, vehicle: task.vehicle || "", driver: task.driver };
+    var lv = RL.level(done, RL.REQUIRED_CHECKS.length);
 
     function setField(k) { return function (v) { var n = Object.assign({}, fields); n[k] = v; setFields(n); }; }
-    function toggle(id) { var n = Object.assign({}, checks); n[id] = !n[id]; setChecks(n); }
     function confirm() {
       if (!ready) { setShowErrors(true); return; }
       p.onConfirm({ fields: fields, original: origin, checks: checks });
     }
 
     return h("section", { className: "card" },
-      h("button", { type: "button", className: "link", onClick: p.onBack }, "‹ Tasks"),
-      h("h1", null, "Compliance checklist"),
-      h("p", { className: "lead" }, "Review the pre-filled details, tick every required check, then confirm."),
+      h("div", { className: "titlerow" }, h("h1", null, "Verify & confirm"), h("button", { type: "button", id: "cancel", className: "x", "aria-label": "Cancel, nothing is saved", onClick: p.onCancel }, "✕")),
+      h("div", { className: "coach", key: lv.coach, id: "coach" }, lv.coach),
       h("div", { className: "fields" },
         h(RL.FieldRow, { label: "Route", value: fields.route, original: origin.route, onChange: setField("route") }),
         h(RL.FieldRow, { label: "Vehicle", value: fields.vehicle, original: origin.vehicle, onChange: setField("vehicle") }),
         h(RL.FieldRow, { label: "Driver", value: fields.driver, original: origin.driver, onChange: setField("driver") })),
-      h("h2", null, h("span", null, "✅ Required checks"), h(RL.Ring, { done: RL.REQUIRED_CHECKS.length - missing.length, total: RL.REQUIRED_CHECKS.length })),
+      h("h2", null, h("span", null, "✅ Required checks"), h("span", { className: "lvl" }, "Level " + lv.n + " · " + lv.name)),
       h("ul", { className: "checks" }, RL.REQUIRED_CHECKS.map(function (k) {
-        return h(RL.CheckItem, { key: k.id, check: k, checked: !!checks[k.id], showErrors: showErrors, onToggle: toggle });
+        return h(RL.CheckItem, { key: k.id, check: k, checked: !!checks[k.id], showErrors: showErrors, onToggle: p.onToggle });
       })),
       showErrors && !ready ? h("p", { className: "alert", role: "alert" }, "⚠️ " + missing.length + " required check" + (missing.length > 1 ? "s" : "") + " still open. Confirm stays blocked until all are ticked.") : null,
-      h("div", { className: "dock" }, h(RL.Button, { id: "confirm", disabled: !ready, onClick: confirm }, "Confirm compliance")));
+      h("div", { className: "dock" },
+        h(RL.Button, { id: "confirm", disabled: !ready, onClick: confirm },
+          ready ? "Confirm compliance ✅" : missing.length + " check" + (missing.length > 1 ? "s" : "") + " left")));
   };
 })();

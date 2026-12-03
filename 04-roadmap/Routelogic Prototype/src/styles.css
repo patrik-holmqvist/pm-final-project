@@ -17,15 +17,15 @@ body { margin:0; font-family:var(--font); color:#000; background:linear-gradient
   background:rgba(242,242,247,.85); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); font-weight:600; font-size:15px; }
 .statusbar .sys { display:flex; gap:6px; align-items:center; }
 
-/* progress nav */
+/* persistent flow header */
 .top { padding:4px 20px 0; }
-.brand { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--label2); }
-.logo { font-size:18px; }
-.steps { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0 0; padding:0; }
-.steps .bar { display:block; height:4px; border-radius:2px; background:var(--sep); }
-.steps small { display:block; margin-top:4px; font-size:11px; color:var(--label2); }
-.steps li.on .bar { background:var(--tint); } .steps li.on small { color:var(--tint); font-weight:600; }
-.steps li.done .bar { background:var(--green); }
+.toprow { display:flex; justify-content:space-between; align-items:center; }
+.brand { display:flex; align-items:center; gap:10px; } .brand b { font-size:15px; display:block; } .brand small { font-size:12px; color:var(--label2); }
+.logo { font-size:22px; }
+.steps { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0 0; padding:0; }
+.steps .bar { display:block; height:5px; border-radius:3px; background:var(--sep); overflow:hidden; }
+.steps .bar i { display:block; height:100%; background:var(--tint); border-radius:3px; transition:width .4s ease; }
+.steps li.done .bar i { background:var(--green); }
 
 main { padding-bottom:90px; animation:slide .28s ease; }
 @keyframes slide { from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:none; } }
@@ -88,4 +88,25 @@ h2 { font-size:13px; text-transform:uppercase; letter-spacing:.3px; color:var(--
 .summary li > span:first-child { width:96px; font-size:13px; color:var(--label2); flex:none; }
 .summary li b { font-weight:500; flex:1; font-size:15px; }
 footer { text-align:center; font-size:11px; color:var(--label2); padding:18px 20px 40px; }
-@media (prefers-reduced-motion: reduce) { main, .party, .tick { animation:none; } }
+
+.titlerow { display:flex; justify-content:space-between; align-items:center; }
+.x { background:var(--sep); border:0; width:28px; height:28px; border-radius:50%; font-size:13px; color:var(--label2); cursor:pointer; }
+.coach { background:#fff; border-radius:12px; padding:10px 14px; font-size:14px; font-weight:600; margin:2px 0 14px; box-shadow:0 1px 2px rgba(0,0,0,.04); animation:pop .35s ease; }
+.lvl { color:var(--tint); text-transform:none; letter-spacing:0; }
+.daycard { background:#fff; border-radius:14px; padding:12px 14px; margin-bottom:14px; display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; font-size:14px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+.daybar { grid-column:1/-1; height:8px; border-radius:4px; background:var(--sep); overflow:hidden; } .daybar i { display:block; height:100%; background:linear-gradient(90deg,#34c759,#30d158); border-radius:4px; transition:width .4s; }
+.taskbtn { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:12px; width:100%; padding:12px 14px; cursor:pointer; }
+.taskbtn:active { background:#f2f2f7; } .task.is-done { opacity:.6; } .task.is-done .taskbtn { cursor:default; }
+.task { padding:0; } .tico.okc { background:linear-gradient(135deg,#34c759,#30d158); }
+.tmain span.due, .tmain span.meta { display:block; } .chev { font-size:26px; color:#c7c7cc; }
+.ring .count { font-size:10px; } .check label { padding:15px 0; }
+.timecard { background:#fff; border-radius:14px; padding:12px 14px; margin:8px 0 14px; text-align:left; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+.medal { display:block; text-align:center; font-size:15px; margin-bottom:8px; }
+.cmp { display:grid; grid-template-columns:60px 1fr 62px; gap:8px; align-items:center; font-size:12px; color:var(--label2); margin:4px 0; }
+.cbar { height:10px; border-radius:5px; background:var(--sep); overflow:hidden; } .cbar i { display:block; height:100%; background:var(--green); border-radius:5px; }
+.timecard .hyp { margin:8px 0 0; }
+.confetti { position:absolute; left:0; right:0; top:0; height:0; pointer-events:none; z-index:6; }
+.confetti i { position:absolute; top:-10px; width:8px; height:12px; border-radius:2px; animation:fall 1.6s ease-in forwards; }
+@keyframes fall { to { transform:translateY(420px) rotate(540deg); opacity:0; } }
+.center { position:relative; }
+@media (prefers-reduced-motion: reduce) { main, .tick, .coach, .confetti i { animation:none; } .confetti { display:none; } }

@@ -10,17 +10,19 @@ Locally:
 
 Open **`index.html`** in any browser (double-click it). No install, no build, no server.
 
-The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 19 checks).
+The UI is styled as an iOS app inside an iPhone frame (system font stack, grouped lists, emoji and SVG graphics; no external fonts or CDNs). React 18 is vendored in `vendor/`, and state uses `useState` only. Prototype tests: open `tests.html` (all lines should read PASS; 34 checks).
 
 ## Screens
 
 | # | Screen | File | What it does |
 |---|--------|------|--------------|
-| 1 | Entry point | `src/screens/EntryScreen.js` | "Compliance due" task list, route and driver summary, Start button |
-| 2 | Feature core | `src/screens/ChecklistScreen.js` | Pre-filled fields, 5 required checks, Confirm |
-| 3 | Confirmation | `src/screens/ConfirmationScreen.js` | Success, record summary, elapsed time |
+| 1 | Entry point | `src/screens/EntryScreen.js` | Persistent flow header (Step X of 3, ring, bar), day progress, tap a task card to start |
+| 2 | Feature core | `src/screens/ChecklistScreen.js` | Pre-filled fields, 5 required checks, level and coach strip, state-driven primary button, ✕ cancel |
+| 3 | Confirmation | `src/screens/ConfirmationScreen.js` | Success, record summary, elapsed time, time card (prototype vs 14.6 min today and ≤5 min target, hypothesis), Next route |
 
-Screenshots: `screenshots/` (entry, blocked submit, missing data flagged, confirmation).
+The flow is continuous: no back navigation, one primary button that changes label ("N checks left" → "Confirm compliance ✅"), and checks are never auto-ticked. Level and time comparison are prototype feedback, not measured data.
+
+Screenshots: `screenshots/` (entry, blocked submit, in-progress, missing data flagged, confirmation).
 
 ## Structure
 
@@ -38,7 +40,7 @@ Routelogic Prototype/
     └── styles.css
 ```
 
-Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record).
+Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record), plus screenshot-only demos `#demo-half/t1` (3/5 pre-ticked) and `#demo-day` (one route done).
 
 ## Requirement traceability
 

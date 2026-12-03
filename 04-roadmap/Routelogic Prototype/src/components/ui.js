@@ -18,13 +18,29 @@ window.RL = window.RL || {};
           h("rect", { key: "c", x: 24, y: 4, width: 2, height: 4, rx: 1, fill: "currentColor", opacity: .45 })])));
   };
 
-  // Segmented progress: 3 steps with emoji
+  RL.Ring = function (p) {
+    var r = 15, c = 2 * Math.PI * r, frac = p.total ? p.done / p.total : 0;
+    return h("span", { className: "ring" + (p.big ? " big" : ""), id: p.id }, svg(38, 38, [
+      h("circle", { key: "t", cx: 19, cy: 19, r: r, fill: "none", stroke: "#e5e5ea", strokeWidth: 4 }),
+      h("circle", { key: "v", cx: 19, cy: 19, r: r, fill: "none", stroke: p.done === p.total ? "#34c759" : "#007aff", strokeWidth: 4, strokeLinecap: "round",
+        strokeDasharray: c, strokeDashoffset: c * (1 - frac), transform: "rotate(-90 19 19)", style: { transition: "stroke-dashoffset .4s ease" } })]),
+      h("b", { className: "count" }, p.done + "/" + p.total));
+  };
+
+  // Persistent flow header: step X of 3, level, progress ring and a 3-segment bar
   RL.Header = function (p) {
-    var steps = [["📋", "Entry"], ["✅", "Checklist"], ["🎉", "Done"]];
+    var names = ["Pick a route", "Verify checks", "Done"];
+    var pct = p.screen === 1 ? Math.round(100 * p.done / p.total) : 0;
+    var lv = p.screen === 1 ? RL.level(p.done, p.total).name : p.screen === 2 ? "Complete" : "Today: " + p.tasksDone + "/" + p.tasksTotal + " routes";
+    var seg = [p.screen > 0 ? 100 : 0, p.screen > 1 ? 100 : pct, p.screen === 2 ? 100 : 0];
     return h("nav", { className: "top", "aria-label": "Progress" },
-      h("div", { className: "brand" }, h("span", { className: "logo" }, "🚚"), h("b", null, "RouteLogic Velocity")),
-      h("ol", { className: "steps" }, steps.map(function (s, i) {
-        return h("li", { key: s[1], className: i === p.step ? "on" : i < p.step ? "done" : "" }, h("span", { className: "bar" }), h("small", null, s[0] + " " + s[1]));
+      h("div", { className: "toprow" },
+        h("div", { className: "brand" }, h("span", { className: "logo" }, "🚚"),
+          h("div", null, h("b", { id: "stepline" }, "Step " + (p.screen + 1) + " of 3 · " + names[p.screen]), h("small", { id: "levelline" }, lv))),
+        h(RL.Ring, { id: "progress-ring", done: p.screen === 0 ? p.tasksDone : p.screen === 1 ? p.done : p.total, total: p.screen === 0 ? p.tasksTotal : p.total })),
+      h("ol", { className: "steps" }, seg.map(function (v, i) {
+        return h("li", { key: i, className: i === p.screen ? "on" : v === 100 ? "done" : "" },
+          h("span", { className: "bar" }, h("i", { style: { width: v + "%" } })));
       })));
   };
 
@@ -37,13 +53,13 @@ window.RL = window.RL || {};
     }, p.children);
   };
 
-  // Progress ring for ticked checks
-  RL.Ring = function (p) {
-    var r = 15, c = 2 * Math.PI * r, frac = p.total ? p.done / p.total : 0;
-    return h("span", { className: "ring" }, svg(38, 38, [
-      h("circle", { key: "t", cx: 19, cy: 19, r: r, fill: "none", stroke: "#e5e5ea", strokeWidth: 4 }),
-      h("circle", { key: "v", cx: 19, cy: 19, r: r, fill: "none", stroke: p.done === p.total ? "#34c759" : "#007aff", strokeWidth: 4, strokeLinecap: "round",
-        strokeDasharray: c, strokeDashoffset: c * (1 - frac), transform: "rotate(-90 19 19)" })]),
-      h("b", null, p.done + "/" + p.total));
+  // CSS-only confetti shown once on completion
+  RL.Confetti = function () {
+    var cols = ["#007aff", "#34c759", "#ff9500", "#ff2d55", "#ffcc00"];
+    var bits = [];
+    for (var i = 0; i < 22; i++) {
+      bits.push(h("i", { key: i, style: { left: (i * 4.6 + 2) + "%", background: cols[i % 5], animationDelay: (i % 7) * 0.08 + "s", transform: "rotate(" + i * 37 + "deg)" } }));
+    }
+    return h("div", { className: "confetti", "aria-hidden": "true" }, bits);
   };
 })();

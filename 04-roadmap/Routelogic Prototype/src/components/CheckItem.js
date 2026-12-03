@@ -2,7 +2,7 @@ window.RL = window.RL || {};
 (function () {
   var h = React.createElement;
 
-  // Checkbox rendered as an iOS circular checkmark. Never auto-ticked.
+  // Large tappable row rendered as an iOS circular checkmark. Never auto-ticked.
   RL.CheckItem = function (p) {
     var highlight = p.showErrors && !p.checked;
     return h("li", { className: "check" + (p.checked ? " ok" : "") + (highlight ? " err" : ""), "data-check": p.check.id },
