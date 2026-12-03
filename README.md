@@ -24,6 +24,8 @@
 | 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
 | ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
 
+**Readiness:** see [FINAL-READINESS.md](FINAL-READINESS.md) for the submission audit and presentation outline.
+
 ## The project in one sentence
 
 RouteLogic Velocity helps dispatchers and fleet coordinators keep deliveries moving by cutting the daily time lost to manual workarounds.
