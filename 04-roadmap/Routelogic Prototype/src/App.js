@@ -37,6 +37,10 @@ window.RL = window.RL || {};
     if (hash === "#demo-offline") { init = { screen: 1, taskId: "t1", attempt: false }; sigInit = "offline"; RL.REQUIRED_CHECKS.slice(0, 3).forEach(function (k) { initChecks[k.id] = true; }); }
     if (hash === "#demo-weak-failed") { init = { screen: 1, taskId: "t1", attempt: false }; sigInit = "weak"; RL.REQUIRED_CHECKS.forEach(function (k) { initChecks[k.id] = true; }); savingInit = { status: "failed", id: "t1", rec: demoRecord("t1"), ms: 94000, attempt: 0 }; savingInit.rec.checks = Object.assign({}, initChecks); }
     if (hash === "#demo-offline-queued") { init = { screen: 2, taskId: "t1", attempt: false, demoDone: { t1: "pending" } }; sigInit = "offline"; demo = "t1"; }
+    // B11 driver companion demos: #driver-delivered, #driver-weak-delayed, #driver-offline-queued, #driver-acked
+    var rInit = null, driverInit = false;
+    var dm = { "#driver-delivered": ["delivered", "good"], "#driver-weak-delayed": ["delayed", "weak"], "#driver-offline-queued": ["queued", "offline"], "#driver-acked": ["acked", "good"], "#driver": [null, "good"] };
+    if (dm[hash]) { driverInit = true; sigInit = dm[hash][1]; if (dm[hash][0]) rInit = { status: dm[hash][0], tries: 0 }; }
     if (!net.booted) { net.booted = true; net.signal = sigInit; } // hash demos only apply on first render
     var s = useState(init.screen), screen = s[0], setScreen = s[1];
     var t = useState(init.taskId), taskId = t[0], setTaskId = t[1];
@@ -53,6 +57,36 @@ window.RL = window.RL || {};
     var lg = useState([]), log = lg[0], setLog = lg[1];
     var usedWeak = useState(false), weakUsed = usedWeak[0], setWeakUsed = usedWeak[1];
 
+    var rs = useState(rInit), reassign = rs[0], setReassign = rs[1];
+    var sd = useState(driverInit), showDriver = sd[0], setShowDriver = sd[1];
+
+    // B11 companion (mock). Same connection as the Test panel. The driver must tap Acknowledge: nothing is auto-acknowledged.
+    function setR(from, to) { setReassign(function (r) { return r && from.indexOf(r.status) >= 0 ? { status: to, tries: r.tries } : r; }); }
+    function deliver(tries) {
+      if (net.signal === "offline") return;
+      setTimeout(function () {
+        if (net.signal === "offline") return;
+        if (net.signal === "weak" && tries === 0) { setR(["sent"], "delayed"); note("⚠️ Reassignment delivery delayed"); }
+        else { setR(["sent", "delayed"], "delivered"); note("📲 Reassignment delivered"); }
+      }, net.signal === "good" ? Math.min(400, RL.DELAY) : RL.DELAY);
+    }
+    function sendReassign() { setShowDriver(true); setReassign({ status: "sent", tries: 0 }); note("📤 Reassignment sent"); deliver(0); }
+    function retryDeliver() { setR(["delayed"], "sent"); deliver(1); }
+    function ackDone() { setR(["delivered", "acking", "syncing"], "acked"); note("✅ Driver acknowledged"); }
+    function acknowledge() {
+      if (!reassign || reassign.status !== "delivered") return;
+      if (net.signal === "offline") { setR(["delivered"], "queued"); note("⏳ Acknowledgement saved on driver device"); }
+      else if (net.signal === "good") ackDone();
+      else {
+        setR(["delivered"], "acking");
+        setTimeout(function () { if (net.signal === "offline") setR(["acking"], "queued"); else ackDone(); }, RL.DELAY);
+      }
+    }
+    function syncB11() {
+      setReassign(function (r) { return r && (r.status === "sent" || r.status === "delayed") ? { status: "sent", tries: r.tries } : r && r.status === "queued" ? { status: "syncing", tries: r.tries } : r; });
+      setTimeout(function () { if (net.signal === "good") { setR(["syncing"], "acked"); setR(["sent", "delayed"], "delivered"); } else setR(["syncing"], "queued"); }, Math.min(RL.DELAY, 1200));
+    }
+
     var task = RL.TASKS.filter(function (x) { return x.id === taskId; })[0];
 
     function note(m) { setLog(function (l) { return [m].concat(l).slice(0, 5); }); }
@@ -62,6 +96,7 @@ window.RL = window.RL || {};
       net.signal = v; setSignalState(v); if (v !== "good") setWeakUsed(true);
       note({ good: "📶 Signal good", weak: "🟠 Signal weak", offline: "🔴 Signal lost" }[v]);
       if (v !== "good") return;
+      syncB11();
       // Auto-sync: queued records go pending -> syncing -> synced. Nothing is dropped if the signal falls again.
       setDone(function (d) { var n = Object.assign({}, d); Object.keys(n).forEach(function (k) { if (n[k] === "pending") n[k] = "syncing"; }); return n; });
       setTimeout(function () {
@@ -95,7 +130,7 @@ window.RL = window.RL || {};
     }
     function retry() { if (saving && saving.status === "failed") startSave(saving.id, saving.rec, saving.ms, saving.attempt + 1); }
     function resetAll() {
-      net.signal = "good"; setSignalState("good"); setSaving(null); setLoading(false); setDone({}); setTaskId(null); setRecord(null); setScreen(0); setChecks(RL.initialChecks()); setLog([]); setWeakUsed(false);
+      net.signal = "good"; setSignalState("good"); setSaving(null); setLoading(false); setDone({}); setTaskId(null); setRecord(null); setScreen(0); setChecks(RL.initialChecks()); setLog([]); setWeakUsed(false); setReassign(null);
     }
 
     function toggle(id) { var n = Object.assign({}, checks); n[id] = !n[id]; setChecks(n); }
@@ -117,17 +152,19 @@ window.RL = window.RL || {};
 
     return h("div", { className: "stage" },
       h("div", { className: "row" },
-      h(RL.TestPanel, { signal: signal, onSignal: setSignal, onReset: resetAll, pending: count("pending") + count("syncing"), log: log }),
+      h(RL.TestPanel, { b11: reassign, showDriver: showDriver, onToggleDriver: function () { setShowDriver(!showDriver); }, onSend: sendReassign, signal: signal, onSignal: setSignal, onReset: resetAll, pending: count("pending") + count("syncing"), log: log }),
       h("div", { className: "phone" },
         h("div", { className: "island" }),
         h("div", { className: "screen" },
           h(RL.StatusBar, { signal: signal }),
           h(RL.Header, { screen: screen, done: RL.REQUIRED_CHECKS.length - RL.missingChecks(checks).length, total: RL.REQUIRED_CHECKS.length, tasksDone: RL.TASKS.filter(function (x) { return done[x.id]; }).length, tasksTotal: RL.TASKS.length }),
           h(RL.NetBanner, { signal: signal, pending: count("pending") + count("syncing"), syncing: count("syncing") }),
+          h(RL.B11Chip, { r: reassign, onRetry: retryDeliver }),
           h("main", { key: screen + (taskId || "") }, body),
           h("footer", null, "Mock data only · targets are hypotheses · checks are never auto-ticked")),
-        h("div", { className: "home-ind" }))),
-      h("p", { className: "caption" }, "RouteLogic Velocity · B1 One-Click Compliance Checklist prototype"));
+        h("div", { className: "home-ind" })),
+      showDriver ? h(RL.DriverPhone, { r: reassign, signal: signal, onAck: acknowledge }) : null),
+      h("p", { className: "caption" }, "RouteLogic Velocity · B1 One-Click Compliance Checklist prototype" + (showDriver ? " · B11 driver companion (illustrative)" : "")));
   };
 
   ReactDOM.createRoot(document.getElementById("root")).render(h(RL.App));
