@@ -330,7 +330,7 @@ mindmap
       No error increase
       Pilot beats control
     Timing
-      Week 8 go / no-go
+      Week 6 go / no-go
     TENSION 3
       Speed vs quality
 ```
@@ -372,10 +372,10 @@ mindmap
 | Phase | Focus | Output |
 |---|---|---|
 | Weeks 1-2 | Baselines: usage analytics, account review, 6-8 interviews | Filled-in baseline column in every table above |
-| Weeks 3-4 | Shadowing and time-and-motion; specialist interviews | Ranked friction list; must-keep specialist tools |
-| Weeks 5-6 | Prototype dispatcher home; timed task tests | Task-time and error comparison vs. baseline |
-| Week 7 | Pilot plan with at-risk customer; pricing conversations | Agreed pilot success criteria; packaging recommendation |
-| Week 8 | Re-check the three tension decisions against pilot data | Go/no-go inputs for the Velocity hypothesis |
+| Weeks 3-4 | B1-only pilot starts; 2-week driver-channel spike; shadowing and time-and-motion; specialist interviews | Ranked friction list; must-keep specialist tools; spike findings |
+| Weeks 5-6 | Pilot continues; timed task tests | Task-time and error comparison vs. baseline; go/no-go at the end of week 6 |
+| Weeks 7-8 | Staged release; pilot plan with the at-risk customer; pricing conversations | Agreed success criteria; packaging recommendation |
+| Weeks 9-12 | Track results; re-check the three tension decisions against pilot data | Descriptive week-12 review for the Velocity hypothesis |
 
 **North-star and guardrail candidates (H):** north-star = time for a dispatcher to complete top everyday tasks; supporting = weekly active dispatchers, workarounds per shift, error rate; guardrails = specialist task success, account retention, support ticket volume.
 
