@@ -1,6 +1,6 @@
 # GTM Launch Plan & Success Dashboard (Module 6)
 
-All targets, dates, thresholds and costs on this page are hypotheses or assumptions. Owners are role titles and dates are placeholders until the pilot start is agreed (week 1 = pilot start). No A/B test was run.
+All targets, dates, thresholds and costs on this page are hypotheses or assumptions. Owners are role titles and dates are placeholders until the project kickoff is agreed (week 1 = project kickoff; the pilot runs in weeks 3 to 6). No A/B test was run.
 
 ## Get your prior work ready
 - **The feature you are launching, from your Module 4 PRD (one feature, not a list):** B1 One-Click Compliance Checklist. It pre-fills the daily route compliance checks so a coordinator reviews and confirms in one step instead of filling a form by hand.
@@ -31,7 +31,7 @@ Pilot accounts need daily dispatch activity in Velocity, a minimum number of com
 - **Channel 1: owned, earned or paid, and why it reaches your audience:** Owned: in-app prompt and banner on the dispatch screen. Coordinators work in Velocity all day and the compliance task happens on that screen. It costs no media spend and is measurable (views, clicks, completions). Low-activity accounts get direct outreach from their Customer Success contact.
 - **Channel 2: owned, earned or paid, and why:** Owned: Customer Success-led onboarding. A short walkthrough for each pilot account builds habit better than a banner and surfaces early problems such as weak-signal behaviour. It uses existing Customer Success time; hours per account are an assumption.
 - **Channel 3: owned, earned or paid, and why:** Earned: pilot coordinators sharing their time saved with peers, from week 9. Peers are trusted more than vendor messaging. This only happens if the pilot shows a real result; otherwise the release note is the fallback.
-- **Enablement and assets: what Sales, Customer Success and Support need, plus the assets to build:**
+- **Enablement and assets: what Sales, CS and Support need, plus the assets to build:**
   - Sales: a one-line message ("Compliance in one screen: pre-filled, one confirm tap"), who it is for, and the note that no time saving may be promised until the pilot reports.
   - Customer Success: pilot account list, walkthrough script, the measures to track (time on task, weekly use) and a feedback route.
   - Support: an FAQ and known limits. Weak-signal and offline behaviour are simulated in the prototype, and Confirm is blocked until every required check is ticked.

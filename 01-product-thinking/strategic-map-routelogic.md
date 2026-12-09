@@ -11,7 +11,7 @@ mindmap
   root((Velocity))
     1 Jobs
       Act on at-risk delivery
-        Baseline: time to act, TBD
+        Baseline: time to act, measured in the baseline week
         Target H: faster vs baseline
       Re-plan mid-day
         Baseline: screens per re-plan
@@ -86,7 +86,7 @@ mindmap
     Dispatcher
       At-risk delivery
         Metric: alert-to-action time
-        Baseline: TBD via timing
+        Baseline: measured by timing in the baseline week
         Target H: faster vs baseline
         Method: event timestamps
       Mid-day re-plan
@@ -138,19 +138,19 @@ mindmap
     Context switching
       Fact: users leave product
       Metric: workarounds per shift
-      Baseline: TBD
+      Baseline: measured in the baseline week
       Method: diary study
       Risk: High / High
     Manual errors
       Fact: re-keying mistakes
       Metric: errors per 100 actions
-      Baseline: TBD
+      Baseline: measured in the baseline week
       Method: dispatch audit
       Risk: High / High
     Complexity
       Fact: falling frontline use
       Metric: steps per top task
-      Baseline: TBD
+      Baseline: measured in the baseline week
       Method: click paths
       Risk: Med / High
     Segments

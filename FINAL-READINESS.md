@@ -45,7 +45,7 @@ Audit of this repo against the Product School `product-management-template` (upd
 | # | Item |
 |---|---|
 | 1 | Download the builder deck and submit it with the repo link |
-| 2 | Set real pilot start and go/no-go dates |
+| 2 | Set real kickoff, pilot start and go/no-go dates |
 | 3 | Check `individual-insights.md` is in your own words |
 | 4 | Run the pilot, or state in the deck that none was run |
 | 5 | Validate AI-generated discovery figures with coordinators or source data |
