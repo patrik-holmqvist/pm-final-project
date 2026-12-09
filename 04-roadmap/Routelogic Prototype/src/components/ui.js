@@ -36,7 +36,7 @@ window.RL = window.RL || {};
     var opts = [["good", "📶", "Good"], ["weak", "🟠", "Weak"], ["offline", "🔴", "Offline"]];
     return h("aside", { className: "testpanel", id: "testpanel", "aria-label": "Test panel" },
       h("h2", null, "🧪 Test panel"),
-      h("p", { className: "tp-lead" }, "Where is the driver? Simulate the connection and watch the phone."),
+      h("p", { className: "tp-lead" }, "Simulation only: the connection and the offline queue are mocked in this browser session, no real network or storage."),
       h("div", { className: "seg", role: "group", "aria-label": "Connection" }, opts.map(function (o) {
         return h("button", { key: o[0], type: "button", id: "sig-" + o[0], className: p.signal === o[0] ? "on " + o[0] : "", "aria-pressed": p.signal === o[0] ? "true" : "false", onClick: function () { p.onSignal(o[0]); } },
           h("span", null, o[1]), o[2]);

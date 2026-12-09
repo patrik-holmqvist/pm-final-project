@@ -1,9 +1,5 @@
 # Individual Insights: Development Process
 
-> Module 6 · Launch Impactful GTM Plans, ★ Deliverable 6 (reflection)
->
-> _The personal reflection that closes your final project._
-
 ## Friction points
 
 The hardest part was that I did not have real proof. No experiment was run, and much of the discovery data came from AI-generated synthesis, so I could not check some figures. I had to keep asking myself what was evidence and what was my hypothesis, and label each one. The second challenge was scope: there were many good ideas (B1 to B11), and I had to keep the bet small, one feature, B1, for a four-week pilot.

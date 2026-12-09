@@ -1,6 +1,6 @@
 # Desk validation: B1 One-Click Compliance Checklist
 
-> **Analytical estimate, not an A/B test. No user data, no participants, no pilot.** No real experiment was run. This file replaces "experiment results" in the experimentation plan until the pilot (see `experimentation-plan.md`). Every operator time and every manual-process step below is an **assumption**.
+**Analytical estimate, not an A/B test. No user data, no participants, no pilot.** No real experiment was run. This file replaces "experiment results" in the experimentation plan until the pilot (see `experimentation-plan.md`). Every operator time and every manual-process step below is an **assumption**.
 
 ## Question
 

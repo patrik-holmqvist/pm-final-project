@@ -11,7 +11,7 @@ mindmap
   root((Velocity))
     1 Jobs
       Act on at-risk delivery
-        Baseline: time to act, TBD
+        Baseline: time to act, measured in the baseline week
         Target H: faster vs baseline
       Re-plan mid-day
         Baseline: screens per re-plan
@@ -74,7 +74,7 @@ Overview above; each section below has a detail diagram. Targets in the diagrams
 
 - **Fact** = stated in the problem hook (falling frontline usage, a major customer testing a competitor, context switching causing manual errors).
 - **Hypothesis (H)** = proposed by this map; unverified.
-- **Evidence** = from the Module 3 snapshots (see `03-analytics/hypothesis-and-metrics.md`): daily time lost 31 min, manager Reporting CSAT 4.5, coordinator Core Dispatch CSAT 4.1. Primary metric: daily time lost, target 20 min or less (hypothesis). Guardrails: Reporting CSAT at 4.2 or above, Core Dispatch CSAT at 4.1 or above.
+- **Evidence** = from the Module 3 snapshots (see `03-analytics/hypothesis-and-metrics.md`): daily time lost 31 min, manager Reporting CSAT 4.5, coordinator Core Dispatch CSAT 4.1. Primary metric: daily time lost, target 20 min or less (hypothesis). Guardrails: Reporting CSAT at 4.2 or above, Core Dispatch CSAT at 4.0 or above (baseline 4.1, investigate at 4.05).
 - **Baseline** = a number we must capture before any target is meaningful. Apart from the evidence above, no baselines exist in the repo, so every target below is a placeholder of the form "improve vs. baseline", to be set once baselines are measured.
 - **Guardrail** = a metric that must not get worse while we chase the success metric.
 
@@ -86,7 +86,7 @@ mindmap
     Dispatcher
       At-risk delivery
         Metric: alert-to-action time
-        Baseline: TBD via timing
+        Baseline: measured by timing in the baseline week
         Target H: faster vs baseline
         Method: event timestamps
       Mid-day re-plan
@@ -138,19 +138,19 @@ mindmap
     Context switching
       Fact: users leave product
       Metric: workarounds per shift
-      Baseline: TBD
+      Baseline: measured in the baseline week
       Method: diary study
       Risk: High / High
     Manual errors
       Fact: re-keying mistakes
       Metric: errors per 100 actions
-      Baseline: TBD
+      Baseline: measured in the baseline week
       Method: dispatch audit
       Risk: High / High
     Complexity
       Fact: falling frontline use
       Metric: steps per top task
-      Baseline: TBD
+      Baseline: measured in the baseline week
       Method: click paths
       Risk: Med / High
     Segments
@@ -248,7 +248,7 @@ mindmap
 
 Effort sizing (S/M/L) is a hypothesis from product judgement; engineering must re-estimate. Impact rating should be re-scored once friction baselines are captured.
 
-> **TENSION 1: Simplicity vs. specialist power.** Simplifying for the frontline risks alienating specialists; progressive disclosure may satisfy neither. Debate: which persona wins when they conflict?
+**Tension 1: Simplicity vs. specialist power.** Simplifying for the frontline risks alienating specialists; progressive disclosure may satisfy neither. Side chosen: simplify the frontline first and keep every specialist tool reachable (B1 removes nothing). What would change my mind: Core Dispatch CSAT dropping below its 4.0 floor, or specialists reporting that advanced tools are harder to reach (hypothesis).
 
 ## 4. Commercial paths and tradeoffs
 
@@ -297,7 +297,7 @@ mindmap
 
 Pricing options to test (hypotheses): (a) Velocity in base plan, (b) paid add-on, (c) included for pilot accounts then packaged. Choose using the data above, not before.
 
-> **TENSION 2: Major customer vs. broad market.** Optimizing for one account may skew the roadmap away from the wider base. Debate: how much do we shape Velocity around that account?
+**Tension 2: Major customer vs. broad market.** Optimizing for one account may skew the roadmap away from the wider base. Side chosen: build for all coordinators and include the at-risk account as one of three pilot accounts, without shaping features around it. What would change my mind: that account still citing complexity after the pilot while the other accounts improve, or the account making a specific request a renewal condition (hypothesis).
 
 ## 5. Retention risks and mitigations
 
@@ -352,9 +352,11 @@ mindmap
 | New complexity | Time on task; error rate after release | Pre-release task times | Slower or more errors than baseline | Design/QA |
 | Competitor is simply faster | Head-to-head task time vs. competitor | Benchmark via customer-shared trial or public demo | Gap to competitor on top tasks | Product |
 
-**Release guardrails (proposed):** do not ship broadly if specialist task success regresses, if error rate rises, or if the pilot cohort is no faster than control.
+**Release guardrails (proposed):** do not ship broadly if specialist task success regresses, if error rate rises, or if the pilot group is no faster than the comparison group.
 
-> **TENSION 3: Speed to launch vs. quality.** The hook says launch now, but a rushed release could add errors or confusion and speed up churn. Debate: what is the smallest release that is credibly faster?
+**Tension 3: Speed to launch vs. quality.** The hook says launch now, but a rushed release could add errors or confusion and speed up churn. Side chosen: the smallest credible release, B1 only, piloted for 4 weeks against a comparison group, with a staged release only after the week-6 readout. What would change my mind: compliance task time not falling or a guardrail breach (slow down), or the competitor shipping the same fix first (hypothesis).
+
+**Competitor stance:** out-simplify, do not out-feature. Velocity competes on fewer steps for everyday work, not on a longer feature list.
 
 ## 6. Discovery next steps
 
@@ -373,7 +375,7 @@ mindmap
 | Weeks 3-4 | Shadowing and time-and-motion; specialist interviews | Ranked friction list; must-keep specialist tools |
 | Weeks 5-6 | Prototype dispatcher home; timed task tests | Task-time and error comparison vs. baseline |
 | Week 7 | Pilot plan with at-risk customer; pricing conversations | Agreed pilot success criteria; packaging recommendation |
-| Week 8 | Debate the three tensions with data | Go/no-go inputs for the Velocity hypothesis |
+| Week 8 | Re-check the three tension decisions against pilot data | Go/no-go inputs for the Velocity hypothesis |
 
 **North-star and guardrail candidates (H):** north-star = time for a dispatcher to complete top everyday tasks; supporting = weekly active dispatchers, workarounds per shift, error rate; guardrails = specialist task success, account retention, support ticket volume.
 

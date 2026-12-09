@@ -22,9 +22,15 @@
 | 5 | **Experimentation Plan** (scoped to B1; desk validation, no A/B run) | M5 | ☑ | `05-experimentation/experimentation-plan.md`, `05-experimentation/desk-validation.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☑ | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ☑ | `06-launch/individual-insights.md` |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | Primary share link: `final-presentation-story.html` (story deck with click-through evidence and the live prototype); draft: `final-presentation.html`; designed version: `final-presentation-designed.html`; download the official deck from the builder and submit with the repo link |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | Primary share link: `final-presentation-story.html` (story deck with click-through evidence and the live prototype); draft: `final-presentation.html`; download the official deck from the builder and submit with the repo link |
 
 **Readiness:** see [FINAL-READINESS.md](FINAL-READINESS.md) for the submission audit and presentation outline.
+
+## Evidence legend
+
+- **Measured:** figures from the Module 3 workflow snapshot (31 min/day, compliance 14.6 vs 3.0 min, CSAT scores). The snapshot is scenario data supplied with the course.
+- **Estimated:** analytical estimates such as the desk validation and the sample-size maths. No A/B test was run and Module 5 has no results.
+- **Assumed:** every target, threshold, owner, date and cost, plus the AI-generated Module 2 findings (8-15 min lag, 20-60 min stale status, UXR/BUG IDs), which are unverified.
 
 ## The project in one sentence
 
@@ -32,11 +38,11 @@ RouteLogic Velocity helps dispatchers and fleet coordinators keep deliveries mov
 
 ## Storyline
 
-- **M1 Hook:** RouteLogic is losing share to simpler, faster tools; Velocity must make everyday dispatch quicker and easier.
+- **M1 Hook (v2):** Coordinators now lose about 31 minutes a day to workarounds (up from about 9), NPS has fallen from +18 to -12, and a major account is testing a competitor: fix the admin around dispatch or lose fleets to tools that do.
 - **M2 Persona:** Dispatchers and fleet coordinators who fall back on phone calls and WhatsApp because reassignments and status lag.
 - **M3 Data:** Coordinators lose 31 min/day to workarounds; the biggest leaks are the admin steps around dispatch.
-- **M3 Hypothesis:** Simplifying everyday dispatch work cuts daily time lost from 31 to 20 min or less (hypothesis).
-- **M4 Roadmap & prototype:** Now = B1, B6, B11 for a 4-week pilot; B1 One-Click Compliance Checklist is built as an iOS-style [working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html) (mock data; time-on-task ≤5 min is an unmeasured hypothesis). A Test panel simulates weak signal and offline (assumption to validate in the pilot).
+- **M3 Hypothesis:** Removing the admin work around dispatch, starting with a one-click compliance checklist, cuts daily time lost from 31 to 20 min or less (hypothesis).
+- **M4 Roadmap & prototype:** Now = B1 (build and a 4-week pilot) plus a 2-week driver-channel feasibility spike; B6 and B11 are in Next to keep the pilot test clean. B1 One-Click Compliance Checklist is built as an iOS-style [working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html) (mock data; time-on-task ≤5 min is an unmeasured hypothesis). A Test panel simulates weak signal and offline (assumption to validate in the pilot).
 
 ## How to submit
 
