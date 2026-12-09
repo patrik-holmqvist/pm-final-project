@@ -5,7 +5,7 @@ Audit of this repo against the Product School `product-management-template` (upd
 ## 1. Submission
 
 - 11 deliverables: M1 map and hook, M2 AI synthesis and competitive/journey, M3 hypothesis, M4 roadmap and PRD, M5 experimentation plan, M6 GTM and dashboard, M6 individual insights, and the Final Project Presentation.
-- Submit through the Final Project Deliverables Builder in Module 6 (add individual insights, download the presentation as HTML), plus the repo link, within 7 days of cohort end.
+- Submit `final-presentation.html` (the final presentation) plus the repo link within 7 days of cohort end.
 - The template states no rubric or pass mark.
 
 ## 2. Deliverable status
@@ -22,7 +22,7 @@ Audit of this repo against the Product School `product-management-template` (upd
 | Experimentation plan | `05-experimentation/experimentation-plan.md` + `desk-validation.md` | Plan only, no results; the 4-week pilot is directional, not a powered test |
 | GTM + dashboard | `06-launch/gtm-and-dashboard.md` | Complete; owners are roles, dates are placeholders |
 | Individual insights | `06-launch/individual-insights.md` | Needs a wording check by the author |
-| Final presentation | `final-presentation.html` (draft), `final-presentation-story.html` (story deck) | The builder export still has to be downloaded and submitted |
+| Final presentation | `final-presentation.html` (six chapters, live prototype, evidence drawers) | Submit it with the repo link |
 
 ## 3. Known limitations
 
@@ -44,12 +44,12 @@ Audit of this repo against the Product School `product-management-template` (upd
 
 | # | Item |
 |---|---|
-| 1 | Download the builder deck and submit it with the repo link |
+| 1 | Submit `final-presentation.html` with the repo link |
 | 2 | Set real kickoff, pilot start and go/no-go dates |
 | 3 | Check `individual-insights.md` is in your own words |
 | 4 | Run the pilot, or state in the deck that none was run |
 | 5 | Validate AI-generated discovery figures with coordinators or source data |
 
-Live demo: https://patrik-holmqvist.github.io/pm-final-project/ · Story deck: [final-presentation-story.html](final-presentation-story.html)
+Live demo: https://patrik-holmqvist.github.io/pm-final-project/ · Final presentation: [final-presentation.html](final-presentation.html)
 
 Key numbers (targets are hypotheses): 31 min/day lost (from about 9), NPS +18 to -12, compliance 14.6 vs 3.0 min, handoff 11.3 vs 4.5 min, daily report 9.7 vs 3.0 min.

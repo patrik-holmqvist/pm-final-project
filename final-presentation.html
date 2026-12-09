@@ -1,28 +1,720 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RouteLogic Velocity, Final Project Presentation</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>RouteLogic Velocity · Final presentation</title>
 <style>
-:root{--bg:#07162C;--fg:#fff;--muted:rgba(255,255,255,.74)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
-main{max-width:960px;margin:0 auto;padding:48px 24px}
-.slide{border:1px solid color-mix(in srgb,var(--col) 45%,transparent);border-radius:16px;padding:28px 32px;margin-bottom:20px;background:rgba(255,255,255,.04)}
-.eb{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--col);margin-bottom:8px}
-h1{font-size:40px;margin:0 0 8px}h2{font-size:26px;margin:0 0 12px}p{color:var(--muted);margin:0 0 12px;font-size:16px}
-a{color:var(--col);margin-right:16px;font-weight:600}.note{font-size:13px;color:var(--muted);margin-bottom:28px}
-</style></head><body><main>
-<h1>RouteLogic Velocity</h1>
-<p class="note">Final project presentation, generated from the repo files. Targets, costs and thresholds are hypotheses; no experiment was run. Owners in the GTM plan are role placeholders.</p>
-<section class="slide" style="--col:#34d399"><div class="eb">Slide 1 · Title</div><h2>RouteLogic Velocity</h2><p>Individual PM final project. Helping dispatchers and fleet coordinators keep deliveries moving by cutting the daily time lost to manual workarounds.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project" target="_blank" rel="noopener">Repo</a> <a href="https://patrik-holmqvist.github.io/pm-final-project/" target="_blank" rel="noopener">Live demo</a></div></section>
-<section class="slide" style="--col:#34d399"><div class="eb">Slide 2 · 1 · Problem hook</div><h2>Help fleets deliver faster, or risk losing them to tools that do</h2><p>Frontline use is falling and a major customer is testing a competitor. Moment of misery: context switching causes manual errors and wasted time. Value proposition: quicker, easier everyday dispatch; specialists keep their advanced tools.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/01-product-thinking/problem-hook.md" target="_blank" rel="noopener">problem-hook.md</a></div></section>
-<section class="slide" style="--col:#34d399"><div class="eb">Slide 3 · 2 · Strategic map</div><h2>Three tensions to debate</h2><p>Simple vs specialist power; one at-risk account vs the broad market; speed to launch vs quality. All map items are hypotheses.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/01-product-thinking/strategic-map.md" target="_blank" rel="noopener">strategic-map.md</a> <a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/01-product-thinking/strategic-map-routelogic.md" target="_blank" rel="noopener">Full map</a></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="eb">Slide 4 · 3 · Discovery</div><h2>Phone and WhatsApp are the workaround</h2><p>Persona: dispatchers and fleet coordinators. Reported pain: 8-15 min reassignment lag and 20-60 min stale status. <b>Unverified:</b> these figures and the UXR/BUG IDs come from an AI-generated synthesis.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/02-discovery/ai-synthesis.md" target="_blank" rel="noopener">ai-synthesis.md</a> <a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/02-discovery/competitive-and-journey.md" target="_blank" rel="noopener">journey</a></div></section>
-<section class="slide" style="--col:#a78bfa"><div class="eb">Slide 5 · 4 · Data and hypothesis</div><h2>31 → ≤20 min of daily time lost (hypothesis)</h2><p>Coordinators lose 31 min/day to workarounds (about 9 two years ago); NPS +18 → −12; compliance 14.6 vs 3.0 min; handoff 11.3 vs 4.5 min. Guardrails: Reporting CSAT ≥4.2, Core Dispatch CSAT ≥4.0 (investigate at 4.05). Funnel figures 31% handoff and 18% daily report are unverified.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/03-analytics/hypothesis-and-metrics.md" target="_blank" rel="noopener">hypothesis-and-metrics.md</a></div></section>
-<section class="slide" style="--col:#fbbf24"><div class="eb">Slide 6 · 5 · Roadmap</div><h2>Now: B1 + 2-week driver-channel spike · Next: B6, B11, B3, B5 · Later: B2, B4 · Cut: B7-B10</h2><p>Interactive roadmap with Product, Engineering, Customer Success, Executive and Cost lenses (cost is assumption-based). team size is a placeholder (a 2-engineer budget is assumed), 4-week pilot.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/04-roadmap/roadmap-prd-prototype.md" target="_blank" rel="noopener">roadmap</a> <a href="https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/roadmap-routelogic.html" target="_blank" rel="noopener">interactive</a></div></section>
-<section class="slide" style="--col:#fbbf24"><div class="eb">Slide 7 · 6 · PRD for B1</div><h2>One-Click Compliance Checklist</h2><p>3 Musts: pre-fill, one-screen one-tap confirm, required-check validation. Speed must never come from skipped checks; the prototype never auto-ticks a check. B1 is the scoped feature; B11 is a Next feasibility spike.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/04-roadmap/prd-and-prototype.md" target="_blank" rel="noopener">PRD</a></div></section>
-<section class="slide" style="--col:#fbbf24"><div class="eb">Slide 8 · 7 · Prototype demo</div><h2>iOS-style prototype with weak-signal test panel</h2><p>Mock data, no APIs. Includes a simulated offline queue and an illustrative B11 driver companion. Weak signal is an assumption to validate in the pilot. Behaviour tests only.</p><div class="lk"><a href="https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html" target="_blank" rel="noopener">Open prototype</a></div></section>
-<section class="slide" style="--col:#f472b6"><div class="eb">Slide 9 · 8 · Experimentation</div><h2>No A/B test was run</h2><p>Evidence is a desk validation (keystroke-level estimate: about 46 s manual, assumed, vs about 20 s prototype flow; 0 keystrokes, 0 screen switches). It is not an A/B test and does not validate 14.6 → ≤5 min. Next: a real pilot with go/no-go at weeks 6 and 12.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/05-experimentation/desk-validation.md" target="_blank" rel="noopener">desk-validation.md</a> <a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/05-experimentation/experimentation-plan.md" target="_blank" rel="noopener">plan</a></div></section>
-<section class="slide" style="--col:#f472b6"><div class="eb">Slide 10 · 9 · GTM and dashboard</div><h2>Tier M, engagement goal</h2><p>In-app prompt, Customer Success-led onboarding, then peer champions from week 7. KPIs: weekly adoption (≥60% of pilot coordinators doing ≥3 checklists/week by week 6, provisional), compliance time ≤5 min, time lost ≤20 min, CSAT floors. Owners are role placeholders.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/06-launch/gtm-and-dashboard.md" target="_blank" rel="noopener">gtm-and-dashboard.md</a></div></section>
-<section class="slide" style="--col:#f472b6"><div class="eb">Slide 11 · 10 · Individual insights</div><h2>Use AI like an exoskeleton; proof beats a good story</h2><p>Friction: no real proof, scope discipline. Learnings: use AI but do not abuse it; one primary metric ties everything together. Aha: the leak is the admin work around dispatch.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/06-launch/individual-insights.md" target="_blank" rel="noopener">individual-insights.md</a></div></section>
-<section class="slide" style="--col:#fb7185"><div class="eb">Slide 12 · 11 · Risks and honesty</div><h2>What is not proven</h2><p>No experiment results, AI-only discovery evidence, unverified figures, assumption-based costs and weak-signal framing. Everything not evidenced is labelled a hypothesis.</p><div class="lk"><a href="https://github.com/patrik-holmqvist/pm-final-project/blob/main/FINAL-READINESS.md" target="_blank" rel="noopener">FINAL-READINESS.md</a></div></section>
-<section class="slide" style="--col:#fb7185"><div class="eb">Slide 13 · 12 · Ask and next steps</div><h2>Run the pilot, then decide</h2><p>Agree pilot start and cohort, capture baselines, run the 4-week pilot, review at weeks 6 and 12, then scale, iterate or pivot.</p><div class="lk"></div></section>
-</main></body></html>
+:root{
+  --blue:#0058A3; --blue-2:#2f8cff; --yellow:#FFDB00;
+  --bg:#f4f6fb; --bg2:#e8eefb; --ink:#0b1220; --ink2:#46506a; --line:rgba(11,18,32,.12);
+  --glass:rgba(255,255,255,.66); --glass-b:rgba(255,255,255,.9); --card:#fff;
+  --good:#0a7d3c; --bad:#c62828; --shadow:0 1px 2px rgba(11,18,32,.06),0 12px 40px -12px rgba(11,18,32,.22);
+  --tE:#0a7d3c; --tH:#8a5a00; --tA:#6b3fb5; --tU:#c62828;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --fs-hero:clamp(2.2rem,5.4vw + .4rem,5rem); --fs-h:clamp(1.7rem,3.2vw + .4rem,3.2rem); --fs-p:clamp(1rem,.5vw + .85rem,1.3rem);
+  --fs-stat:clamp(3.4rem,9vw,8rem);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a0f1c; --bg2:#101a33; --ink:#eef2fb; --ink2:#a6b0c8; --line:rgba(238,242,251,.14);
+  --glass:rgba(24,33,58,.6); --glass-b:rgba(22,30,54,.92); --card:#141c33;
+  --good:#4cd98a; --bad:#ff7a73; --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 50px -12px rgba(0,0,0,.6);
+  --tE:#4cd98a; --tH:#ffc94d; --tA:#b79cff; --tU:#ff7a73; --blue:#4da3ff;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vmax 50vmax at 85% -10%,rgba(47,140,255,.22),transparent 60%),
+  radial-gradient(45vmax 40vmax at -10% 110%,rgba(255,219,0,.18),transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* chrome */
+#top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px clamp(12px,2.4vw,28px);pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:.95rem}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue-2));display:grid;place-items:center;box-shadow:var(--shadow)}
+.logo i{width:10px;height:10px;border-radius:3px;background:var(--yellow);display:block}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);font-size:.85rem;font-weight:600;transition:transform .25s var(--ease),background .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill kbd{font:600 .7rem ui-monospace,monospace;padding:1px 6px;border-radius:6px;border:1px solid var(--line);color:var(--ink2)}
+.pill[aria-pressed=true]{background:var(--yellow);color:#111;border-color:transparent}
+.pill[aria-pressed=true] kbd{color:#111;border-color:rgba(0,0,0,.25)}
+.count{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--ink2);min-width:3.6em;text-align:right}
+#chap{position:fixed;top:52px;left:0;right:0;margin:0 auto;width:max-content;z-index:29;display:flex;gap:2px;max-width:calc(100vw - 16px);overflow-x:auto;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);scrollbar-width:none}
+#chap::-webkit-scrollbar{display:none}
+#chap button{border:0;background:transparent;color:var(--ink2);font:600 .78rem/1 inherit;font-family:inherit;padding:7px 13px;border-radius:999px;white-space:nowrap;transition:background .25s var(--ease),color .25s}
+#chap button:hover{color:var(--ink)}
+#chap button[aria-current=true]{background:var(--blue);color:#fff}
+#chap b{font-weight:700;opacity:.6;margin-right:5px}
+.vp{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--yellow);font-size:.95rem;line-height:1.45;color:var(--ink2)}
+.vp b{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.journey{grid-column:1/-1}
+.journey h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.jr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.jr button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px;border-top:4px solid var(--blue)}
+.jr em{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+.jr b{display:block;font-size:.9rem;margin-top:2px}.jr span{display:block;font-size:.78rem;color:var(--ink2);margin-top:3px;line-height:1.35}
+.tl.four{grid-template-columns:repeat(2,1fr)}.tl.four button:nth-child(3){border-top-color:#e08a00}.tl.four button:nth-child(4){border-top-color:var(--bad)}
+.story{display:flex;flex-direction:column;gap:12px}
+.story div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;border-left:4px solid var(--blue)}
+.story div:nth-child(2){border-left-color:var(--yellow)}
+.story h4{margin:0 0 4px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.story p{margin:0;font-size:.95rem;line-height:1.45}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--yellow));z-index:40;transition:transform .5s var(--ease)}
+#dots{position:fixed;right:clamp(8px,1.6vw,20px);top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:4px}
+#dots button{width:22px;height:22px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+#dots button i{width:7px;height:7px;border-radius:50%;background:var(--ink2);opacity:.35;transition:all .3s var(--ease)}
+#dots button[aria-current=true] i{opacity:1;background:var(--blue);height:20px;border-radius:6px}
+#hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:25;font-size:.75rem;color:var(--ink2);padding:6px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);white-space:nowrap}
+#hint kbd{font:600 .7rem ui-monospace,monospace;padding:1px 5px;border:1px solid var(--line);border-radius:5px;margin:0 2px}
+
+/* deck */
+#deck{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:contain}
+.slide{min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:clamp(92px,12vh,116px) clamp(18px,6vw,96px) clamp(46px,7vh,70px);position:relative}
+.wrap{width:100%;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);align-items:center}
+.wrap.one{grid-template-columns:1fr}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--yellow)}
+h1,h2{margin:.5rem 0 .8rem;letter-spacing:-.035em;line-height:1.02;font-weight:800;text-wrap:balance}
+h1{font-size:var(--fs-hero)} h2{font-size:var(--fs-h)}
+.lead{font-size:var(--fs-p);color:var(--ink2);line-height:1.5;max-width:36em;margin:0 0 1.2rem;text-wrap:pretty}
+.lead b{color:var(--ink)}
+.stat{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;line-height:.95}
+.stat .n{font-size:var(--fs-stat);font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--blue),var(--blue-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .u{font-size:clamp(1rem,2vw,1.6rem);font-weight:700;color:var(--ink2)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow);padding:clamp(16px,2.2vw,30px)}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor;vertical-align:middle}
+.tag.E{color:var(--tE)}.tag.H{color:var(--tH)}.tag.A{color:var(--tA)}.tag.U{color:var(--tU)}
+.note{font-size:.82rem;color:var(--ink2);margin:.8rem 0 0;line-height:1.45}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.mini{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.mini .v{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mini .l{font-size:.8rem;color:var(--ink2);margin-top:2px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.slide.on .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* hotspots */
+.hs{all:unset;cursor:help;position:relative;border-radius:6px;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-color:var(--blue-2);transition:background .2s,box-shadow .2s}
+.hs:hover,.hs:focus-visible{background:rgba(47,140,255,.14);box-shadow:0 0 0 4px rgba(47,140,255,.14)}
+.hs:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
+.hs.block{text-decoration:none;text-align:left;width:100%;box-sizing:border-box}
+.hs.block.brow{display:grid}.hs.block.step{display:flex}.hs.block.mini,.hs.block.chip,.tl .hs.block{display:block}
+.hs.block:hover,.hs.block:focus-visible{box-shadow:0 0 0 3px var(--blue-2)}
+body.ev .hs{animation:pulse 2.4s ease-in-out infinite;outline:2px solid var(--hc,var(--blue-2));outline-offset:3px}
+body.ev .hs::after{content:attr(data-t);position:absolute;top:-9px;right:-9px;min-width:18px;height:18px;border-radius:9px;background:var(--hc);color:#fff;font:800 .65rem/18px ui-sans-serif,system-ui;text-align:center;text-decoration:none;padding:0 4px}
+.hs[data-t=E]{--hc:var(--tE)}.hs[data-t=H]{--hc:var(--tH)}.hs[data-t=A]{--hc:var(--tA)}.hs[data-t=U]{--hc:var(--tU)}
+body.ev .hs[data-t=H]::after{color:#111}
+@keyframes pulse{50%{outline-offset:6px;outline-color:transparent}}
+
+/* tooltip */
+#tip{position:fixed;z-index:60;max-width:300px;padding:10px 12px;border-radius:14px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:.82rem;line-height:1.4;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .2s var(--ease)}
+#tip.show{opacity:1;transform:none}
+#tip .tg{margin-bottom:5px}#tip .s{color:var(--ink2);font-size:.75rem;margin-top:4px}
+#tip .go{color:var(--blue);font-weight:700;font-size:.72rem;margin-top:5px}
+
+/* drawer */
+#scrim{position:fixed;inset:0;z-index:70;background:rgba(5,10,24,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+#scrim.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;z-index:80;top:10px;right:10px;bottom:10px;width:min(520px,calc(100vw - 20px));display:flex;flex-direction:column;background:var(--glass-b);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);transform:translateX(112%);transition:transform .5s var(--ease);visibility:hidden}
+#drawer.open{transform:none;visibility:visible}
+#drawer header{padding:22px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+#drawer h3{margin:6px 0 0;font-size:1.35rem;letter-spacing:-.02em;line-height:1.15}
+#dclose{margin-left:auto;border:1px solid var(--line);background:var(--card);width:36px;height:36px;border-radius:50%;font-size:1.1rem;flex:none}
+#dbody{padding:18px 22px 26px;overflow:auto;font-size:.92rem;line-height:1.55}
+#dbody h4{margin:1.3em 0 .4em;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+#dbody p{margin:.4em 0}
+#dbody ul,#dbody ol{padding-left:1.2em;margin:.4em 0}#dbody li{margin:.25em 0}
+#dbody blockquote{margin:.8em 0;padding:.6em .9em;border-left:4px solid var(--yellow);background:rgba(255,219,0,.12);border-radius:0 12px 12px 0}
+#dbody table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.5em 0}
+#dbody th,#dbody td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#dbody th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
+#dbody code{font:.8rem ui-monospace,Menlo,monospace;background:rgba(127,127,127,.15);padding:1px 5px;border-radius:5px;word-break:break-word}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.src a{font:.75rem ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:8px;background:rgba(0,88,163,.1);color:var(--blue);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.alert{padding:10px 12px;border-radius:14px;background:rgba(198,40,40,.1);border:1px solid rgba(198,40,40,.3);font-size:.85rem}
+
+/* visual blocks */
+.bars{display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:12px;align-items:center;font-size:.9rem}
+.brow .lab{font-weight:600}
+.track{display:block;height:26px;border-radius:13px;background:rgba(127,127,127,.14);position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:13px;background:linear-gradient(90deg,var(--blue),var(--blue-2));width:0;transition:width 1.1s var(--ease) .25s}
+.track b{position:absolute;top:0;bottom:0;width:3px;background:var(--yellow);box-shadow:0 0 0 2px rgba(0,0,0,.25);border-radius:2px;left:0;transition:left 1.1s var(--ease) .25s}
+.slide.on .track i{width:var(--w)}.slide.on .track b{left:var(--m)}
+.brow.hot .track i{background:linear-gradient(90deg,#d8a800,var(--yellow))}
+.brow .val{font-variant-numeric:tabular-nums;font-weight:800;min-width:7.5em;text-align:right}
+.brow .val small{font-weight:500;color:var(--ink2)}
+.legend{display:flex;gap:16px;font-size:.78rem;color:var(--ink2);margin-top:14px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--blue)}
+.legend span.m::before{background:var(--yellow);width:4px;height:12px}
+.flow{display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.step{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:.95rem;counter-increment:s}
+.step::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.step.bad::before{background:var(--bad)}
+.vs{display:flex;align-items:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap}
+.vs .arrow{font-size:2rem;color:var(--ink2)}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+.lanes{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.1fr;gap:8px}
+.lane{border-radius:20px;padding:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0}
+.lane h4{margin:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.lane.now{border-top:4px solid var(--blue)}.lane.next{border-top:4px solid #3fa7ff}.lane.later{border-top:4px solid var(--ink2)}.lane.cut{border-top:4px solid var(--bad)}
+.chip{display:block;width:100%;box-sizing:border-box;text-align:left;border:1px solid var(--line);background:rgba(127,127,127,.07);border-radius:12px;padding:8px 10px;font-size:.8rem;line-height:1.25}
+.chip b{display:block;font-size:.85rem}.chip span{color:var(--ink2);font-size:.72rem}
+.cut .chip b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.75}
+.shot{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:zoom-in;display:block;width:100%;padding:0}
+.shot img{display:block;width:100%;height:clamp(130px,24vh,230px);object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
+.shot:hover img{transform:scale(1.03)}
+.shot span{position:absolute;right:10px;bottom:10px;background:var(--glass-b);border:1px solid var(--line);border-radius:999px;font-size:.72rem;font-weight:700;padding:4px 10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:transparent}
+
+/* prototype */
+.proto{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.5fr);gap:clamp(16px,3vw,44px);align-items:center;width:100%;max-width:1280px;margin:0 auto}
+.device{position:relative;border-radius:34px;border:1px solid var(--line);background:linear-gradient(160deg,#dfe6f3,#f6f1e4);box-shadow:var(--shadow);overflow:hidden;width:100%;height:min(66vh,calc(100vw * .62),780px)}
+#pwrap{position:absolute;left:0;top:0;transform-origin:0 0}
+#pframe{border:0;display:block;background:transparent;width:100%;height:100%}
+#pfall{position:absolute;inset:0;display:none;background:#e7ecf6}
+#pfall img{width:100%;height:100%;object-fit:contain}
+.device.failed #pfall{display:block}
+.try{display:grid;gap:10px;margin:14px 0}
+.try button{display:grid;grid-template-columns:34px 1fr;gap:12px;text-align:left;align-items:start;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;transition:transform .25s var(--ease),border-color .2s,box-shadow .2s}
+.try button:hover{transform:translateX(4px)}
+.try button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,140,255,.25)}
+.try .k{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#111;display:grid;place-items:center;font-weight:900}
+.try .tag{display:inline-block;width:auto;font-size:.65rem;padding:1px 7px}.try b{display:block}.try span{font-size:.82rem;color:var(--ink2);line-height:1.35;display:block}
+.try-links{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem}
+.try-links a,.try-links button{color:var(--blue);font-weight:700;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-size:.8rem}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:90;background:rgba(3,8,20,.86);backdrop-filter:blur(6px);display:none;overflow:auto;padding:clamp(14px,4vw,48px);cursor:zoom-out}
+#lb.open{display:block}
+#lb img{display:block;margin:0 auto;max-width:min(1280px,100%);height:auto;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lb p{color:#dfe6f7;text-align:center;font-size:.85rem}
+
+.who{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:26px;background:linear-gradient(135deg,var(--blue),var(--blue-2));display:grid;place-items:center;font-size:2.6rem}
+.quote{font-size:clamp(1.1rem,1.6vw + .6rem,1.8rem);font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tl button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:14px;border-top:4px solid var(--blue)}
+.tl button:nth-child(2){border-top-color:var(--yellow)}.tl button:nth-child(3){border-top-color:var(--good)}
+.tl b{display:block;font-size:.95rem}.tl span{font-size:.78rem;color:var(--ink2);display:block;margin-top:4px;line-height:1.35}
+.tl em{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+.fine{font-size:.72rem;color:var(--ink2)}
+
+@media (max-width:900px){
+  .wrap,.proto{grid-template-columns:1fr}
+  .slide{align-items:flex-start}
+  .lanes{grid-template-columns:repeat(2,1fr)}
+  .tl,.jr{grid-template-columns:1fr}
+  #chap button{padding:6px 6px;font-size:.68rem}#chap b{display:none}
+  #dots,#hint{display:none}
+  .pill .lbl{display:none}
+  .device{height:62vh}
+}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{height:auto;background:#fff;color:#000}
+  body::before,#top,#chap,#bar,#dots,#hint,#tip,#scrim,#drawer,#lb{display:none!important}
+  #deck{position:static;overflow:visible}
+  .slide{min-height:0;height:auto;page-break-after:always;break-after:page;padding:0 0 8mm}
+  .rv{opacity:1!important;transform:none!important}
+  .glass,.mini,.step,.lane,.try button,.tl button{box-shadow:none;backdrop-filter:none;background:#fff;border-color:#999}
+  .track i{width:var(--w)!important}.track b{left:var(--m)!important}
+  .stat .n{color:#0058A3;background:none;-webkit-text-fill-color:#0058A3}
+  .device{display:none}.proto{grid-template-columns:1fr}
+  .hs{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#deck">RouteLogic Velocity story deck</a>
+<div id="bar" aria-hidden="true"></div>
+<div id="top">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i></span><span>RouteLogic Velocity</span></div>
+  <span class="spacer"></span>
+  <button class="pill" id="evBtn" aria-pressed="false" title="Highlight every number or claim you can open (E)"><span aria-hidden="true">◎</span><span class="lbl">Evidence mode</span> <kbd>E</kbd></button>
+  <button class="pill" id="dtBtn" title="Open the details behind this slide (D)"><span aria-hidden="true">⤢</span><span class="lbl">Details</span> <kbd>D</kbd></button>
+  <span class="count" id="count" aria-live="polite">1 / 12</span>
+</div>
+<nav id="chap" aria-label="Chapters"></nav>
+<nav id="dots" aria-label="Slides"></nav>
+<div id="hint"><kbd>←</kbd><kbd>→</kbd> or swipe · <kbd>D</kbd> details · <kbd>E</kbd> evidence · hover or tap any <span style="text-decoration:underline dotted;text-decoration-color:var(--blue-2)">dotted</span> number for the evidence · <kbd>Esc</kbd> closes</div>
+
+<main id="deck" tabindex="-1">
+
+<!-- 1 COVER -->
+<section class="slide" id="s-cover" data-ch="1" data-title="RouteLogic Velocity" data-primary="hypothesis">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Strategy · Final project</span>
+   <h1 class="rv" style="--i:1">Give coordinators their day back.</h1>
+   <p class="lead rv" style="--i:2"><b>RouteLogic Velocity</b> helps dispatchers and fleet coordinators keep deliveries moving by cutting the time they lose to manual workarounds.</p>
+   <p class="vp rv" style="--i:2"><b>Value proposition</b>For dispatchers and fleet coordinators who lose about 31 minutes a day to workarounds, Velocity removes the admin around dispatch, starting with a one-click compliance checklist (14.6 to 5 minutes or less, hypothesis), so deliveries keep moving.</p>
+   <p class="vp rv" style="--i:2"><b>Hypothesis</b>Removing that admin cuts daily time lost from 31 to 20 min or less (a 35% cut) without lowering CSAT. <span class="hs" data-k="hypothesis" tabindex="0" role="button">Full hypothesis and evidence</span></p>
+   <p class="note rv" style="--i:3">By Patrik Holmqvist · every number here opens its evidence. Try <b>Evidence mode</b> (top right).</p>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="stat"><button class="hs" data-k="timelost" style="cursor:help"><span class="n" data-count="31">31</span></button><span class="u">min lost per coordinator, per day</span></div>
+   <p class="note" style="margin-top:14px">up from about 9 min two years ago</p>
+   <div class="row" style="margin-top:18px">
+    <div class="mini"><button class="hs" data-k="nps"><div class="v">+18 → −12</div></button><div class="l">coordinator NPS</div></div>
+    <div class="mini"><button class="hs" data-k="complexity"><div class="v">4 of 5</div></button><div class="l">accounts cite complexity (was 1 of 8)</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" id="s-problem" data-ch="1" data-title="The problem" data-primary="timelost">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Strategy · The problem</span>
+   <h2 class="rv" style="--i:1">Everyday dispatch got slower, and loyalty is slipping.</h2>
+   <p class="lead rv" style="--i:2">Frontline use is falling and a major customer is <b>testing a competitor</b>. If we do nothing for 12 months we lose share to simpler, faster tools.</p>
+   <p class="lead rv" style="--i:3"><button class="hs" data-k="hook" style="font-weight:700">“Fix the admin around dispatch, or lose fleets to tools that do.”</button></p>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="bars">
+    <div class="brow"><span class="lab">2 years ago</span><div class="track"><i style="--w:29%"></i></div><span class="val">≈ 9 <small>min/day</small></span></div>
+    <div class="brow hot"><span class="lab">Today</span><div class="track"><i style="--w:100%"></i></div><span class="val"><button class="hs" data-k="timelost">31 <small>min/day</small></button></span></div>
+   </div>
+   <p class="note">Daily time lost to calls, WhatsApp and manual re-entry, per coordinator.</p>
+   <div class="vs" style="margin-top:22px">
+    <button class="hs" data-k="nps"><div class="stat"><span class="n" data-count="18" data-prefix="+">+18</span></div></button><span class="arrow" aria-hidden="true">→</span><button class="hs" data-k="nps"><div class="stat"><span class="n" style="background:linear-gradient(135deg,#c62828,#ff7a73);-webkit-background-clip:text;background-clip:text">−<span data-count="12">12</span></span></div></button><span class="u fine">NPS</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 WHO -->
+<section class="slide" id="s-who" data-ch="2" data-title="Who it is for" data-primary="persona">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Research · The workaround</span>
+   <h2 class="rv" style="--i:1">Dispatchers and fleet coordinators.</h2>
+   <p class="lead rv" style="--i:2">They reassign routes and watch live status all day. They want every delivery on time <b>without calling drivers to check</b>. When they can’t trust the screen, they leave the product for phone and WhatsApp.</p>
+   <button class="hs rv" data-k="persona" style="--i:3;font-weight:700;color:var(--blue)">See the persona and the manual loop →</button>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="who" style="margin-bottom:16px"><div class="avatar" aria-hidden="true">🚚</div><div><div class="quote">“Did the driver get it?”</div><div class="fine">The moment of misery, after every reassignment</div></div></div>
+   <div class="flow">
+    <div class="step">Reassigns a route in RouteLogic</div>
+    <div class="step bad">Doesn’t trust it arrived → calls or WhatsApps the driver</div>
+    <div class="step bad">Sees stops stuck “in progress” → asks again</div>
+    <div class="step bad">Repeats for every change, all day</div>
+   </div>
+   <p class="note"><button class="hs" data-k="lag">8–15 min reassignment lag · 20–60 min stale status</button> <span class="tag U">Unverified</span></p>
+  </div>
+  <div class="journey rv" style="--i:3">
+   <h4>Future-state journey: from phone and WhatsApp to Velocity (hypothesis)</h4>
+   <div class="jr">
+    <button class="hs block" data-k="journey"><em>Step 1</em><b>Spot the problem</b><span>The dashboard tells the truth.</span></button>
+    <button class="hs block" data-k="journey"><em>Step 2</em><b>Redirect the driver</b><span>Rerouting is the fastest thing she does.</span></button>
+    <button class="hs block" data-k="journey"><em>Step 3</em><b>Driver confirms</b><span>Changes reach drivers instantly.</span></button>
+    <button class="hs block" data-k="journey"><em>Step 4</em><b>Keep deliveries moving</b><span>Velocity is her default tool.</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 INSIGHT -->
+<section class="slide" id="s-insight" data-ch="2" data-title="The insight" data-primary="leaks">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Research · The insight</span>
+   <h2 class="rv" style="--i:1">The leak isn’t dispatch. It’s the admin <u style="text-decoration-color:var(--yellow);text-decoration-thickness:6px;text-underline-offset:6px">around</u> dispatch.</h2>
+   <p class="lead rv" style="--i:2">Coordinators rate <button class="hs" data-k="csat">Core Dispatch 4.1</button>, their best score. The biggest gaps against benchmark are compliance, handoff and the daily report.</p>
+   <blockquote class="quote rv" style="--i:3;margin:0">“The data showed the real leak is the admin work around dispatch.”</blockquote>
+   <p class="note rv" style="--i:3"><button class="hs" data-k="aha">Aha moment →</button></p>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="bars" id="leakbars">
+    <button class="hs block brow" data-k="leaks"><span class="lab">Route assignment</span><span class="track" style="--w:51%;--m:25%"><i></i><b></b></span><span class="val">8.2 <small>vs 4.0</small></span></button>
+    <button class="hs block brow hot" data-k="leaks"><span class="lab">Compliance</span><span class="track" style="--w:91%;--m:19%"><i></i><b></b></span><span class="val">14.6 <small>vs 3.0</small></span></button>
+    <button class="hs block brow" data-k="leaks"><span class="lab">Shift handoff</span><span class="track" style="--w:71%;--m:28%"><i></i><b></b></span><span class="val">11.3 <small>vs 4.5</small></span></button>
+    <button class="hs block brow" data-k="leaks"><span class="lab">Daily report</span><span class="track" style="--w:61%;--m:19%"><i></i><b></b></span><span class="val">9.7 <small>vs 3.0</small></span></button>
+   </div>
+   <div class="legend"><span>Today (min)</span><span class="m">Benchmark</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 BET -->
+<section class="slide" id="s-bet" data-ch="3" data-title="The bet" data-primary="b1">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Blueprint · The bet</span>
+   <h2 class="rv" style="--i:1">B1: One-Click Compliance Checklist.</h2>
+   <p class="lead rv" style="--i:2">Pre-fill route, vehicle and driver. Five required checks on one screen. Confirm unlocks only when all five are ticked. <b>Faster, never looser.</b></p>
+   <button class="hs rv" data-k="b1" style="--i:3;font-weight:700;color:var(--blue)">Why B1? →</button>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="vs">
+    <div><div class="fine">Compliance time today</div><button class="hs" data-k="leaks"><div class="stat"><span class="n neg-n" data-count="14.6" data-dec="1" style="background:linear-gradient(135deg,#c62828,#ff7a73);-webkit-background-clip:text;background-clip:text">14.6</span><span class="u">min</span></div></button><div class="fine">benchmark 3.0 · <span class="tag E">Evidence</span></div></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><div class="fine">Target</div><button class="hs" data-k="b1target"><div class="stat"><span class="n">≤5</span><span class="u">min</span></div></button><div class="fine"><span class="tag H">Hypothesis</span> not measured</div></div>
+   </div>
+   <p class="note" style="margin-top:18px">If compliance time falls, daily time lost should follow: <button class="hs" data-k="metric">31 → ≤20 min</button>.</p>
+   <div class="vp"><b>PRD highlights</b>Pre-fill route, vehicle and driver. All required checks on one screen. Confirm stays disabled until every check is ticked. Values can be edited before confirming. <button class="hs" data-k="prd">PRD details</button> · <a href="#6" style="color:var(--blue)">Open the prototype</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 PROTOTYPE -->
+<section class="slide" id="s-proto" data-ch="3" data-title="See it" data-primary="proto">
+ <div class="proto">
+  <div>
+   <span class="eyebrow rv">Blueprint · See it</span>
+   <h2 class="rv" style="--i:1;font-size:clamp(1.6rem,2.6vw + .4rem,2.8rem)">Don’t take our word for it. Tap it.</h2>
+   <p class="lead rv" style="--i:2;font-size:1rem">The real working prototype, live in this slide. Mock data, no backend.</p>
+   <div class="try rv" style="--i:3" id="try">
+    <button data-step="1" aria-pressed="false"><span class="k">1</span><span><b>Tick the five checks</b><span>Confirm stays locked until all five are ticked. That is the 14.6 min leak, on one screen.</span></span></button>
+    <button data-step="2" aria-pressed="false"><span class="k">2</span><span><b>Confirm and see the time card</b><span>Shows 14.6 min today vs ≤5 min target. Prototype session, not measured data.</span></span></button>
+    <button data-step="3" aria-pressed="false"><span class="k">3</span><span><b>Break the signal</b><span>Weak signal: first save times out, then Retry. Offline: saved on device, syncs later. <span class="tag A">Assumption</span></span></span></button>
+   </div>
+   <div class="try-links"><button id="presetBtn">↺ Restart</button><button class="hs" data-k="proto" style="text-decoration:none;color:var(--blue);font-weight:700">About this prototype</button><a href="04-roadmap/Routelogic%20Prototype/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+  </div>
+  <div class="device rv" style="--i:2" id="device">
+   <div id="pwrap"><iframe id="pframe" title="RouteLogic Velocity B1 One-Click Compliance Checklist working prototype" loading="lazy" data-src="04-roadmap/Routelogic%20Prototype/index.html"></iframe></div>
+   <div id="pfall"><img src="04-roadmap/Routelogic%20Prototype/screenshots/2c-checklist-progress.png" alt="Screenshot of the prototype: Verify and confirm screen with three of five checks ticked"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 ROADMAP -->
+<section class="slide" id="s-roadmap" data-ch="3" data-title="What we prioritised and cut" data-primary="roadmap">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Blueprint · Now, Next, Later</span>
+   <h2 class="rv" style="--i:1">One build now. Four deliberate no’s.</h2>
+   <p class="lead rv" style="--i:2">Now is B1 only, so the pilot result is not mixed with other changes, plus a 2-week driver-channel spike. Only work that cuts coordinator time lost gets built: <b>no Sales, Legal or Customer Success requests this pilot.</b></p>
+   <div class="seg rv" style="--i:3" id="lensSeg" role="group" aria-label="Roadmap lens screenshots"></div>
+   <button class="shot rv" style="--i:3" id="roadShot" aria-label="Zoom the roadmap screenshot"><img id="roadImg" src="04-roadmap/roadmap-screenshot.png" alt="Interactive roadmap screenshot"><span>Click to zoom</span></button>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="lanes">
+    <div class="lane now"><h4>Now</h4>
+     <button class="hs block chip" data-k="b1"><b>B1 Compliance Checklist</b><span>Value 5 · Effort 2</span></button>
+     <button class="hs block chip" data-k="b11"><b>Driver-channel spike</b><span>Weeks 3–4 · learning, not shipping</span></button></div>
+    <div class="lane next"><h4>Next</h4>
+     <button class="hs block chip" data-k="roadmap"><b>B6 Driver Alerts</b><span>Value 4 · Effort 2 · behind a flag</span></button>
+     <button class="hs block chip" data-k="b11"><b>B11 Delivery Confirmation</b><span>Value 5 · Effort 3 · after the spike</span></button>
+     <button class="hs block chip" data-k="roadmap"><b>B3 Shift Handoff Wizard</b><span>Value 3→4 · Effort 3</span></button></div>
+    <div class="lane later"><h4>Later</h4>
+     <button class="hs block chip" data-k="roadmap"><b>B2 Daily Report Auto-Fill</b><span>Value 4 · Effort 4→5</span></button></div>
+    <div class="lane cut"><h4>Cut</h4>
+     <button class="hs block chip" data-k="cut"><b>B8 Fleet Analytics</b><span>Sales ask</span></button>
+     <button class="hs block chip" data-k="cut"><b>B7 AI ETA</b><span>23% adoption</span></button>
+     <button class="hs block chip" data-k="cut"><b>B9 Audit Export</b><span>Not a pain</span></button>
+     <button class="hs block chip" data-k="cut"><b>B10 In-app Training</b><span>Treats symptom</span></button></div>
+   </div>
+   <p class="note">Scores are the team’s own, not measured. Tap any card for why.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8 METRIC -->
+<section class="slide" id="s-metric" data-ch="4" data-title="How we will know" data-primary="metric">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Validation · What we test</span>
+   <h2 class="rv" style="--i:1">One metric. Two guardrails. A clear rule.</h2>
+   <p class="lead rv" style="--i:2">We are testing whether B1 cuts compliance time (14.6 → ≤5 min) and daily time lost without hurting CSAT. Targets are <b>hypotheses</b> to agree with the team.</p>
+   <div class="row rv" style="--i:3">
+    <button class="hs block mini" data-k="guardrails"><div class="v">≥ 4.2</div><div class="l">Reporting CSAT (baseline 4.5)</div></button>
+    <button class="hs block mini" data-k="guardrails"><div class="v">≥ 4.0</div><div class="l">Core Dispatch CSAT (baseline 4.1)</div></button>
+   </div>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <button class="hs block" data-k="metric" style="padding:6px"><div class="vs"><div class="stat"><span class="n" style="background:linear-gradient(135deg,#c62828,#ff7a73);-webkit-background-clip:text;background-clip:text">31</span><span class="u">min</span></div><span class="arrow" aria-hidden="true">→</span><div class="stat"><span class="n">≤20</span><span class="u">min</span></div></div><div class="fine" style="margin-top:6px">per coordinator per day · −35% · <span class="tag H">Hypothesis</span></div></button>
+   <div class="tl four" style="margin-top:18px">
+    <button class="hs block" data-k="decision"><em>Ship</em><b>Time lost down ≥35%</b><span>guardrails hold</span></button>
+    <button class="hs block" data-k="decision"><em>Iterate</em><b>Down 15–35%</b><span>compliance time ≈5 min or less</span></button>
+    <button class="hs block" data-k="decision"><em>Investigate</em><b>&lt;15% better</b><span>compliance improves, daily time lost does not; re-plan Next (B11 after the spike, or B3)</span></button>
+    <button class="hs block" data-k="decision"><em>Kill or pause</em><b>No movement</b><span>by the week-12 review, or a persistent guardrail breach</span></button>
+   </div>
+   <p class="note">Go/no-go at week 6 (exploratory), review at week 12. <button class="hs" data-k="measure">How we measure it →</button></p>
+  </div>
+ </div>
+</section>
+
+<!-- 9 EVIDENCE -->
+<section class="slide" id="s-honest" data-ch="4" data-title="What we know today" data-primary="desk">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Validation · Honest evidence</span>
+   <h2 class="rv" style="--i:1">No A/B test yet. Here’s what a desk estimate says.</h2>
+   <p class="lead rv" style="--i:2">A keystroke-level model of the prototype flow vs an <b>assumed</b> manual flow. No users, no pilot. It supports the mechanism (pre-fill removes retyping), <b>not</b> the 14.6 → ≤5 min claim.</p>
+   <div class="row rv" style="--i:3"><span class="tag A">Assumption</span><span class="tag U">Unverified AI-generated discovery</span><span class="tag H">Hypothesis targets</span></div>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="bars">
+    <button class="hs block brow" data-k="desk"><span class="lab">Manual (assumed)</span><span class="track" style="--w:100%"><i style="background:linear-gradient(90deg,#8791a8,#aab3c8)"></i></span><span class="val">46.2 <small>s</small></span></button>
+    <button class="hs block brow hot" data-k="desk"><span class="lab">B1 prototype</span><span class="track" style="--w:43%"><i></i></span><span class="val">19.9 <small>s</small></span></button>
+   </div>
+   <div class="row" style="margin-top:18px">
+    <div class="mini"><div class="v">0</div><div class="l">keystrokes (vs ≈52)</div></div>
+    <div class="mini"><div class="v">0</div><div class="l">screen switches (vs 6)</div></div>
+    <div class="mini"><div class="v">7</div><div class="l">taps, unchanged on purpose</div></div>
+   </div>
+   <p class="note"><b>Analytical estimate, not a result.</b> Excludes waiting, interruptions and rework, which probably dominate the 14.6 min.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 10 LAUNCH -->
+<section class="slide" id="s-launch" data-ch="5" data-title="Launch" data-primary="launch">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Launch · Plan</span>
+   <h2 class="rv" style="--i:1">A tier-M launch built for adoption.</h2>
+   <p class="lead rv" style="--i:2">Goal: <b>Engagement</b>. The time-saved metric only moves if coordinators use the checklist, and our 23% AI ETA adoption shows shipping isn’t using.</p>
+   <p class="lead rv" style="--i:2">Channels: in-app prompt and banner, Customer Success-led onboarding, peer stories from week 9 (only with a real pilot result).</p>
+   <div class="row rv" style="--i:3">
+    <button class="hs block mini" data-k="launch"><div class="v">M</div><div class="l">Targeted launch tier</div></button>
+    <button class="hs block mini" data-k="kpis"><div class="v">4 KPIs</div><div class="l">tracked: adoption, compliance time, daily time lost, CSAT</div></button>
+   </div>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="tl">
+    <button class="hs block" data-k="timeline"><em>Weeks 1–6</em><b>Build and pilot</b><span>Baseline, B1-only pilot at 3 accounts, spike in weeks 3–4</span></button>
+    <button class="hs block" data-k="timeline"><em>Weeks 7–8</em><b>Staged release</b><span>All coordinators; in-app prompt, release note</span></button>
+    <button class="hs block" data-k="timeline"><em>Weeks 9–12</em><b>Post-launch</b><span>Track, share peer stories, week-12 review</span></button>
+   </div>
+   <p class="note" style="margin-top:14px"><button class="hs" data-k="kpis">Dashboard KPIs</button> · <button class="hs" data-k="owners">Owners (role placeholders)</button> · dates are placeholders until the project kickoff is agreed (week 1 = kickoff; the pilot runs in weeks 3 to 6).</p>
+  </div>
+ </div>
+</section>
+
+<!-- 11 ASK -->
+<section class="slide" id="s-ask" data-ch="5" data-title="The ask" data-primary="ask">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Launch · Decision</span>
+   <h2 class="rv" style="--i:1">Let us run the pilot and earn the proof.</h2>
+   <p class="lead rv" style="--i:2">Approve a <b>4-week pilot of B1</b> at 3 accounts, including the at-risk major account, with a go/no-go at the end of week 6 and a descriptive review at week 12.</p>
+   <button class="hs rv" data-k="ask" style="--i:3;font-weight:700;color:var(--blue)">What exactly are we asking for? →</button>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="flow">
+    <button class="hs block step" data-k="ask">Pilot B1 with a comparison group, baseline first</button>
+    <button class="hs block step" data-k="ask">Judge it against 31 → ≤20 min and the CSAT floors</button>
+    <button class="hs block step" data-k="ask">Decide at week 6 and week 12: scale, pivot or kill</button>
+   </div>
+   <p class="note">Most likely outcome (hypothesis): <b>iterate</b>. Cohort size and dates are placeholders.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 12 LEARNINGS -->
+<section class="slide" id="s-learn" data-ch="6" data-title="Learnings" data-primary="learn">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow rv">Story · Learnings</span>
+   <h2 class="rv" style="--i:1">Proof beats a good story.</h2>
+   <p class="lead rv" style="--i:2">A polished prototype and a tidy plan don’t show that habits change. Only measured results do, so we labelled every claim.</p>
+   <button class="hs rv" data-k="learn" style="--i:3;font-weight:700;color:var(--blue)">All three learnings →</button>
+  </div>
+  <div class="glass rv" style="--i:2">
+   <div class="story">
+    <div><h4>Friction points</h4><p>I had no real proof: no experiment was run and much discovery data was AI-generated, so I labelled every claim. Eleven ideas (B1 to B11) had to shrink to one bet, B1.</p></div>
+    <div><h4>Aha moment</h4><p>The big problem was not slow dispatch but the admin around it, like compliance (14.6 min against a 3.0 min benchmark). That moved my bet from speed to total time lost to workarounds.</p></div>
+    <div><h4>Key learnings</h4><p>AI is an exoskeleton: faster, but I still steer. One primary metric, daily time lost (31 → ≤20 min, hypothesis), made every choice easier.</p></div>
+   </div>
+   <p class="note"><a href="index.html" style="color:var(--blue)">All project pages</a> · <a href="https://github.com/patrik-holmqvist/pm-final-project" style="color:var(--blue)">Repository</a></p>
+  </div>
+ </div>
+</section>
+</main>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+ <header><div><span class="tag" id="dtag"></span><h3 id="dtitle"></h3></div><button id="dclose" aria-label="Close details (Esc)">✕</button></header>
+ <div id="dbody" tabindex="0"></div>
+</aside>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Zoomed image"><img alt=""><p>Click or press Esc to close</p></div>
+
+<script>
+(function(){
+"use strict";
+var PAGES="https://patrik-holmqvist.github.io/pm-final-project/",ROOT="";
+function U(p){return /^(https?:|data:|#|mailto:)/.test(p)?p:ROOT+p}
+function rebase(){document.querySelectorAll("img[src]").forEach(function(i){var v=i.getAttribute("src");if(!/^(https?:|data:)/.test(v))i.setAttribute("src",U(v))});document.querySelectorAll("a[href]").forEach(function(a){var v=a.getAttribute("href");if(v&&v.charAt(0)!=="#"&&!/^(https?:|mailto:)/.test(v))a.setAttribute("href",U(v))})}
+(function(){var p=new Image();p.onerror=function(){ROOT=PAGES;rebase()};p.src="04-roadmap/roadmap-screenshot.png"})();
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var TYPES={E:"Evidence",H:"Hypothesis",A:"Assumption",U:"Unverified (AI-generated)"};
+function src(){return '<div class="src">'+Array.prototype.map.call(arguments,function(f){return '<a href="'+U(encodeURI(f))+'" target="_blank" rel="noopener">'+f+'</a>'}).join("")+'</div>'}
+var UNV='<p class="alert">The 8–15 min reassignment lag, 20–60 min stale status and the UXR/BUG IDs come from an AI-generated synthesis. They cannot be checked in this repo and must be validated with coordinators in the pilot.</p>';
+
+var D={
+hypothesis:{t:"H",title:"The bet, as a testable hypothesis",tip:"Hypothesis statement · Value proposition v2",files:["03-analytics/hypothesis-and-metrics.md","01-product-thinking/problem-hook.md"],body:function(){return '<p>Based on coordinators losing 31 min/day to workarounds (up from about 9) and compliance taking 14.6 min against a 3.0 min benchmark, plus dispatcher reports of 8-15 min reassignment lags and 20-60 min stale status (both unverified), I believe removing the admin work around dispatch, starting with a one-click compliance checklist (B1), for dispatchers and fleet coordinators will move them off phone and WhatsApp, as measured by a 35% cut (31 to 20 min or less) in daily time lost. I will protect manager Reporting CSAT (floor 4.2) and Core Dispatch CSAT (baseline 4.1, floor 4.0) and make a go/no-go decision after a 4-week pilot and a 12-week review.</p><h4>Value proposition v2</h4><p>For dispatchers and fleet coordinators who lose about 31 minutes a day to workarounds, Velocity removes the admin around dispatch, starting with a one-click compliance checklist (14.6 to 5 minutes or less, hypothesis), so deliveries keep moving; specialists keep every advanced tool.</p><h4>Value proposition v1 (Module 1)</h4><p>For dispatchers and fleet coordinators, Velocity makes it quicker and easier to keep deliveries moving. Specialists keep their advanced tools; launching now matters because frontline use is falling and a major customer is testing a competitor.</p>'+UNV}},
+timelost:{t:"E",title:"31 min/day lost to workarounds",tip:"Module 3 snapshot, up from about 9 min",files:["03-analytics/hypothesis-and-metrics.md"],body:function(){return '<p><b>Definition:</b> minutes per coordinator per day spent on calls, messages (WhatsApp/SMS) or manual re-entry to confirm routes, reassignments or delivery status outside RouteLogic.</p><table><tr><th>Figure</th><th>Value</th><th>Type</th></tr><tr><td>Time lost now</td><td>31 min/day</td><td>Evidence</td></tr><tr><td>Two years ago</td><td>about 9 min</td><td>Evidence</td></tr><tr><td>Target</td><td>≤20 min (−35%)</td><td>Hypothesis</td></tr></table><p>It is a leading indicator; NPS and churn lag it.</p>'}},
+nps:{t:"E",title:"Coordinator NPS +18 → −12",tip:"Module 3 snapshot · a 30-point drop",files:["03-analytics/hypothesis-and-metrics.md"],body:function(){return '<p>NPS fell from +18 to −12, a 30-point drop. The snapshot printed “-12”; it is read as −12 because the drop is stated as 30 points.</p><p>It rose in step with time lost (about 9 → 31 min).</p>'}},
+complexity:{t:"E",title:"4 of 5 accounts cite complexity",tip:"Churn reasons, vs 1 of 8 before",files:["03-analytics/hypothesis-and-metrics.md"],body:function(){return '<p>4 of 5 accounts now cite complexity as a churn reason, versus 1 of 8 before (Module 3 snapshots).</p><p>Strategic outcome we aim for: coordinators do everyday dispatch inside RouteLogic instead of phoning drivers, attacking this churn reason and helping keep the major customer that is testing a competitor.</p>'}},
+hook:{t:"H",title:"Problem hook: version 1 and version 2",tip:"Module 1 hook, updated after the data",files:["01-product-thinking/problem-hook.md"],body:function(){return '<h4>Version 2 (after Modules 2 to 4)</h4><p>Coordinators now lose about 31 minutes a day to workarounds (up from about 9), NPS has fallen from +18 to -12, and a major account is testing a competitor: fix the admin around dispatch or lose fleets to tools that do.</p><h4>Version 1 (Module 1)</h4><p>Help fleets deliver faster, or risk losing them to tools that do.</p><ul><li>Crisis if nothing changes: losing market share to simpler, faster competitors.</li><li>Risk level: high-stakes threat; falling frontline use and a major customer testing a competitor.</li><li>Moment of misery: context switching, manual errors and wasted time.</li></ul><p>What changed: the data showed the leak is the admin around dispatch, not dispatch itself.</p>'}},
+persona:{t:"E",title:"Persona and the manual loop",tip:"Module 2 · journey and workaround",files:["02-discovery/competitive-and-journey.md","02-discovery/future-state-journey.html","02-discovery/future-state-journey.md"],body:function(){return '<p><b>Role:</b> dispatchers and fleet coordinators at delivery fleets. <b>Goal:</b> keep every delivery moving on time and trust the dashboard without calling or messaging drivers.</p><h4>The manual process</h4><ol><li>A problem appears; she reassigns the route in RouteLogic.</li><li>She doesn’t trust it reached the driver, so she calls or WhatsApps to confirm.</li><li>She sees stops still “in progress”, so she asks drivers if they are done.</li><li>Drivers answer by text or call; she keeps the real picture in her head or the chat.</li><li>She repeats this for every change, all day.</li></ol><p>External tools: WhatsApp and phone calls. No spreadsheet is mentioned in the research.</p><p><a href="02-discovery/future-state-journey.html" target="_blank" rel="noopener" style="color:var(--blue)">Open the future-state journey ↗</a></p>'+UNV}},
+lag:{t:"U",title:"8–15 min lag · 20–60 min stale status",tip:"AI-generated synthesis, unverified",files:["02-discovery/ai-synthesis.md"],body:function(){return '<table><tr><th>Claim</th><th>Cited as</th></tr><tr><td>Route changes take 8–15 min to reach drivers, no push notification</td><td>UXR-02, UXR-09; BUG-2044, BUG-2072</td></tr><tr><td>Completed stops stay “in progress” 20–60 min on the dashboard</td><td>UXR-09; BUG-2072</td></tr></table>'+UNV+'<p>The deck leans on these only for the story of the pain, never for the headline metric.</p>'}},
+leaks:{t:"E",title:"Where the time goes: step time vs benchmark",tip:"Workflow snapshot (Module 3)",files:["03-analytics/hypothesis-and-metrics.md"],body:function(){return '<table><tr><th>Step</th><th>Today</th><th>Benchmark</th><th>Gap</th></tr><tr><td>Route assignment</td><td>8.2</td><td>4.0</td><td>+4.2</td></tr><tr><td><b>Compliance</b></td><td><b>14.6</b></td><td>3.0</td><td><b>+11.6</b></td></tr><tr><td>Shift handoff</td><td>11.3</td><td>4.5</td><td>+6.8</td></tr><tr><td>Daily report</td><td>9.7</td><td>3.0</td><td>+6.7</td></tr></table><p>Minutes. Gaps are simple subtraction of the figures above.</p><h4>Funnel (unverified)</h4><p>71% reach route assignment; 31% reach handoff; 18% file the daily report. The 31% and 18% are <span class="tag U">unverified</span> (quoted from the snapshot, not checkable here). The funnel has no call or WhatsApp step, so it cannot confirm the reassignment lag directly.</p>'}},
+csat:{t:"E",title:"CSAT: the frontline is happiest with Core Dispatch",tip:"Module 3 CSAT heatmap",files:["03-analytics/hypothesis-and-metrics.md"],body:function(){return '<table><tr><th>Cell</th><th>CSAT</th></tr><tr><td>Coordinators × Core Dispatch</td><td><b>4.1</b> (strongest)</td></tr><tr><td>Drivers × Core Dispatch</td><td>4.3</td></tr><tr><td>Managers × Reporting</td><td>4.5</td></tr><tr><td>Coordinators × Compliance</td><td>2.2</td></tr><tr><td>Coordinators × Reporting</td><td>1.3</td></tr><tr><td>Coordinators × Scheduling</td><td>2.6</td></tr><tr><td>Coordinators × AI/Predictions</td><td>2.4</td></tr></table><p>Frustration sits around dispatch, not in it. (The snapshot also quotes a Compliance 3.9; the repo does not say which cell that is, so it is not used here.)</p>'}},
+aha:{t:"E",title:"The aha moment",tip:"Individual insights · hook evolved",files:["06-launch/individual-insights.md","01-product-thinking/problem-hook.md"],body:function(){return '<blockquote>My aha moment was seeing that the big problem was not slow dispatch, but the admin work around it, like compliance. That changed my bet from speed to total time lost to workarounds.</blockquote><p>First hook: dispatch speed and trust. After the data: total time lost to workarounds.</p>'}},
+b1:{t:"E",title:"Why B1 first",tip:"Biggest measured leak · Value 5, Effort 2",files:["04-roadmap/roadmap-prd-prototype.md","04-roadmap/prd-and-prototype.md"],body:function(){return '<ul><li>Compliance is the biggest single measured leak: <b>14.6 vs 3.0 min</b>.</li><li>Value 5, Effort 2; about 1 engineer-week (cost-lens placeholder, assumption).</li><li><b>Never auto-ticked:</b> all five required checks must be ticked; incomplete records are never queued or synced.</li><li>Guardrail we suggest: no more missed or incomplete compliance records than today (hypothesis; no baseline in the repo).</li></ul>'}},
+b1target:{t:"H",title:"≤5 min is a hypothesis",tip:"Not measured anywhere",files:["05-experimentation/experimentation-plan.md","05-experimentation/desk-validation.md"],body:function(){return '<p>Hypothesis under test: B1 cuts compliance task time from 14.6 to ≤5 min (a 9.6 min cut). If it holds, it is the first step toward the 35% cut in daily time lost (31 → ≤20 min), which the 4-week pilot cannot prove on its own.</p><p>The desk validation <b>does not validate</b> this: its 46 s model excludes waiting, interruptions and rework. The prototype time card shows ≤5 as a target, not a measurement.</p>'}},
+metric:{t:"H",title:"Primary metric: 31 → ≤20 min",tip:"Target proposed by me, to agree with the team",files:["03-analytics/hypothesis-and-metrics.md","05-experimentation/experimentation-plan.md"],body:function(){return '<p><b>Baseline</b> 31 min/day (evidence) · <b>Target</b> ≤20 min, −35% (hypothesis).</p><h4>Why this metric</h4><ul><li>Measures the behaviour we want to change: leaving the product for phone or WhatsApp.</li><li>Covers all three leaks: dispatch lag, compliance, handoff.</li><li>Leading indicator that should move within weeks; NPS and churn lag.</li></ul><h4>Supporting signal</h4><p>% of route reassignments confirmed in-app without a call or WhatsApp (baseline to capture).</p><p>Within a 4-week pilot, the supporting signal and compliance time (14.6 → closer to 3.0 min) are the ones realistically readable.</p>'}},
+guardrails:{t:"H",title:"Guardrails: what must not drop",tip:"Floors 4.2 / 4.0 · hypotheses",files:["03-analytics/hypothesis-and-metrics.md","05-experimentation/experimentation-plan.md"],body:function(){return '<table><tr><th>Guardrail</th><th>Baseline</th><th>Floor</th></tr><tr><td>Manager Reporting CSAT</td><td>4.5</td><td>≥ 4.2</td></tr><tr><td>Coordinator Core Dispatch CSAT</td><td>4.1</td><td>investigate at 4.05, floor 4.0 (proposed tolerance)</td></tr><tr><td>Required compliance checks complete</td><td>no baseline</td><td>stay 100%</td></tr></table><p>Baselines are evidence; floors are hypotheses. A floor equal to the baseline leaves no room for noise, so the Core Dispatch tolerance is a proposal. If CSAT falls below a floor, pause the rollout and investigate.</p>'}},
+decision:{t:"H",title:"Decision rule: ship, iterate, investigate or kill",tip:"Week-6 go/no-go, week-12 review · all hypotheses",files:["03-analytics/hypothesis-and-metrics.md","05-experimentation/experimentation-plan.md"],body:function(){return '<table><tr><th>Decision</th><th>Trigger (hypotheses)</th></tr><tr><td>Ship</td><td>Daily time lost down ≥35% (≥11 min) and guardrails hold</td></tr><tr><td>Iterate</td><td>Down 15–35%, compliance time ≈5 min or less (most likely)</td></tr><tr><td>Investigate</td><td>Compliance time improves but daily time lost moves &lt;15%, or results diverge by account or adoption</td></tr><tr><td>Kill or pause</td><td>No mechanism and no metric movement by week 12, or a guardrail breach that persists after one fix cycle</td></tr></table><p>Go/no-go at the end of week 6 is an exploratory readout; the week-12 review is descriptive. Calendar dates are placeholders until the project kickoff is agreed (week 1 = kickoff; the pilot runs in weeks 3 to 6).</p>'}},
+measure:{t:"H",title:"How we would measure it",tip:"Time study or diary with a comparison group",files:["03-analytics/hypothesis-and-metrics.md"],body:function(){return '<ul><li><b>Method:</b> time-and-motion study or short self-reported time diary with 6–8 pilot coordinators, before and after, plus a comparison group at accounts not yet released.</li><li><b>Pilot read-out metric:</b> compliance task time (14.6 → ≤5 min). The Module 3 primary metric, daily time lost (31 → ≤20 min), is read at week 12.</li><li><b>Proxy:</b> calls or WhatsApp messages per route change.</li><li><b>Cadence:</b> baseline in weeks 1–2, pilot in weeks 3–6, go/no-go at the end of week 6, descriptive review at week 12.</li></ul><p class="alert"><b>Directional, not powered.</b> With an assumed standard deviation of 12 min/day, detecting an 11 min cut needs about 20 coordinators per arm (about 12 pairs, paired). The pilot has 6–8. The standard deviation is an assumption: the repo has no variance data.</p>'}},
+proto:{t:"E",title:"The working prototype",tip:"B1 · mock data · behaviour-tested",files:["04-roadmap/Routelogic Prototype/README.md","04-roadmap/Routelogic Prototype/index.html","04-roadmap/prd-and-prototype.md"],body:function(){return '<ul><li>iOS-style, in an iPhone frame. Mock data only, no external APIs, no login. React 18 vendored.</li><li>Three screens: entry → verify & confirm → confirmation. One primary button; checks never auto-ticked.</li><li>Test panel: <b>Good / Weak / Offline</b>. Weak: slow load, first save times out, Retry works. Offline: record queued on device, syncs when Good.</li><li>In-browser tests: <code>tests.html</code>, 69 checks (behaviour only).</li></ul><p class="alert">Time-on-task ≤5 min is an unmeasured hypothesis. Weak-signal behaviour is an assumption to validate in the pilot; simulated delays are excluded from the time card.</p><p><a href="04-roadmap/Routelogic Prototype/index.html" target="_blank" rel="noopener" style="color:var(--blue)">Open the prototype ↗</a></p>'}},
+roadmap:{t:"H",title:"Prioritisation: overrides and lanes",tip:"Scores are the team’s own, not measured",files:["04-roadmap/roadmap-prd-prototype.md","04-roadmap/roadmap-routelogic.html"],body:function(){return '<table><tr><th>Feature</th><th>Old V/E</th><th>New V/E</th><th>Why</th></tr><tr><td>B11 Delivery Confirmation</td><td>4/3</td><td>5/3</td><td>Illustrative override (lag is unverified)</td></tr><tr><td>B3 Shift Handoff Wizard</td><td>3/3</td><td>4/3</td><td>Handoff 11.3 vs 4.5 min</td></tr><tr><td>B2 Daily Report Auto-Fill</td><td>4/4</td><td>4/5</td><td>Guardrail risk raises effort</td></tr><tr><td>B7 AI ETA</td><td>3/3</td><td>1/3</td><td>CSAT 2.4</td></tr><tr><td>B8 Fleet Analytics</td><td>3/4</td><td>1/4</td><td>Sales ask</td></tr><tr><td>B9 Audit Export</td><td>3/3</td><td>2/3</td><td>Not an M2 pain</td></tr></table><p>“Old” scores are illustrative and unverified. Now is B1 plus a 2-week driver-channel spike. B6 (Value 4, Effort 2) and B11 are in Next so the pilot isolates B1 and B11 waits on the spike. Effort estimates need engineering to confirm.</p><p>Roadmap screenshots: <code>04-roadmap/roadmap-*.png</code>; interactive version: <a href="04-roadmap/roadmap-routelogic.html" target="_blank" rel="noopener" style="color:var(--blue)">roadmap-routelogic.html ↗</a>. The cost lens is assumption-based.</p>'}},
+b11:{t:"H",title:"B11 Delivery Confirmation and the driver-channel spike",tip:"Next · after a 2-week spike in weeks 3–4",files:["04-roadmap/roadmap-prd-prototype.md","04-roadmap/Routelogic Prototype/README.md"],body:function(){return '<p>Driver-acknowledged receipt with live status for the dispatcher. Value 5, Effort 3. Targets the 8–15 min lag.</p><p>Now holds only B1 plus a 2-week driver-channel feasibility spike in weeks 3–4 (learning, not shipping). B11 build waits for the spike. The reason is test isolation and dependency risk: B11 depends on the driver-side app and its evidence is unverified.</p><p>The prototype includes an illustrative driver companion phone (hypothesis, not a measured finding).</p>'+UNV}},
+cut:{t:"H",title:"What we cut, and the “no” we protect",tip:"Cut for this pilot, with reasons",files:["04-roadmap/roadmap-prd-prototype.md"],body:function(){return '<ul><li><b>B8 Fleet Analytics Manager View</b> (Sales): serves managers whose Reporting CSAT is already 4.5; does nothing for coordinator time lost.</li><li><b>B7 Contextual AI ETA</b>: AI/Predictions CSAT 2.4; adoption 23%. More exposure amplifies a weak feature.</li><li><b>B9 Compliance Audit Trail Export</b> (Legal/Customer Success): the pain is completing compliance, not exporting records.</li><li><b>B10 In-App Coordinator Training</b> (Customer Success): treats the symptom, not the friction.</li></ul><blockquote>No Sales, Legal or Customer Success requests this pilot. Only work that cuts coordinators’ daily time lost (31 → ≤20 min) gets built.</blockquote><p><b>Revisit when</b> the pilot shows the metric moving, or an account makes a request a renewal condition.</p>'}},
+desk:{t:"A",title:"Desk validation: analytical estimate only",tip:"Keystroke-level model · assumed manual flow",files:["05-experimentation/desk-validation.md","05-experimentation/experimentation-plan.md"],body:function(){return '<p class="alert"><b>Not an A/B test.</b> No user data, no participants, no pilot. Every operator time and every manual-process step is an assumption.</p><table><tr><th></th><th>Manual (assumed)</th><th>B1 prototype</th></tr><tr><td>Estimated time</td><td>46.2 s</td><td>19.9 s (−57%)</td></tr><tr><td>Keystrokes</td><td>≈52</td><td>0</td></tr><tr><td>Screen switches</td><td>6</td><td>0</td></tr><tr><td>Taps/clicks</td><td>7</td><td>7</td></tr></table><h4>Limits</h4><ul><li>Does <b>not</b> validate 14.6 → ≤5 min; KLM excludes waiting, interruptions, rework and driver calls.</li><li>Manual flow is my assumption, not observed.</li><li>Textbook operator times (K 0.28, P 1.10, B 0.20, H 0.40, M 1.35 s).</li><li>Tap count unchanged on purpose: validation is a Must.</li></ul><p><b>Pilot: planned, no results.</b> No pilot data exists.</p>'}},
+launch:{t:"H",title:"Launch tier M and goal: Engagement",tip:"GTM · all targets are hypotheses",files:["06-launch/gtm-and-dashboard.md"],body:function(){return '<ul><li><b>Goal: Engagement.</b> Audience already owns the product, nothing to convert, metric needs repeat use, and adoption is the real risk (23% AI ETA adoption).</li><li><b>Tier M, Targeted.</b> Reach: coordinators at pilot accounts, then all customers. Revenue impact indirect (retention, satisfaction), so not L or XL. Risk of silence moderate, so not S.</li><li><b>Channels:</b> in-app prompt and banner; Customer Success-led onboarding; earned peer champions from week 9 (only if a real pilot result exists).</li><li><b>Costs (assumptions):</b> about 1 engineer-week; internal Customer Success and Support hours; no paid media.</li></ul><p>Number of affected users is an assumption; the count isn’t in the repo.</p>'}},
+owners:{t:"A",title:"Owners are role placeholders",tip:"Roles only, no named people",files:["06-launch/gtm-and-dashboard.md"],body:function(){return '<p class="alert">Owners and dates are placeholders until the team and project kickoff are agreed (week 1 = kickoff; the pilot runs in weeks 3 to 6).</p><table><tr><th>Area</th><th>Owner (role)</th></tr><tr><td>Launch lead, go/no-go, in-app copy</td><td>Product manager (backup: Customer Success lead)</td></tr><tr><td>Build and release of B1</td><td>Engineering lead</td></tr><tr><td>Customer Success walkthroughs, pilot feedback</td><td>Customer Success lead</td></tr><tr><td>Support FAQ</td><td>Support lead</td></tr><tr><td>Demo video, guide, release note</td><td>Product marketing</td></tr><tr><td>Metrics and pilot review</td><td>Analytics lead</td></tr></table>'}},
+timeline:{t:"H",title:"12-week timeline",tip:"Phases and gates · hypothesis",files:["06-launch/gtm-and-dashboard.md","05-experimentation/experimentation-plan.md"],body:function(){return '<ol><li>Weeks 1–2: build B1, capture the baseline, brief Customer Success, Support and Sales, select 3 pilot accounts.</li><li>Weeks 3–6: B1-only pilot with a comparison group at accounts not yet released; 2-week driver-channel spike in weeks 3–4 (learning only). End of week 6: go/no-go (exploratory).</li><li>Weeks 7–8: staged release to all coordinators; prompt, banner, release note, demo video.</li><li>Weeks 9–12: post-launch tracking, peer stories only if a real result exists; week-12 descriptive review.</li></ol><p>Rollout rule: widen only if Reporting CSAT stays at or above 4.2, Core Dispatch CSAT at or above 4.0 (investigate at 4.05) and adoption is on target for two consecutive weeks. The pilot is directional, not a powered test.</p>'}},
+kpis:{t:"H",title:"Success dashboard",tip:"KPIs, baselines, targets",files:["06-launch/gtm-and-dashboard.md"],body:function(){return '<table><tr><th>KPI</th><th>Baseline</th><th>Target (H)</th></tr><tr><td>Weekly adoption (≥3 checklists/week)</td><td>none yet</td><td>≥60% by week 6 (provisional)</td></tr><tr><td>Compliance task time</td><td>14.6 min (benchmark 3.0)</td><td>≤5 min</td></tr><tr><td>Time lost per coordinator/day</td><td>31 min</td><td>≤20 min</td></tr><tr><td>CSAT Reporting / Core Dispatch</td><td>4.5 / 4.1</td><td>≥4.2 / ≥4.0</td></tr></table><h4>Bad signals</h4><ul><li>Adoption &lt;30% by week 4 → Customer Success review.</li><li>Compliance time not falling → check pre-fill and weak-signal friction.</li><li>Compliance falls but total time lost doesn’t → re-plan Next (B11 after the spike, or B3).</li><li>CSAT below floor → pause rollout.</li></ul>'}},
+ask:{t:"H",title:"The ask",tip:"A proposal, not a result",files:["05-experimentation/experimentation-plan.md","06-launch/gtm-and-dashboard.md"],body:function(){return '<ul><li>Pilot of <b>B1 only</b> (B6 and B11 builds come after the readout and are not tested here), 4 weeks, <b>3 accounts</b> including the at-risk major account, 6–8 coordinators.</li><li>Before and after, plus a comparison group at accounts not yet released; baseline in weeks 1–2.</li><li>A directional pilot, not a powered test: detecting an 11 min cut would need about 20 coordinators per arm (assumed standard deviation of 12 min).</li><li>Go/no-go at the end of week 6 (exploratory) and a descriptive review at week 12, owned by the launch lead (role placeholder).</li><li>In weeks 3–4, a 2-week driver-channel feasibility spike runs alongside; it is learning, not shipping.</li><li>Open question: how often weak signal blocks in-app confirmation (assumption, no repo evidence).</li></ul><p>Most likely decision: <b>Iterate</b> (daily time lost down 15–35% with compliance time at about 5 min). Ship at 35% or more with guardrails holding; investigate if compliance improves but daily time lost moves under 15%; kill or pause if nothing moves by week 12.</p><p class="alert">Cohort size and calendar dates are placeholders; none is invented.</p>'}},
+journey:{t:"H",title:"Future-state journey",tip:"Module 2 · after-state is a hypothesis",files:["02-discovery/future-state-journey.md","02-discovery/future-state-journey.html"],body:function(){return '<table><tr><th>Step</th><th>Before</th><th>After (hypothesis)</th></tr><tr><td>1 Spot the problem</td><td>Stops stay “in progress” 20–60 min</td><td>Stops show Delivered / En route live</td></tr><tr><td>2 Redirect the driver</td><td>Menus, legacy options, then a call</td><td>Select, reassign, sent</td></tr><tr><td>3 Driver confirms</td><td>8–15 min lag, no push, WhatsApp check</td><td>Push delivered, driver acknowledges</td></tr><tr><td>4 Keep deliveries moving</td><td>Dashboard doubted; phone and WhatsApp</td><td>One live view, reassign and push, specialist tools</td></tr></table><p>Daily time lost is the primary metric (31 min/day, target 20 min or less, hypothesis). Core Dispatch CSAT is held (baseline 4.1, floor 4.0).</p>'+UNV}},
+prd:{t:"H",title:"PRD highlights: B1",tip:"Simplified PRD · requirements are proposals",files:["04-roadmap/prd-and-prototype.md"],body:function(){return '<p><b>Vision:</b> a coordinator completes compliance on one pre-filled screen with one confirm tap.</p><h4>Functional requirements</h4><ol><li>Pre-fill route, vehicle, driver on open.</li><li>Show all required checks on one screen.</li><li>Disable Confirm until every required check is ticked.</li><li>Highlight any unticked required check on a submit attempt.</li><li>Submit in one tap once complete.</li><li>Show elapsed time on the confirmation screen.</li><li>Allow editing of pre-filled values before confirming.</li></ol><p>Success metric: daily time lost 31 → ≤20 min (hypothesis). Guardrail: 100% of required checks completed. Offline behaviour is a simulation; no external APIs.</p>'}},
+learn:{t:"E",title:"Individual insights",tip:"Reflection · in my own words, to be checked",files:["06-launch/individual-insights.md"],body:function(){return '<h4>Friction</h4><p>I did not have real proof: no experiment was run and much discovery data was AI-generated, so I labelled each claim as evidence or hypothesis. Scope was the second challenge: many ideas (B1–B11), one bet, B1, for a 4-week pilot.</p><h4>Key learnings</h4><ul><li>AI is a digital “exoskeleton”: faster and stronger, but I still have to steer.</li><li>Proof beats a good story.</li><li>A good metric ties everything together: daily time lost, 31 → ≤20 min (hypothesis).</li></ul><h4>Aha</h4><p>The big problem was not slow dispatch but the admin work around it.</p>'}}
+};
+
+/* ---------- tooltip + drawer ---------- */
+var tip=$("#tip"),drawer=$("#drawer"),scrim=$("#scrim"),dbody=$("#dbody"),lastFocus=null;
+$$(".hs").forEach(function(el){
+  var k=el.getAttribute("data-k"),d=D[k]; if(!d){console.warn("missing detail",k);return}
+  el.setAttribute("data-t",d.t);
+  if(!el.matches("button")){el.setAttribute("role","button");el.tabIndex=0}
+  el.setAttribute("aria-haspopup","dialog");
+  el.setAttribute("aria-label",(el.textContent||"").replace(/\s+/g," ").trim()+" — "+TYPES[d.t]+". Open details");
+  el.addEventListener("mouseenter",function(){showTip(el)});el.addEventListener("focus",function(){showTip(el)});
+  el.addEventListener("mouseleave",hideTip);el.addEventListener("blur",hideTip);
+  el.addEventListener("click",function(e){e.preventDefault();openDrawer(k,el)});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();openDrawer(k,el)}});
+});
+function showTip(el){
+  var d=D[el.getAttribute("data-k")]; if(!d||drawer.classList.contains("open"))return;
+  tip.innerHTML='<div class="tg"><span class="tag '+d.t+'">'+TYPES[d.t]+'</span></div><div>'+d.tip+'</div><div class="s">'+d.files[0]+'</div><div class="go">Click or Enter for details</div>';
+  tip.setAttribute("aria-hidden","false");tip.classList.add("show");
+  var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  var x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2)),y=r.top-th-10; if(y<8)y=r.bottom+10;
+  tip.style.left=x+"px";tip.style.top=y+"px";
+  el.setAttribute("aria-describedby","tip");
+}
+function hideTip(){tip.classList.remove("show");tip.setAttribute("aria-hidden","true");$$("[aria-describedby=tip]").forEach(function(e){e.removeAttribute("aria-describedby")})}
+function openDrawer(k,from){
+  var d=D[k];if(!d)return;hideTip();lastFocus=from||document.activeElement;
+  var tg=$("#dtag");tg.className="tag "+d.t;tg.textContent=TYPES[d.t];
+  $("#dtitle").textContent=d.title;
+  dbody.innerHTML=d.body()+'<h4>Source in this repo</h4>'+src.apply(null,d.files)+'<p class="fine" style="margin-top:14px">Esc closes · you stay on the same slide.</p>';
+  drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");
+  $("#deck").setAttribute("aria-hidden","true");
+  dbody.scrollTop=0;setTimeout(function(){$("#dclose").focus()},60);
+}
+function closeDrawer(){
+  if(!drawer.classList.contains("open"))return;
+  drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true");$("#deck").removeAttribute("aria-hidden");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+$("#dclose").addEventListener("click",closeDrawer);scrim.addEventListener("click",closeDrawer);
+
+/* ---------- lightbox ---------- */
+var lb=$("#lb");
+function openLB(s,alt){$("img",lb).src=s;$("img",lb).alt=alt||"";lb.classList.add("open");lb.scrollTop=0}
+lb.addEventListener("click",function(){lb.classList.remove("open")});
+
+/* ---------- roadmap screenshots ---------- */
+var LENSES=[["Roadmap","04-roadmap/roadmap-screenshot.png"],["Engineering","04-roadmap/roadmap-lens-eng.png"],["Customer Success","04-roadmap/roadmap-lens-cs.png"],["Executive","04-roadmap/roadmap-lens-exec.png"],["Cost (assumptions)","04-roadmap/roadmap-lens-cost.png"]];
+var seg=$("#lensSeg"),cur=LENSES[0];
+LENSES.forEach(function(l,i){var b=document.createElement("button");b.textContent=l[0];b.setAttribute("aria-pressed",i===0);b.onclick=function(){cur=l;$("#roadImg").src=U(l[1]);$("#roadImg").alt="Interactive roadmap, "+l[0]+" lens";$$("button",seg).forEach(function(x){x.setAttribute("aria-pressed",x===b)})};seg.appendChild(b)});
+$("#roadShot").addEventListener("click",function(){openLB(U(cur[1]),"Interactive roadmap, "+cur[0]+" lens")});
+
+/* ---------- prototype ---------- */
+var pf=$("#pframe"),dev=$("#device"),pw=$("#pwrap"),PBASE="04-roadmap/Routelogic%20Prototype/index.html",loaded=false,nonce=0,LW=760,LH=860;
+function fit(){
+  var w=dev.clientWidth,h=dev.clientHeight; LW=w<560?400:900; LH=860;
+  var s=Math.min(w/LW,h/LH); pw.style.width=LW+"px";pw.style.height=LH+"px";
+  pw.style.transform="scale("+s+")";pw.style.left=((w-LW*s)/2)+"px";pw.style.top=((h-LH*s)/2)+"px";
+}
+addEventListener("resize",fit);
+function loadProto(hash){
+  nonce++;loaded=false;pf.src=U(PBASE)+"?r="+nonce+(hash?"#"+hash:"");
+}
+pf.addEventListener("load",function(){loaded=true;dev.classList.remove("failed")});
+var protoStarted=false;
+function startProto(){if(protoStarted)return;protoStarted=true;fit();loadProto("");setTimeout(function(){if(!loaded)dev.classList.add("failed")},7000)}
+var STEPS={1:"checklist/t1",2:"done/t1",3:"demo-weak-failed"};
+$$("#try button").forEach(function(b){b.addEventListener("click",function(){
+  startProto();protoStarted=true;fit();
+  $$("#try button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  loadProto(STEPS[b.getAttribute("data-step")]);
+  setTimeout(function(){if(!loaded)dev.classList.add("failed")},7000);
+})});
+$("#presetBtn").addEventListener("click",function(){$$("#try button").forEach(function(x){x.setAttribute("aria-pressed","false")});loadProto("")});
+
+/* ---------- navigation ---------- */
+var deck=$("#deck"),slides=$$(".slide"),N=slides.length,idx=0,dots=$("#dots");
+slides.forEach(function(s,i){var b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1)+": "+s.getAttribute("data-title"));b.innerHTML="<i></i>";b.onclick=function(){go(i)};dots.appendChild(b)});
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+var CH=["Strategy","Research","Blueprint","Validation","Launch","Story"],chap=$("#chap");
+CH.forEach(function(n,c){var b=document.createElement("button");b.innerHTML="<b>"+(c+1)+"</b>"+n;b.setAttribute("aria-label","Chapter "+(c+1)+": "+n);b.onclick=function(){for(var j=0;j<N;j++)if(+slides[j].getAttribute("data-ch")===c+1){go(j);break}};chap.appendChild(b)});
+function setIdx(i){
+  var cc=+slides[i].getAttribute("data-ch");$$("button",chap).forEach(function(b,j){j===cc-1?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});var ab=$("[aria-current]",chap);if(ab)chap.scrollLeft=ab.offsetLeft-(chap.clientWidth-ab.offsetWidth)/2;
+  idx=i;$("#count").textContent=(i+1)+" / "+N;$("#bar").style.transform="scaleX("+((i+1)/N)+")";
+  $$("button",dots).forEach(function(b,j){j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});
+  if(location.hash!=="#"+(i+1))history.replaceState(null,"","#"+(i+1));
+  if(slides[i].id==="s-proto")startProto();
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){slides.forEach(function(s){s.classList.remove("cur")});e.target.classList.add("on","cur");setIdx(slides.indexOf(e.target));count(e.target)}})},{root:deck,threshold:[.5]});
+slides.forEach(function(s){io.observe(s)});
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function count(s){
+  $$("[data-count]",s).forEach(function(el){
+    if(el.__done||reduce){el.__done=true;return}el.__done=true;
+    var to=parseFloat(el.getAttribute("data-count")),dec=+el.getAttribute("data-dec")||0,pre=el.getAttribute("data-prefix")||"",t0=performance.now(),dur=1100;
+    (function f(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f);else el.textContent=pre+to.toFixed(dec)})(t0);
+  });
+}
+function fromHash(){var n=parseInt((location.hash||"").replace("#",""),10);if(n>=1&&n<=N){slides[n-1].scrollIntoView({behavior:"auto"})}}
+addEventListener("hashchange",function(){var n=parseInt(location.hash.slice(1),10);if(n&&n-1!==idx)go(n-1)});
+
+/* ---------- keys ---------- */
+function toggleEv(){var on=document.body.classList.toggle("ev");$("#evBtn").setAttribute("aria-pressed",on)}
+$("#evBtn").addEventListener("click",toggleEv);
+function openPrimary(){var k=slides[idx].getAttribute("data-primary");if(k)openDrawer(k,$("#dtBtn"))}
+$("#dtBtn").addEventListener("click",openPrimary);
+document.addEventListener("keydown",function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="Escape"){if(lb.classList.contains("open")){lb.classList.remove("open")}else closeDrawer();return}
+  if(drawer.classList.contains("open")){
+    if(e.key==="Tab"){var f=$$("button,a[href],[tabindex='0']",drawer).filter(function(x){return x.offsetParent});var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+    return}
+  var tg=e.target.tagName;if(tg==="IFRAME"||tg==="INPUT"||tg==="SELECT")return;
+  var onBtn=(tg==="BUTTON"||e.target.getAttribute("role")==="button");
+  switch(e.key){
+    case "ArrowRight":case "ArrowDown":case "PageDown":e.preventDefault();go(idx+1);break;
+    case "ArrowLeft":case "ArrowUp":case "PageUp":e.preventDefault();go(idx-1);break;
+    case " ":if(!onBtn){e.preventDefault();go(idx+(e.shiftKey?-1:1))}break;
+    case "Home":e.preventDefault();go(0);break;case "End":e.preventDefault();go(N-1);break;
+    case "e":case "E":toggleEv();break;
+    case "d":case "D":openPrimary();break;
+  }
+});
+/* touch swipe is native: vertical scroll-snap. */
+if(location.hash){fromHash()}else{slides[0].classList.add("on");count(slides[0]);setIdx(0)}
+fit();
+addEventListener("beforeprint",function(){slides.forEach(function(s){s.classList.add("on")});$$("[data-count]").forEach(function(el){el.textContent=(el.getAttribute("data-prefix")||"")+(+el.getAttribute("data-count")).toFixed(+el.getAttribute("data-dec")||0)})});
+})();
+</script>
+</body>
+</html>

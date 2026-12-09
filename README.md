@@ -2,7 +2,7 @@
 
 > My final project for Product School's **Product Management** certification: one product concept, **RouteLogic Velocity**, taken from a raw problem to a launch-ready concept across six in-class labs.
 
-**Live pages:** https://patrik-holmqvist.github.io/pm-final-project/ · [Working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html)
+**Live pages:** [Final presentation](https://patrik-holmqvist.github.io/pm-final-project/final-presentation.html) · https://patrik-holmqvist.github.io/pm-final-project/ · [Working prototype](https://patrik-holmqvist.github.io/pm-final-project/04-roadmap/Routelogic%20Prototype/index.html)
 
 ---
 
@@ -22,7 +22,7 @@
 | 5 | **Experimentation Plan** (scoped to B1; desk validation, no A/B run) | M5 | ☑ | `05-experimentation/experimentation-plan.md`, `05-experimentation/desk-validation.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☑ | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ☑ | `06-launch/individual-insights.md` |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | Primary share link: `final-presentation-story.html` (story deck with click-through evidence and the live prototype); draft: `final-presentation.html`; download the official deck from the builder and submit with the repo link |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ◐ | `final-presentation.html`: six chapters (Strategy, Research, Blueprint, Validation, Launch, Story) with click-through evidence and the live prototype. Live: https://patrik-holmqvist.github.io/pm-final-project/final-presentation.html |
 
 **Readiness:** see [FINAL-READINESS.md](FINAL-READINESS.md) for the submission audit and presentation outline.
 
@@ -46,7 +46,8 @@ RouteLogic Velocity helps dispatchers and fleet coordinators keep deliveries mov
 
 ## How to submit
 
-- In Module 6, open the **Final Project Deliverables Builder** (linked from the Module 6 deck). It pulls your deliverables from this repo, then you add your individual insights and download your presentation as an HTML file.
+- Submit `final-presentation.html` as the final presentation, with the link to this repo.
+- How to present: arrow keys, space or swipe move between slides; D opens the details behind a slide; E highlights every number you can open; a #number in the URL (for example `final-presentation.html#7`) links to a slide. The chapter strip at the top jumps between the six chapters.
 - You have **7 days** from the day your cohort ends to submit your presentation and the link to this repo on the learning platform.
 
 ## Repo structure
