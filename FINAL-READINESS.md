@@ -28,8 +28,8 @@ Audit of this repo against the Product School `product-management-template` (upd
 
 - Module 2 discovery is AI-generated and unverified. The old AI scores in the roadmap are illustrative.
 - No A/B test was run. The desk validation is an analytical estimate with an assumed manual flow.
-- The Module 5 standard deviation (about 12 min) is an assumption. The pilot has 6 to 8 coordinators and cannot detect small effects.
-- The Core Dispatch CSAT tolerance (investigate at 4.05, floor 4.0) and the comparison-group definition are proposals.
+- The Module 5 standard deviation (about 12 min) is agreed by the author and to be validated in the baseline week. The pilot has 6 to 8 coordinators and cannot detect small effects.
+- The Core Dispatch CSAT tolerance (investigate at 4.05, floor 4.0) and the comparison-group definition are agreed by the author, to be validated in the baseline week.
 - Tasks per coordinator per day are not in the repo and are captured in the baseline week.
 - Targets, owners, dates and costs are hypotheses or placeholders.
 - The prototype uses mock data. Weak-signal and offline behaviour, including the offline queue, are simulations.

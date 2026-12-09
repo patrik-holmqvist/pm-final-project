@@ -12,7 +12,7 @@ The chain: B1 One-Click Compliance Checklist, then compliance task time (14.6 mi
 
 **At a glance**
 - **Primary metric:** daily time lost to workarounds, 31 → 20 min or less (hypothesis); see [Primary success metric](#primary-success-metric).
-- **Guardrails:** Reporting CSAT ≥ 4.2; Core Dispatch CSAT baseline 4.1, floor 4.0 (proposed).
+- **Guardrails:** Reporting CSAT ≥ 4.2; Core Dispatch CSAT baseline 4.1, floor 4.0 (agreed by the author, to be validated in the baseline week).
 - **Decision window:** 4-week pilot, go/no-go at the end of week 6, review at week 12.
 
 **How we measure it** (all proposed, hypothesis)
@@ -42,13 +42,13 @@ The chain: B1 One-Click Compliance Checklist, then compliance task time (14.6 mi
 - Route-assignment time: 8.2 vs 4.0 min benchmark (the earlier "pilot +34% speed" claim was removed: no source in this repo).
 - Workflow completion: 31% reach handoff and 18% file the daily report today (both **unverified**: quoted from the snapshot, not checkable in this repo; the 48% step before handoff is also unverified).
 
-**Why the target is 20 min (hypothesis):** it is the midpoint between today's 31 min and the earlier level of about 9 min.
+**Why the target is 20 min (hypothesis):** it is the midpoint between today's 31 min and the earlier level of about 9 min (agreed by the author, to be validated in the baseline week).
 
 **Where the 31 minutes go (hypothesis):** the repo has no breakdown yet. The baseline-week diary splits it into calls and messages, manual re-entry, compliance, handoff and report admin, and an unknown remainder.
 
 **Pilot cohort (hypothesis):** 6 to 8 coordinators at the 3 pilot accounts, including the at-risk major account. Comparison group: coordinators at accounts that have not been released yet, measured in the same weeks. Baseline is captured in weeks 1 to 2, before the pilot.
 
-**Guardrails:** Manager Reporting CSAT ≥ 4.2 (baseline 4.5). Coordinator Core Dispatch CSAT: baseline 4.1, proposed investigate point 4.05 and floor 4.0, because a floor equal to the baseline leaves no room for noise (proposal).
+**Guardrails:** Manager Reporting CSAT ≥ 4.2 (baseline 4.5). Coordinator Core Dispatch CSAT: baseline 4.1, investigate point 4.05 and floor 4.0, because a floor equal to the baseline leaves no room for noise (agreed by the author, to be validated in the baseline week).
 
 ## Evidence and assumptions
 
@@ -61,10 +61,10 @@ The chain: B1 One-Click Compliance Checklist, then compliance task time (14.6 mi
 | Handoff 31%, daily report 18% (48% → 31% step) | Snapshot figures, not verifiable in this repo | Unverified |
 | Compliance 14.6 vs 3.0 min, Handoff 11.3 vs 4.5 min | Module 3 snapshots, quoted in this file | Evidence |
 | CSAT: Reporting 4.5, Core Dispatch 4.1 (coordinators) / 4.3 (drivers), Compliance 3.9; Financial Suite 86% | Module 3 snapshots, quoted in this file | Evidence |
-| Target 20 min or less (35% cut); floors 4.2 / 4.0 (Core Dispatch baseline 4.1); investigate under ~15%; 4-week pilot, week-6 readout, week-12 review | Proposed by me | Hypothesis |
-| Pilot cohort with a comparison group at accounts not yet released; in-app reassignment confirmation rate (baseline to capture) | Proposed by me | Hypothesis |
+| Target 20 min or less (35% cut); floors 4.2 / 4.0 (Core Dispatch baseline 4.1); investigate under ~15%; 4-week pilot, week-6 readout, week-12 review | Agreed by the author, to be validated in the baseline week | Hypothesis |
+| Pilot cohort with a comparison group at accounts not yet released; in-app reassignment confirmation rate (baseline to capture) | Agreed by the author, to be validated in the baseline week | Hypothesis |
 | Weak or no signal in the field may block in-app confirmation and push coordinators back to calls/WhatsApp; no data on how often (prototype simulates it; validate in the pilot) | Assumption, no repo evidence | Hypothesis |
-| Measurement: time study or diary (6-8 pilot coordinators vs comparison group); calls/WhatsApp per route change; weekly cadence | Proposed by me | Hypothesis |
+| Measurement: time study or diary (6-8 pilot coordinators vs comparison group); calls/WhatsApp per route change; weekly cadence | Agreed by the author, to be validated in the baseline week | Hypothesis |
 
 **Data notes**
 - Funnel wording: the snapshot line "69% abandon after route assignment" conflicts with its own funnel. I use the step figures only: 71% reach route assignment (29% lost before it) and 31% reach handoff (69% lost by handoff, not after assignment). Both are unverified.
