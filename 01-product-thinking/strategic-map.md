@@ -35,6 +35,6 @@ mindmap
 
 ## Responses
 
-- **One feature from the map I could not strategically justify for a 12-week roadmap:** B7 Contextual AI ETA Display. AI/Predictions CSAT is 2.4 and adoption is 23% (repo figures), and it does not reduce time lost to workarounds, so surfacing it more widely is not justified now.
-- **One feature that looks "correct" but has little strategic weight:** B8 Fleet Analytics Manager View. It serves managers, whose Reporting CSAT is already 4.5, and does nothing for coordinator time lost. It is Cut for the pilot.
+- **A feature from the map you could not defend as a priority for a 12-week roadmap:** B7 Contextual AI ETA Display. AI/Predictions CSAT is 2.4 and adoption is 23% (repo figures), and it does not reduce time lost to workarounds, so surfacing it more widely is not justified now.
+- **A feature that looks "correct" but has zero strategic weight:** B8 Fleet Analytics Manager View. It serves managers, whose Reporting CSAT is already 4.5, and does nothing for coordinator time lost. It is Cut for the pilot.
 - **What changed from a generic first pass to the structured map:** the structured map names the persona (dispatchers and fleet coordinators), adds jobs-to-be-done and concrete friction (context switching, manual re-keying errors, complexity on top tasks), ranks feature ideas by effort and impact (as hypotheses), compares commercial paths with their tradeoffs, and flags three real tensions to debate: simplicity vs specialist power, the at-risk major customer vs the broad market, and speed to launch vs quality. Later modules narrowed the bet to total daily time lost to manual workarounds (31 → ≤20 min, hypothesis).

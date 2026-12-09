@@ -51,7 +51,7 @@
   <span class="chip fact">Fact from hook</span>
   <span class="chip fact">Evidence: Module 3 data</span>
   <span class="chip target">Hypothesis: proposed, unverified</span>
-  <span class="badge">TENSION</span> <span style="font-size:12px">Strategic tension to debate (red dashed card)</span>
+  <span class="badge">TENSION</span> <span style="font-size:12px">Strategic tension with the side chosen (red dashed card)</span>
 </div>
 
 <div class="board">
@@ -124,7 +124,7 @@
     <div class="chips"><span class="chip metric">Metric: errors caught pre-submit</span><span class="chip target">Target (H): fewer downstream fixes</span><span class="chip guard">Guardrail: false alerts</span><span class="chip method">Method: event logs, audit</span></div></div>
 
   <div class="card tension"><span class="badge">TENSION 1</span><h3>Simplicity vs specialist power</h3>
-    <p>Simplifying for the frontline may alienate specialists; progressive disclosure may satisfy neither. Which persona wins when they conflict?</p>
+    <p>Simplifying for the frontline may alienate specialists; progressive disclosure may satisfy neither. <b>Side chosen:</b> simplify the frontline first and keep every specialist tool reachable. <b>Would change my mind:</b> Core Dispatch CSAT below its 4.0 floor, or specialists finding advanced tools harder to reach (H).</p>
     <div class="chips"><span class="chip guard">Guardrail: specialist task success</span><span class="chip method">Method: test both personas on same release</span></div></div>
 </section>
 
@@ -148,7 +148,7 @@
     <div class="chips"><span class="chip metric">Metric: account share of revenue</span><span class="chip baseline">Baseline: finance data</span><span class="chip method">Method: finance report</span></div></div>
 
   <div class="card tension"><span class="badge">TENSION 2</span><h3>Major customer vs broad market</h3>
-    <p>Optimising for one account may skew the roadmap away from the wider base. How much do we shape Velocity around that account?</p>
+    <p>Optimising for one account may skew the roadmap away from the wider base. <b>Side chosen:</b> build for all coordinators; the at-risk account is one of three pilot accounts. <b>Would change my mind:</b> that account still citing complexity after the pilot while others improve, or a renewal-condition request (H).</p>
     <div class="chips"><span class="chip guard">Guardrail: broad-base adoption</span><span class="chip method">Method: compare pilot vs other accounts</span></div></div>
 </section>
 
@@ -157,7 +157,7 @@
 
   <div class="card"><h3>Major customer moves to competitor</h3>
     <p>Mitigate with an early pilot and frequent check-ins; watch their usage weekly.</p>
-    <div class="chips"><span class="chip metric">Metric: account weekly active users</span><span class="chip baseline">Baseline: last 12 weeks</span><span class="chip target">Alert (H): sustained decline</span><span class="chip method">Method: usage dashboard, CS owner</span></div></div>
+    <div class="chips"><span class="chip metric">Metric: account weekly active users</span><span class="chip baseline">Baseline: last 12 weeks</span><span class="chip target">Alert (H): sustained decline</span><span class="chip method">Method: usage dashboard, Customer Success owner</span></div></div>
 
   <div class="card"><h3>Frontline usage keeps falling</h3>
     <p>Instrument the key tasks and track usage by role after release.</p>
@@ -172,12 +172,12 @@
     <div class="chips"><span class="chip metric">Metric: task time, error rate</span><span class="chip baseline">Baseline: pre-release tasks</span><span class="chip guard">Guardrail: no error increase</span><span class="chip method">Method: usability testing</span></div></div>
 
   <div class="card tension"><span class="badge">TENSION 3</span><h3>Speed to launch vs quality</h3>
-    <p>The hook says launch now, but a rushed release could add errors and speed up churn. What is the smallest release that is credibly faster?</p>
-    <div class="chips"><span class="chip guard">Guardrail: pilot must beat control</span><span class="chip method">Method: go/no-go after 12-week pilot (H)</span></div></div>
+    <p>The hook says launch now, but a rushed release could add errors and speed up churn. <b>Side chosen:</b> the smallest credible release, B1 only, piloted for 4 weeks against a comparison group. <b>Would change my mind:</b> compliance task time not falling, a guardrail breach, or the competitor shipping first (H). <b>Competitor stance:</b> out-simplify, do not out-feature.</p>
+    <div class="chips"><span class="chip guard">Guardrail: pilot must beat the comparison group</span><span class="chip method">Method: go/no-go after the 4-week pilot, review at week 12 (H)</span></div></div>
 </section>
 
 </div>
 
-<p class="foot">Suggested sequence (hypothesis): weeks 1-2 baselines; 3-4 shadowing and specialist interviews; 5-6 prototype and timed tests; 7 pilot and pricing; 8 debate the tensions; the go/no-go follows the 12-week pilot (hypothesis). Details in strategic-map-routelogic.md.</p>
+<p class="foot">Suggested sequence (hypothesis): weeks 1-2 baselines; 3-4 shadowing and specialist interviews; 5-6 prototype and timed tests; 7 pilot and pricing; 8 debate the tensions; the go/no-go follows the 4-week pilot, with a review at week 12 (hypothesis). Details in strategic-map-routelogic.md.</p>
 </body>
 </html>
