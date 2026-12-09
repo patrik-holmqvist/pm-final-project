@@ -55,7 +55,7 @@ Routelogic Prototype/
 
 Demo deep links (append to the URL): `#attempt/t1` (blocked submit), `#checklist/t3` (missing vehicle), `#done/t1` (confirmation with sample record), plus screenshot-only demos `#demo-half/t1` (3/5 pre-ticked) and `#demo-day` (one route done), `#demo-weak-failed`, `#demo-offline`, `#demo-offline-queued`; B11 driver companion: `#driver`, `#driver-delivered`, `#driver-weak-delayed`, `#driver-offline-queued`, `#driver-acked`.
 
-**B11 driver companion (illustrative):** the Test panel has "Show driver phone" and "Send reassignment to driver". A second iPhone shows the driver's push and a one-tap Acknowledge (Sent / Delivered / Acknowledged), driven by the same Good / Weak / Offline setting. Weak delays delivery (Retry); Offline queues the acknowledgement on the device and the coordinator phone shows "waiting for driver signal"; Good syncs it. Nothing is auto-acknowledged. B1 stays the scoped Now feature and B11 is next (feasibility spike); all of this is a hypothesis, not a measured finding.
+**B11 driver companion (illustrative):** the Test panel has "Show driver phone" and "Send reassignment to driver". A second iPhone shows the driver's push and a one-tap Acknowledge (Sent / Delivered / Acknowledged), driven by the same Good / Weak / Offline setting. Weak delays delivery (Retry); Offline queues the acknowledgement on the device and the coordinator phone shows "waiting for driver signal"; Good syncs it. Nothing is auto-acknowledged. B1 is the only Now build; B6 and B11 are in Next, after a 2-week driver-channel feasibility spike in weeks 3 to 4; all of this is a hypothesis, not a measured finding.
 
 ## Requirement traceability
 
